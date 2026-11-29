@@ -25,6 +25,188 @@ export type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "get-found-in-ai-search",
+    title: "How to Get Your Business Found in AI Search (ChatGPT, Google AI Overviews, Perplexity)",
+    description:
+      "How UK small businesses get found in AI search: what ChatGPT, Google AI Overviews and Perplexity look for, what to skip, and a practical checklist to follow.",
+    published: "2026-11-29",
+    updated: "2026-11-29",
+    readingMinutes: 8,
+    tags: ["AI Search", "SEO", "Small Business", "Marketing", "Google"],
+    lede: "More of your customers are asking questions instead of typing keywords. “Who does high-protein meal prep near Newcastle?” goes into ChatGPT, Google answers it with an AI Overview at the top of the page, and Perplexity writes a short reply with a handful of links underneath. If your business is one of those links, you get the visit. If it isn’t, you might never know the question was asked. The good news is that getting found here is far less mysterious than it’s made out to be. This is what actually matters, and what you can safely ignore.",
+    body: [
+      { type: "h2", text: "The Quick Answer" },
+      {
+        type: "p",
+        text: "AI search tools mostly build their answers from pages they can find, read and trust, which is the same thing good search engine optimisation has always aimed for. Google says plainly that there are no extra requirements to appear in AI Overviews or AI Mode beyond being indexed and eligible for normal Search. ChatGPT and Perplexity run their own search crawlers that need to be allowed in. So the short version is:",
+      },
+      {
+        type: "list",
+        items: [
+          "**Let the right crawlers in.** Google’s normal crawler, OpenAI’s OAI-SearchBot and PerplexityBot all need access to your site.",
+          "**Make sure your pages are indexed by Google and Bing.** If a page isn’t in a search index, it’s unlikely to be quoted.",
+          "**Say clearly, in text, what you sell, where and for whom.** AI tools can’t cite what they can’t read.",
+          "**Write things only you can write**: your prices, your delivery days, your process, your answers to real customer questions.",
+          "**Keep your Google Business Profile and product information accurate**, because Google uses them too.",
+          "**Skip the gimmicks.** There’s no special AI markup, file or writing style you have to adopt.",
+        ],
+      },
+
+      { type: "h2", text: "How AI Search Actually Finds You" },
+      {
+        type: "p",
+        text: "It helps to know roughly what happens behind the answer. When someone asks a question, these tools don’t just rely on what the model learned in training. They run searches, pull back pages that look relevant, read them, and write a reply that links to some of those pages as sources. Google describes this as grounding the answer in search results, and says AI Overviews and AI Mode may use a “query fan-out”, running several related searches across subtopics at once to gather a wider set of pages.",
+      },
+      {
+        type: "p",
+        text: "That has a practical consequence. A question like “best veg box delivery in Tyne and Wear” might quietly become separate searches about veg box sizes, delivery areas, organic produce and prices. Each of those is a chance for one of your pages to be picked up, as long as that page exists and answers the sub-question well. A site with a single vague homepage gives the tool very little to work with. A site with a clear page on delivery areas, a clear page on what’s in the box and an honest FAQ gives it plenty.",
+      },
+      {
+        type: "table",
+        caption: "Based on each company’s own documentation at the time of writing. Crawler names and rules do change, so check them once a year.",
+        head: ["Tool", "Where its answers come from", "What you need to allow"],
+        rows: [
+          ["Google AI Overviews and AI Mode", "Google’s own Search index, plus Business Profile and Merchant Center data", "Googlebot, and pages that are indexed and allowed to show a snippet"],
+          ["ChatGPT search", "OpenAI’s search crawler and live page visits when a user asks", "OAI-SearchBot, and ChatGPT-User for live visits"],
+          ["Perplexity", "Perplexity’s own crawler and live fetches for user questions", "PerplexityBot, and Perplexity-User for live visits"],
+        ],
+      },
+
+      { type: "h2", text: "Step One: Make Sure the Crawlers Can Get In" },
+      {
+        type: "p",
+        text: "This is the dull part, and it’s where I most often find problems. Every crawler checks a small file on your site called robots.txt to see what it’s allowed to read. If that file blocks a crawler, or a security setting on your hosting turns it away, you’re invisible to that tool no matter how good your content is.",
+      },
+      {
+        type: "p",
+        text: "There’s an important distinction here between crawlers that collect content for training AI models and crawlers that power search results. OpenAI, for example, runs GPTBot for training and OAI-SearchBot for ChatGPT’s search features, and says each setting is independent. You can block training while still allowing search, and OpenAI says sites that opt out of OAI-SearchBot won’t be shown in ChatGPT search answers. Perplexity works the same way: PerplexityBot surfaces and links websites in its results and, according to Perplexity, isn’t used to train AI models.",
+      },
+      {
+        type: "callout",
+        title: "Google-Extended won’t hide you from AI Overviews",
+        text: "Google has a separate token called Google-Extended, but Google says it covers training and grounding in some of its other AI systems, not AI Overviews. Whether you appear in Google’s AI features in Search is controlled by the normal Googlebot rules and your snippet settings. Blocking Google-Extended won’t remove you, and allowing it won’t get you in.",
+      },
+      {
+        type: "p",
+        text: "If you use a firewall or bot protection service in front of your site, check that it isn’t quietly blocking these crawlers too. Perplexity’s own documentation mentions this, and suggests allowing its crawlers by user agent and published IP addresses. Changes to robots.txt aren’t instant either. Perplexity says it can take up to 24 hours for its systems to pick them up.",
+      },
+
+      { type: "h2", text: "Step Two: Get Indexed Properly" },
+      {
+        type: "p",
+        text: "Google’s guidance for its AI features is that a page needs to be indexed and eligible to appear in Google Search with a snippet. There are no additional technical requirements. That means the basics matter more than ever:",
+      },
+      {
+        type: "list",
+        items: [
+          "**Set up Google Search Console** and check your important pages are indexed. Traffic from AI features is counted within your normal Search performance figures, not in a separate box.",
+          "**Set up Bing Webmaster Tools as well.** Bing runs the other major search index, and setting it up takes ten minutes.",
+          "**Submit a sitemap** so both search engines know every page you want found.",
+          "**Link your pages to each other.** If a page is only reachable through a search box or a pop-up, crawlers may never reach it.",
+          "**Don’t hide your key content behind snippet controls.** Settings like nosnippet stop Google using that text in results, including AI answers.",
+        ],
+      },
+
+      { type: "h2", text: "Step Three: Write Pages Worth Quoting" },
+      {
+        type: "p",
+        text: "This is the part that makes the real difference, and Google says so too. Its guidance is to create valuable, non-commodity content, meaning content that only you could have written, and it rates this above every other suggestion it makes. A generic “10 Benefits of Meal Prep” article is the same as a thousand others, so there’s no reason to cite yours. A page explaining exactly how your kitchen plans the weekly menu, what time orders close and which postcodes you reach on a Wednesday is unique, and it answers questions people really ask.",
+      },
+      {
+        type: "p",
+        text: "For a small business, the most quotable content is usually sitting in your inbox. Every question a customer has emailed or messaged you is a question someone else is asking an AI tool. Some good examples:",
+      },
+      {
+        type: "list",
+        items: [
+          "**Where you deliver and when**, written out in plain words with town names, not just a map image.",
+          "**What things cost**, including delivery, minimum orders and any subscription saving.",
+          "**What’s in the product**: ingredients, allergens, sizes, portions, nutrition.",
+          "**How ordering works**, from cutoff times to pausing a subscription.",
+          "**Who you are**: your story, where you’re based, how long you’ve been doing it, and real photos.",
+          "**Honest comparisons**, such as which box size suits a family of four, or when a one-off order makes more sense than a subscription.",
+        ],
+      },
+      {
+        type: "callout",
+        title: "Put it in text, not just in pictures",
+        text: "Menus as PDFs, prices inside images and delivery areas shown only on a map are all hard for crawlers to read reliably. Google’s guidance specifically says to keep important content in text form. Use images to show the food, and words to say what it is and what it costs.",
+      },
+
+      { type: "h2", text: "Step Four: Back It Up Off Your Website" },
+      {
+        type: "p",
+        text: "AI answers to local questions often draw on more than your website. Google lists keeping your Business Profile information up to date as one of the basics for its AI features, and if you sell products it also points to Merchant Center. If you haven’t set up your profile properly yet, my [Google Business Profile guide](/blog/google-business-profile-guide) walks through it.",
+      },
+      {
+        type: "p",
+        text: "Reviews, local press, supplier pages and directories all help search engines understand that you’re a real, established business. Do it naturally, though. Google’s own guide warns that chasing mentions across the web isn’t as helpful as it might seem, and that mass-producing pages to target every possible variation of a question breaks its spam policies. One good page beats twenty thin ones.",
+      },
+
+      { type: "h2", text: "What You Can Safely Ignore" },
+      {
+        type: "p",
+        text: "A whole industry has sprung up around “AI optimisation”, often under names like GEO or AEO. Google’s view is that this is still just search engine optimisation. Some things you might be sold that its guidance says you don’t need:",
+      },
+      {
+        type: "list",
+        items: [
+          "**Special AI files.** Google says you don’t need new machine readable files or AI text files to appear in its AI features. That includes llms.txt. I add one to sites I build because it’s quick and harmless, but I don’t treat it as a ranking factor, and neither should you.",
+          "**Special schema markup.** Structured data is still useful for normal search features, and it should match what’s visible on the page, but there’s no AI-specific schema you need to add.",
+          "**Rewriting everything “for AI”.** Google says there’s no need to write in a particular way for generative search or to break content into tiny chunks. Write clearly for people.",
+          "**Guaranteed AI rankings.** Nobody controls what these tools say. Anyone promising you’ll appear in ChatGPT for a phrase is guessing.",
+        ],
+      },
+
+      { type: "h2", text: "Your AI Search Checklist" },
+      {
+        type: "p",
+        text: "If you only do one thing after reading this, work through this list. Most of it takes an afternoon:",
+      },
+      {
+        type: "list",
+        items: [
+          "Open yoursite.com/robots.txt and check it doesn’t block Googlebot, Bingbot, OAI-SearchBot or PerplexityBot.",
+          "Ask your host or developer whether any firewall or bot protection is turning AI crawlers away.",
+          "Set up Google Search Console and Bing Webmaster Tools, and submit your sitemap to both.",
+          "Check your homepage says in its first lines what you sell, where you are and who it’s for.",
+          "Write or tidy a delivery page, a pricing page and an FAQ, using real customer questions.",
+          "Move any prices, menus or areas out of images and PDFs and into page text.",
+          "Bring your Google Business Profile fully up to date.",
+          "Ask ChatGPT, Perplexity and Google the questions your customers ask, and note who gets mentioned. Repeat every few months.",
+        ],
+      },
+
+      { type: "h2", text: "What I’d Recommend" },
+      {
+        type: "p",
+        text: "Don’t treat AI search as a separate project with a separate budget. Treat it as a good reason to fix the basics: a site that crawlers can reach, pages that are indexed, and clear, specific words about what you sell and where. Those are the same things that win you customers from normal Google results, and they’ll still matter whichever AI tool is popular next year.",
+      },
+      {
+        type: "p",
+        text: "That’s how I build sites anyway. On my [Stay package](/packages), search is part of the build: I write the copy, set up the page titles and links, and make sure every page can be read by search engines, AI crawlers included. You can see the kind of sites I make on [my work page](/work), or [book a free consultation](/book) and I’ll check how your current site looks to Google and the AI tools, and tell you honestly what’s worth fixing first.",
+      },
+    ],
+    sources: [
+      {
+        label: "Google Search Central: AI features and your website",
+        url: "https://developers.google.com/search/docs/appearance/ai-features",
+      },
+      {
+        label: "Google Search Central: Optimizing your website for generative AI features on Google Search",
+        url: "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide",
+      },
+      {
+        label: "OpenAI: Overview of OpenAI crawlers",
+        url: "https://developers.openai.com/api/docs/bots",
+      },
+      {
+        label: "Perplexity: Perplexity crawlers",
+        url: "https://docs.perplexity.ai/docs/resources/perplexity-crawlers",
+      },
+    ],
+  },
+  {
     slug: "google-business-profile-guide",
     title: "Google Business Profile: A Complete Guide for Local Businesses",
     description:
