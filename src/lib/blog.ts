@@ -25,6 +25,207 @@ export type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "website-speed-how-to-fix-a-slow-site",
+    title: "Why Website Speed Matters and How to Fix a Slow Site",
+    description:
+      "Why website speed matters for sales and Google, how to test your site properly, and how to fix a slow site on Shopify, WordPress or a custom build, step by step.",
+    published: "2026-12-01",
+    updated: "2026-12-01",
+    readingMinutes: 8,
+    tags: ["Website Speed", "SEO", "Shopify", "WordPress", "Small Business"],
+    lede: "Most people never tell you your website is slow. They just leave. They tapped a link on Instagram or in Google, watched a blank screen for a few seconds, and went back to whatever they were doing. You don’t see them in your orders and you don’t get an email about it. That’s what makes speed such an easy problem to ignore. This guide explains why it matters, how to measure it without getting lost in scores, and what actually fixes a slow site, whichever platform you’re on.",
+    body: [
+      { type: "h2", text: "The Quick Answer" },
+      {
+        type: "p",
+        text: "A faster site loses fewer visitors before they’ve seen anything, and Google prefers pages that give people a good experience. You don’t need a perfect score to benefit. You need your real visitors, mostly on phones, to see your main content quickly, be able to tap things without lag, and not have the page jump around as it loads. In practice:",
+      },
+      {
+        type: "list",
+        items: [
+          "**Test with real-world data first.** Google’s PageSpeed Insights and, on Shopify, the Web Performance dashboard both show how real visitors experience your site.",
+          "**Aim for “good” Core Web Vitals on mobile**, not a score of 100.",
+          "**Fix images first.** Oversized photos are the most common reason small business sites are slow.",
+          "**Cut apps, plugins and tracking scripts** you don’t really use.",
+          "**On WordPress, look hard at your hosting.** Cheap shared hosting can undo everything else.",
+          "**Re-test after each change**, so you know what actually helped.",
+        ],
+      },
+
+      { type: "h2", text: "Why Speed Matters More Than It Looks" },
+      {
+        type: "p",
+        text: "There are two reasons speed is worth your time: people and Google. The people side is the bigger one. A study commissioned by Google and carried out by Deloitte looked at 37 European and American brands and over 30 million mobile sessions. It found that shaving a tenth of a second off a range of speed measures was linked to retail conversion rates rising by 8.4%, and shoppers spending 9.2% more. That was a study of big brands in 2019, so I wouldn’t promise the same numbers for a local bakery. But the direction is clear, and it matches what I see when I rebuild slow sites: when pages appear quickly, more people get as far as the basket.",
+      },
+      {
+        type: "p",
+        text: "The Google side is more modest than some people make out. Google says good Core Web Vitals line up with what its core ranking systems want to reward, and recommends that site owners achieve them. It doesn’t say a fast site will jump to the top. Relevant, useful content still matters far more. Think of speed as something that stops you being held back, not something that wins on its own.",
+      },
+      {
+        type: "callout",
+        title: "Speed is mostly a phone problem",
+        text: "Your site probably feels fine on your laptop on office wifi. Your customers are more likely to be on a mid-range phone on 4G, standing in a queue. Google tests the mobile version of your site, and that’s the version to judge yourself on.",
+      },
+
+      { type: "h2", text: "What “Fast” Actually Means: Core Web Vitals" },
+      {
+        type: "p",
+        text: "Google measures page experience with three numbers called Core Web Vitals. They sound technical, but each one maps to something a customer would notice:",
+      },
+      {
+        type: "table",
+        caption: "Thresholds from Google’s Core Web Vitals guidance. Shopify’s Web Performance dashboard uses the same “good” lines.",
+        head: ["Metric", "What the customer notices", "Good", "Poor"],
+        rows: [
+          ["Largest Contentful Paint (LCP)", "How long until the main image or heading appears", "2.5 seconds or less", "Over 4 seconds"],
+          ["Interaction to Next Paint (INP)", "How quickly the page reacts when they tap a button or menu", "200 milliseconds or less", "Over 500 milliseconds"],
+          ["Cumulative Layout Shift (CLS)", "Whether the page jumps about while loading, so they tap the wrong thing", "0.1 or less", "0.25 or more"],
+        ],
+      },
+      {
+        type: "p",
+        text: "These are judged at the 75th percentile, which means three out of every four visits need to hit the “good” line. That’s deliberate. It stops a fast experience on new phones hiding a slow one for everybody else.",
+      },
+
+      { type: "h2", text: "How to Test Your Site Properly" },
+      {
+        type: "p",
+        text: "Most people run a speed test, see a red number and panic. Before you do anything, it helps to know what you’re looking at.",
+      },
+      { type: "h3", text: "PageSpeed Insights" },
+      {
+        type: "p",
+        text: "Google’s free PageSpeed Insights tool shows two kinds of data. The top section, when your site has enough visitors, is **field data**: how real Chrome users experienced your page over the previous 28 days. This is what matters. Underneath is **lab data**, a simulated test on a mid-range phone, with a score out of 100. Google itself says good lab results don’t necessarily mean real visitors are having a good time, and the reverse is also true. Use the lab score to find problems, and the field data to judge whether you’ve got one.",
+      },
+      {
+        type: "p",
+        text: "For the record, Google treats a lab score of 90 or above as good, 50 to 89 as needing improvement and under 50 as poor. Plenty of successful shops sit in the amber band, especially on mobile. If your Core Web Vitals pass with real users, an amber score isn’t an emergency.",
+      },
+      { type: "h3", text: "Shopify’s Web Performance Dashboard" },
+      {
+        type: "p",
+        text: "If you’re on Shopify, you have a better tool built in. The Web Performance dashboard on your Themes page shows your Core Web Vitals from real visitors to your store, with full reports under Analytics. Shopify notes that the data can be up to 36 hours behind, and the over-time reports mark when you installed an app or changed your theme. That makes it easy to spot the exact day something slowed you down.",
+      },
+      { type: "h3", text: "Google Search Console" },
+      {
+        type: "p",
+        text: "Search Console has a Core Web Vitals report that groups your pages into good, needing improvement and poor. It’s the best way to see whether a problem is on one page or across the whole site.",
+      },
+
+      { type: "h2", text: "The Usual Suspects on Small Business Sites" },
+      {
+        type: "p",
+        text: "When I look at a slow site, the cause is almost always one of a handful of things. In rough order of how often I see them:",
+      },
+      {
+        type: "list",
+        items: [
+          "**Huge images.** Photos straight off a camera or phone can be several times wider than any screen. Food and product sites are photo-heavy, so this adds up fast.",
+          "**Too many apps or plugins.** Each one can add its own code to every page, whether that page needs it or not. Shopify names your theme, your apps and any extra code you’ve added as the biggest factors in store speed.",
+          "**Tracking and marketing scripts.** Chat widgets, pop-ups, review badges, several analytics tools and pixels all compete for the phone’s attention.",
+          "**A heavy header.** Auto-playing video or a large slideshow at the top of the homepage delays the very first thing people see.",
+          "**Slow hosting.** On WordPress, cheap shared hosting is often the bottleneck before the page even starts to load.",
+          "**An old or bloated theme.** Themes that try to do everything tend to load everything.",
+        ],
+      },
+
+      { type: "h2", text: "How to Fix a Slow Site, Step by Step" },
+      { type: "h3", text: "1. Sort Out Your Images" },
+      {
+        type: "p",
+        text: "Resize photos to roughly the largest size they’ll ever be shown at before you upload them, and compress them. Use JPG for photos and PNG only when you need transparency. Shopify’s own image service then serves modern formats such as WebP automatically. On WordPress, a reputable image optimisation plugin can do the same job.",
+      },
+      {
+        type: "callout",
+        title: "Don’t lazy load the hero image",
+        text: "Lazy loading means images further down the page wait until someone scrolls to them, which is a good thing. But the main image at the top of the page should load straight away. Both Google’s web.dev guidance and Shopify’s theme guidance warn against lazy loading that first big image, because it makes your Largest Contentful Paint worse, not better.",
+      },
+      { type: "h3", text: "2. Audit Your Apps and Plugins" },
+      {
+        type: "p",
+        text: "List every app or plugin you have and ask what each one has earned you in the last six months. If you can’t answer, remove it. On Shopify, there’s a catch worth knowing: Shopify says uninstalling an app doesn’t automatically remove its code from your theme, so you may need to ask the developer how to clean it out fully. Leftover code from apps people tried once is something I find on most Shopify stores I audit.",
+      },
+      { type: "h3", text: "3. Trim Tracking and Third-Party Scripts" },
+      {
+        type: "p",
+        text: "Check your tag manager and theme for pixels and scripts from tools you no longer use. Shopify specifically recommends removing unused or low-value tags. Keep the analytics you actually look at and the ad pixels for campaigns you’re actually running.",
+      },
+      { type: "h3", text: "4. Simplify the Top of the Homepage" },
+      {
+        type: "p",
+        text: "A single, well-compressed image with a clear heading and button will almost always beat a five-slide carousel or a background video, both for speed and for sales. Most people never see slide three anyway. Shopify also suggests not stacking too many sections on a page template.",
+      },
+      { type: "h3", text: "5. Get the Hosting and Theme Right" },
+      {
+        type: "p",
+        text: "Shopify handles hosting for you, including a global content delivery network, caching and file compression, so speed tests that tell a Shopify merchant to “enable compression” can be ignored. What you control is the theme: Shopify recommends an up-to-date, optimised theme such as its own free Online Store 2.0 or Horizon themes. On WordPress, you control everything, which means good managed hosting, a caching setup and keeping WordPress, the theme and plugins updated. I covered typical hosting costs in [how much a website costs in the UK](/blog/how-much-does-a-website-cost-uk).",
+      },
+      { type: "h3", text: "6. Stop the Page Jumping" },
+      {
+        type: "p",
+        text: "Layout shift usually comes from images without a set size, banners that slide in after the page loads and fonts that swap late. Giving images fixed dimensions and putting announcement bars into the theme, rather than injecting them with an app, fixes most of it.",
+      },
+
+      { type: "h2", text: "Your Website Speed Checklist" },
+      {
+        type: "list",
+        items: [
+          "Run your homepage, a product page and your checkout start page through PageSpeed Insights on mobile.",
+          "Note whether real-user Core Web Vitals pass, and which one fails if not.",
+          "On Shopify, open the Web Performance dashboard and look for drops around app installs.",
+          "Resize and compress every image over a few hundred kilobytes.",
+          "Make sure the main homepage image isn’t lazy loaded.",
+          "Remove apps and plugins you can’t justify, and clean out leftover app code.",
+          "Delete tracking tags for tools and campaigns you no longer use.",
+          "Swap any header slideshow or video for one strong image.",
+          "On WordPress, check your hosting plan and caching, and update everything.",
+          "Re-test a few days later and compare against your first results.",
+        ],
+      },
+      {
+        type: "callout",
+        title: "When to rebuild instead",
+        text: "If your theme is years out of date, your site depends on a dozen plugins to work, or every fix breaks something else, tidying up has limits. At that point a clean rebuild is often cheaper than paying someone to keep patching it.",
+      },
+
+      { type: "h2", text: "What I’d Recommend" },
+      {
+        type: "p",
+        text: "Start with the free tools and the checklist above. Images, apps and tracking scripts are where most of the gains are, and you can do a lot of it yourself in an afternoon. Judge the result by your real-user Core Web Vitals and, more importantly, by whether more people are finishing their orders, not by chasing a perfect score.",
+      },
+      {
+        type: "p",
+        text: "If you’d rather hand it over, speed is part of every site I build: properly sized images, no unnecessary apps and a homepage that shows people what you sell straight away. For an existing site, my [technical SEO service](/technical-seo) covers speed and Core Web Vitals, measured before and after so you can see what changed. You can look at [recent projects](/work), or [book a free consultation](/book) and I’ll run your site through these tests and tell you honestly whether it needs a tidy-up or a rebuild.",
+      },
+    ],
+    sources: [
+      {
+        label: "Google Search Central: Understanding Core Web Vitals and Google search results",
+        url: "https://developers.google.com/search/docs/appearance/core-web-vitals",
+      },
+      {
+        label: "Google: About PageSpeed Insights",
+        url: "https://developers.google.com/speed/docs/insights/v5/about",
+      },
+      {
+        label: "web.dev: Milliseconds make millions",
+        url: "https://web.dev/case-studies/milliseconds-make-millions",
+      },
+      {
+        label: "Shopify Help Center: Improving your online store performance",
+        url: "https://help.shopify.com/en/manual/online-store/web-performance/improving-web-performance",
+      },
+      {
+        label: "Shopify Help Center: Web performance reports",
+        url: "https://help.shopify.com/en/manual/online-store/web-performance/web-performance-reports",
+      },
+      {
+        label: "Shopify Dev: Never lazy load the LCP image",
+        url: "https://shopify.dev/docs/storefronts/themes/best-practices/performance/never-lazy-load-lcp-image",
+      },
+    ],
+  },
+  {
     slug: "get-found-in-ai-search",
     title: "How to Get Your Business Found in AI Search (ChatGPT, Google AI Overviews, Perplexity)",
     description:
