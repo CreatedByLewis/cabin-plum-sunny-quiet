@@ -1,6 +1,7 @@
 import { seo, webPage, SITE_URL } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Clock3, Store, Wallet } from "lucide-react";
+import { ArrowRight, Clock3, Code2, Store, Wallet } from "lucide-react";
+import { Glass } from "glisse";
 import { useEffect, useRef, useState } from "react";
 import { Stars, Testimonials, TrustpilotMark } from "@/components/testimonials";
 import { TRUSTPILOT_URL, testimonials } from "@/lib/testimonials";
@@ -191,9 +192,10 @@ function Home() {
             className="rise mx-auto mt-7 max-w-xl text-lg leading-relaxed text-ink/85"
             style={{ animationDelay: "720ms" }}
           >
-            I design and build websites for brands that sell products, whether you’ve just opened or you’re
-            already a big company. You work with me from the brief to the day it goes live. No account
-            managers, and no templates with your logo swapped in.
+            An <strong className="font-medium text-ink">ecommerce specialist</strong> for brands that sell, from{" "}
+            <strong className="font-medium text-ink">brand development</strong> to{" "}
+            <strong className="font-medium text-ink">custom builds</strong>. Just me, from brief to launch, and never
+            a template.
           </p>
           <div className="rise mt-9 flex flex-wrap items-center justify-center gap-3" style={{ animationDelay: "820ms" }}>
             <ButtonLink to="/book" className="group shadow-[0_10px_40px_-10px_color-mix(in_srgb,var(--color-signal)_70%,transparent)]">
@@ -204,6 +206,7 @@ function Home() {
               See the work
             </ButtonLink>
           </div>
+          <PlatformExpertise />
           <HeroStats />
         </div>
         <ClientStrip />
@@ -596,5 +599,44 @@ function ProcessSteps() {
         );
       })}
     </ol>
+  );
+}
+
+const platforms: { name: string; note: string; icon?: typeof Code2; logo?: string; logoHeight?: number }[] = [
+  { name: "Shopify", note: "Expert", logo: "/brands/shopify.svg", logoHeight: 26 },
+  { name: "WordPress", note: "Expert", logo: "/brands/wordpress.svg", logoHeight: 20 },
+  { name: "Squarespace", note: "Expert", logo: "/brands/squarespace.png", logoHeight: 15 },
+  { name: "Custom build", note: "From scratch", icon: Code2 },
+];
+
+function PlatformExpertise() {
+  return (
+    <div className="rise mt-10" style={{ animationDelay: "900ms" }}>
+      <p className="text-xs tracking-[0.18em] text-muted uppercase">Built on the platform that suits you</p>
+      <ul className="mx-auto mt-4 grid max-w-sm grid-cols-2 gap-2 sm:flex sm:max-w-none sm:flex-wrap sm:justify-center sm:gap-2.5">
+        {platforms.map(({ name, note, icon: Icon, logo, logoHeight }) => (
+          <li key={name} className="relative isolate min-h-[4.5rem] sm:min-h-0">
+            <Glass
+              aria-hidden
+              className="glass-chip"
+              style={{ position: "absolute", inset: 0, zIndex: -1, borderRadius: 999 }}
+            />
+            <span className="flex h-full flex-col items-center justify-center gap-2 px-3 py-3 sm:h-12 sm:flex-row sm:gap-3 sm:px-4 sm:py-0">
+              {logo ? (
+                <img src={logo} alt={name} style={{ height: logoHeight }} className="w-auto max-w-full" />
+              ) : Icon ? (
+                <span className="flex items-center gap-2 text-sm font-medium whitespace-nowrap text-ink">
+                  <Icon className="size-4" aria-hidden />
+                  {name}
+                </span>
+              ) : null}
+              <span className="rounded-full bg-signal/15 px-2 py-0.5 text-[11px] font-medium whitespace-nowrap text-signal">
+                {note}
+              </span>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
