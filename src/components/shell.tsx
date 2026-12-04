@@ -1,6 +1,6 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { ArrowRight, Instagram, Menu, X } from "lucide-react";
-import { TabBar } from "glisse";
+import { Glass, TabBar } from "glisse";
 import { forwardRef, useEffect, useState, type AnchorHTMLAttributes, type ReactNode } from "react";
 import { Stars, TrustpilotMark } from "@/components/testimonials";
 import { TRUSTPILOT_URL, testimonials } from "@/lib/testimonials";
@@ -77,10 +77,17 @@ function Header() {
     >
       <div
         className={cn(
-          "mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 transition-[height] duration-300 sm:px-8",
-          scrolled ? "h-16" : "h-[4.5rem]",
+          "relative mx-3 mt-2 flex items-center justify-between gap-4 rounded-full pr-1.5 pl-2 transition-[height] duration-300 md:mx-auto md:mt-0 md:max-w-6xl md:rounded-none md:px-8",
+          scrolled ? "h-14 md:h-16" : "h-14 md:h-[4.5rem]",
         )}
       >
+        <div aria-hidden className="pointer-events-none absolute inset-0 rounded-full md:hidden">
+          <Glass
+            variant="regular"
+            className="site-bar"
+            style={{ position: "absolute", inset: 0, borderRadius: "inherit" }}
+          />
+        </div>
         <Link
           to="/"
           className="relative z-10 flex items-center gap-2.5 text-ink"
