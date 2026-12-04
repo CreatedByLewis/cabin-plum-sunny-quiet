@@ -125,7 +125,7 @@ export function Showcase() {
           aria-label="Projects"
           onKeyDown={onTabKey}
           ref={tabRow}
-          className="relative -mx-5 -my-3 flex flex-1 gap-1.5 overflow-x-auto px-5 py-3 [scrollbar-width:none] sm:mx-0 sm:px-0 [&::-webkit-scrollbar]:hidden"
+          className="relative -mx-5 -my-7 flex flex-1 gap-1.5 overflow-x-auto px-5 py-7 [scrollbar-width:none] sm:mx-0 sm:px-0 [&::-webkit-scrollbar]:hidden"
           style={{
             maskImage: `linear-gradient(90deg, ${edges.left ? "transparent" : "#000"}, #000 ${edges.left ? "3rem" : "0"}, #000 calc(100% - ${edges.right ? "3rem" : "0px"}), ${edges.right ? "transparent" : "#000"})`,
             WebkitMaskImage: `linear-gradient(90deg, ${edges.left ? "transparent" : "#000"}, #000 ${edges.left ? "3rem" : "0"}, #000 calc(100% - ${edges.right ? "3rem" : "0px"}), ${edges.right ? "transparent" : "#000"})`,
