@@ -154,7 +154,7 @@ function Home() {
     <main>
       <section className="relative overflow-hidden">
         <HeroOrbs />
-        <div className="relative z-10 mx-auto max-w-4xl px-5 pt-12 pb-12 text-center sm:pt-20 sm:pb-16">
+        <div className="relative z-10 mx-auto max-w-4xl lg:max-w-5xl px-5 pt-12 pb-12 text-center sm:pt-20 sm:pb-16">
           <a
             href={TRUSTPILOT_URL}
             target="_blank"
@@ -172,12 +172,18 @@ function Home() {
             </span>
           </a>
           <h1 className="mt-7 font-sans text-5xl leading-[1.02] font-medium tracking-tight text-ink sm:text-7xl lg:text-8xl">
-            {["A", "Site", "That", "Can", "Take", "the"].map((word, i) => (
+            {["Creative", "Sites,"].map((word, i) => (
               <span key={word + i} className="word-rise" style={{ animationDelay: `${80 + i * 70}ms` }}>
                 {word}&nbsp;
               </span>
             ))}
-            <span className="word-rise" style={{ animationDelay: "560ms" }}>
+            <br className="hidden sm:block" />
+            {["That", "Can", "Take", "An"].map((word, i) => (
+              <span key={word + i} className="word-rise" style={{ animationDelay: `${220 + i * 70}ms` }}>
+                {word}&nbsp;
+              </span>
+            ))}
+            <span className="word-rise" style={{ animationDelay: "500ms" }}>
               <span className="text-shimmer pr-[0.06em] font-display italic">Order</span>.
             </span>
           </h1>
