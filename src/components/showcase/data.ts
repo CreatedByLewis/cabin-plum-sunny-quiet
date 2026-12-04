@@ -48,7 +48,7 @@ export const showcase: Record<string, ShowcaseEntry> = {
       { feature: 3, x: 39, y: 3.4 },
       { feature: 4, x: 63, y: 87.6 },
     ],
-    phone: [{ src: "/work/farmers-box-mobile.jpg", label: "Products", alt: "The Farmers Box product list on a phone: apples, bananas, a large organic juicing box and lemons." }],
+    phone: [{ src: "/work/farmers-box-mobile.jpg", label: "Farm shop", alt: "The Farmers Box farm shop on a phone: check your delivery day, then pick from the organic boxes." }],
     phoneScrolls: true,
   },
   "real-food-delivered": {
@@ -81,31 +81,12 @@ export const showcase: Record<string, ShowcaseEntry> = {
       { src: "/work/macro-kitchen-mobile.jpg", label: "Home", alt: "The Macro Kitchen on a phone: The Week, Already Cooked, with Build Your Plan and Browse The Menu." },
       { src: "/work/macro-kitchen-plan-mobile.jpg", label: "Build your plan", alt: "The Macro Kitchen Build Your Plan page on a phone, with the countdown to Wednesday’s delivery and who’s eating." },
       { src: "/work/macro-kitchen-menu-mobile.jpg", label: "Menu", alt: "The Macro Kitchen menu on a phone: ten mains and five breakfasts, with a 30g+ protein filter." },
-      { src: "/work/macro-kitchen-week-mobile.jpg", label: "Plan your week", alt: "The Macro Kitchen week planner on a phone: Build Muscle, five days with breakfast, and the protein and calories for each day." },
-    ],
-  },
-  pocketplan: {
-    accent: "#a9b78c",
-    colours: ["#1f1d1a", "#4e5a3c", "#eae4da", "#f5f2ed"],
-    hotspots: [
-      { feature: 0, x: 47.2, y: 62.8 },
-      { feature: 2, x: 40.2, y: 3.6 },
-      { feature: 3, x: 88.6, y: 3.6 },
-      { feature: 4, x: 47.6, y: 3.6 },
-    ],
-    phoneFeature: 1,
-    phoneFeatureScreen: 2,
-    phone: [
-      { src: "/work/pocketplan-mobile.jpg", label: "Home", alt: "PocketPlan on a phone: Eat Well, Without The Rules, with Start your plan." },
-      { src: "/work/pocketplan-recipes-mobile.jpg", label: "Library", alt: "The PocketPlan recipe library on a phone: 29 recipes live in Block 1, split by breakfast, lunch, dinner and snacks." },
-      { src: "/work/pocketplan-recipe-mobile.jpg", label: "Recipes", alt: "A PocketPlan recipe card on a phone: High Protein Breakfast Burrito, 35g protein and 462 kcal." },
-      { src: "/work/pocketplan-learn-mobile.jpg", label: "Learn", alt: "PocketPlan Learn guides on a phone: The Thinking Behind The Plan." },
-      { src: "/work/pocketplan-train-mobile.jpg", label: "Train", alt: "Train With Pocket on a phone: what do you most want to work on?" },
+      { src: "/work/macro-kitchen-week-mobile.jpg", label: "Meals per week", alt: "The Macro Kitchen plan builder on a phone: 5, 7, 10 or 14 meals a week, from £40." },
     ],
   },
   zanapoli: {
-    accent: "#e8692e",
-    colours: ["#0f1a26", "#1a2a3c", "#f3ead8", "#e8692e"],
+    accent: "#f2c230",
+    colours: ["#0f1a26", "#1a2a3c", "#f3ead8", "#f2c230"],
     hotspots: [
       { feature: 0, x: 60.1, y: 4.1 },
       { feature: 2, x: 24.4, y: 86.2 },

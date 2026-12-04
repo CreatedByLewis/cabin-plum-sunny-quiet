@@ -341,59 +341,6 @@ export const projects: Project[] = [
       { label: "Repeat", value: "Every week, or once" },
     ],
   },
-  {
-    slug: "pocketplan",
-    index: "07",
-    name: "PocketPlan",
-    summary: "Coming soon. High-protein recipes and meal plans from a North East PT, with new recipes every six weeks.",
-    image: "/work/pocketplan.jpg",
-    mobileImage: "/work/pocketplan-mobile.jpg",
-    imageAlt: "The PocketPlan homepage: “Eat Well, Without The Rules.”, with Start your plan and a taste of the recipe library.",
-    url: "/work/pocketplan",
-    urlLabel: "Coming soon",
-    browserLabel: "yourpocketplan.co.uk",
-    status: "in-progress",
-    soonLabel: "Coming soon",
-    lede: "A members’ library of high-protein recipes from a North East personal trainer, with a fresh block every six weeks. Opening soon.",
-    role: "Design and build",
-    year: "2026",
-    focus: "A recipe library that grows",
-    quote: "Eat well, without the rules.",
-    result:
-      "Members get 24 or more high-protein recipes every six weeks with the macros worked out, plus short guides and a members’ community. Pocket’s own PT clients get in free with a client code, and anyone can book an intro call to train with her.",
-    brief: [
-      "Pocket is a personal trainer in the North East who writes recipes and meal plans for her clients. PocketPlan opens that library up, with a new block of recipes every six weeks for standard, pescatarian and vegetarian diets.",
-      "The site had to feel calm and clean, sell a membership, let her clients in without paying, and let Pocket add recipes and guides herself.",
-    ],
-    built: [
-      {
-        title: "A library that grows every six weeks",
-        detail: "Each block of 24 or more recipes unlocks on its own, so members never have to download or remember anything.",
-      },
-      {
-        title: "The macros, worked out",
-        detail: "Protein, carbs, fat and calories per serving on every recipe, with filters for each meal and each diet.",
-      },
-      {
-        title: "Learn guides",
-        detail: "Short guides from Pocket on protein, portions, training and habits, with the research explained and the jargon left out.",
-      },
-      {
-        title: "Clients get in free",
-        detail: "Pocket’s PT clients sign up with the client code she sends them and get full access, with no payment.",
-      },
-      {
-        title: "Train with Pocket",
-        detail: "A few quick questions about goals and experience, then a free 15-minute intro call to talk it through.",
-      },
-    ],
-    specs: [
-      { label: "Recipes", value: "24+ every six weeks" },
-      { label: "Diets", value: "Standard, pescatarian, vegetarian" },
-      { label: "Membership", value: "Opening soon" },
-      { label: "Built on", value: "WordPress" },
-    ],
-  },
 ];
 
 export const packages: Package[] = [

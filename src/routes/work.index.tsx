@@ -9,7 +9,7 @@ export const Route = createFileRoute("/work/")({
     seo({
       title: "Web Design Portfolio & Ecommerce Case Studies | CreatedByLewis",
       description:
-        "Websites that take orders: ZaNapoli, Tayu, The Macro Kitchen, JKitchen Cooks, Real Food Delivered and The Farmers Box, plus PocketPlan.",
+        "Websites that take orders: ZaNapoli, Tayu, The Macro Kitchen, JKitchen Cooks, Real Food Delivered and The Farmers Box.",
       path: "/work",
       schema: [
         webPage("/work", "Web design portfolio", undefined, "CollectionPage"),
@@ -69,16 +69,6 @@ const decks: Record<
     points: ["A new menu every week", "Macros on every dish", "Wednesday and Saturday drops"],
     colours: ["#24301c", "#5a6840", "#f4efe6", "#d8bf86"],
   },
-  pocketplan: {
-    stack: "/work/pp-stack.jpg",
-    headline: "A recipe library that grows every six weeks.",
-    points: [
-      "24+ recipes a block, macros done",
-      "Standard, pescatarian and vegetarian",
-      "PT clients get in with a code",
-    ],
-    colours: ["#1f1d1a", "#4e5a3c", "#eae4da", "#f5f2ed"],
-  },
   zanapoli: {
     stack: "/work/zn-stack.jpg",
     headline: "Two pizza restaurants, one page.",
@@ -110,7 +100,7 @@ function Work() {
           Sites that take the order.
         </h1>
         <p className="mt-4 max-w-xl text-muted">
-          Six live sites and one launching soon, each built around what the business sells.
+          Six live sites, each built around what the business sells.
         </p>
       </section>
       {projects.map((project) => {
