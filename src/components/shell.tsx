@@ -1,9 +1,19 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { ArrowRight, Instagram, Menu, X } from "lucide-react";
-import { useEffect, useState, type ReactNode } from "react";
+import { TabBar } from "glisse";
+import { forwardRef, useEffect, useState, type AnchorHTMLAttributes, type ReactNode } from "react";
 import { Stars, TrustpilotMark } from "@/components/testimonials";
 import { TRUSTPILOT_URL, testimonials } from "@/lib/testimonials";
 import { cn } from "@/lib/utils";
+import { GlassFill } from "@/components/ui/glass-fill";
+
+/** Lets Glisse's tab bar navigate with the site's router instead of a full page load. */
+const RouterLink = forwardRef<
+  HTMLAnchorElement,
+  AnchorHTMLAttributes<HTMLAnchorElement> & { href: string }
+>(function RouterLink({ href, ...rest }, ref) {
+  return <Link ref={ref} to={href} {...rest} />;
+});
 
 const links = [
   { label: "Work", to: "/work" },
@@ -57,13 +67,12 @@ function Header() {
   }, [open]);
 
   const isActive = (to: string) => pathname === to || pathname.startsWith(`${to}/`);
-  const solid = scrolled || open;
 
   return (
     <header
       className={cn(
         "sticky top-0 z-30 border-b transition-[background-color,border-color,backdrop-filter] duration-300",
-        solid ? "border-line/70 bg-paper/95 backdrop-blur-xl backdrop-saturate-150" : "border-transparent bg-transparent",
+        open ? "border-line/70 bg-paper" : "border-transparent bg-transparent",
       )}
     >
       <div
@@ -72,44 +81,34 @@ function Header() {
           scrolled ? "h-16" : "h-[4.5rem]",
         )}
       >
-        <Link to="/" className="flex items-center gap-2.5 text-ink" aria-label="CreatedByLewis, home">
+        <Link
+          to="/"
+          className="relative z-10 flex items-center gap-2.5 text-ink"
+          aria-label="CreatedByLewis, home"
+        >
           <Wordmark />
         </Link>
 
-        <nav
-          className="hidden items-center gap-1 rounded-full border border-line bg-card/50 p-1 backdrop-blur md:flex"
-          aria-label="Primary"
-        >
-          {links.map((link) => {
-            const active = isActive(link.to);
-            return (
-              <Link
-                key={link.label}
-                to={link.to}
-                aria-current={active ? "page" : undefined}
-                className={cn(
-                  "relative inline-flex min-h-9 items-center rounded-full px-4 text-sm transition-colors duration-200",
-                  active ? "bg-paper text-ink shadow-[inset_0_0_0_1px_var(--color-line)]" : "text-muted hover:bg-paper/60 hover:text-ink",
-                )}
-              >
-                {link.label}
-                {active ? (
-                  <span aria-hidden className="absolute inset-x-4 -bottom-px h-px bg-gradient-to-r from-transparent via-signal to-transparent" />
-                ) : null}
-              </Link>
-            );
-          })}
+        <nav className="hidden md:block" aria-label="Primary">
+          <TabBar
+            className="site-tabs"
+            aria-label="Pages"
+            items={links.map((link) => ({ value: link.to, label: link.label, href: link.to }))}
+            value={links.find((link) => isActive(link.to))?.to ?? null}
+            link={RouterLink}
+          />
         </nav>
 
-        <div className="hidden items-center gap-5 md:flex">
+        <div className="hidden items-center gap-2.5 md:flex">
           <Link
             to="/book"
             aria-current={isActive("/book") ? "page" : undefined}
             className={cn(
-              "inline-flex min-h-11 items-center gap-2 text-sm transition-colors duration-200 hover:text-ink",
-              isActive("/book") ? "text-ink" : "text-muted",
+              "glass-btn inline-flex min-h-11 items-center gap-2 rounded-full px-5 text-sm transition-colors duration-200 hover:text-ink",
+              isActive("/book") ? "text-ink" : "text-ink/80",
             )}
           >
+            <GlassFill />
             <span className="relative flex size-2" aria-hidden>
               <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-50 [animation-duration:2.4s]" />
               <span className="relative inline-flex size-2 rounded-full bg-emerald-400" />
@@ -118,20 +117,25 @@ function Header() {
           </Link>
           <Link
             to="/start"
-            className="group inline-flex min-h-11 items-center gap-2 rounded-full bg-ink px-5 text-sm font-medium text-paper transition-[background-color,scale] duration-200 hover:bg-ink/90 active:scale-[0.96]"
+            className="group inline-flex min-h-11 items-center gap-2 glass-btn-filled rounded-full px-5 text-sm font-medium"
           >
+            <GlassFill filled />
             Start a project
-            <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden />
+            <ArrowRight
+              className="size-4 transition-transform duration-200 group-hover:translate-x-0.5"
+              aria-hidden
+            />
           </Link>
         </div>
 
         <button
           type="button"
-          className="inline-flex size-11 items-center justify-center rounded-full border border-line bg-card/50 text-ink md:hidden"
+          className="glass-btn inline-flex size-11 items-center justify-center rounded-full md:hidden"
           aria-expanded={open}
           aria-controls="mobile-nav"
           onClick={() => setOpen((value) => !value)}
         >
+          <GlassFill />
           <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
           {open ? <X className="size-5" aria-hidden /> : <Menu className="size-5" aria-hidden />}
         </button>
@@ -151,7 +155,9 @@ function Header() {
                   aria-current={isActive(link.to) ? "page" : undefined}
                   className="flex min-h-14 items-center justify-between font-display text-3xl text-ink"
                 >
-                  <span className={isActive(link.to) ? "italic text-signal" : undefined}>{link.label}</span>
+                  <span className={isActive(link.to) ? "italic text-signal" : undefined}>
+                    {link.label}
+                  </span>
                   <ArrowRight className="size-5 text-muted" aria-hidden />
                 </Link>
               </li>
@@ -160,15 +166,17 @@ function Header() {
           <div className="mt-5 grid gap-3">
             <Link
               to="/start"
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-ink text-sm font-medium text-paper"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full glass-btn-filled text-sm font-medium"
             >
+              <GlassFill filled />
               Start a project
               <ArrowRight className="size-4" aria-hidden />
             </Link>
             <Link
               to="/book"
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-line text-sm font-medium text-ink"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full glass-btn text-sm font-medium"
             >
+              <GlassFill />
               <span className="size-2 rounded-full bg-emerald-400" aria-hidden />
               Book a free call
             </Link>
@@ -206,7 +214,12 @@ function Wordmark() {
 
 function ClosingCta() {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
-  if (pathname.startsWith("/start") || pathname.startsWith("/book") || pathname.startsWith("/enquiries")) return null;
+  if (
+    pathname.startsWith("/start") ||
+    pathname.startsWith("/book") ||
+    pathname.startsWith("/enquiries")
+  )
+    return null;
   return (
     <section className="border-t border-line">
       <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
@@ -233,14 +246,16 @@ function ClosingCta() {
           <div className="relative mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Link
               to="/book"
-              className="inline-flex min-h-11 items-center justify-center rounded-full bg-ink px-6 text-sm font-medium text-paper transition-[background-color,scale] duration-200 hover:bg-ink/90 active:scale-[0.96]"
+              className="inline-flex min-h-11 items-center justify-center rounded-full glass-btn-filled px-6 text-sm font-medium"
             >
+              <GlassFill filled />
               Book a call
             </Link>
             <Link
               to="/estimate"
-              className="inline-flex min-h-11 items-center justify-center rounded-full border border-ink/30 px-6 text-sm font-medium text-ink transition-colors duration-200 hover:border-ink"
+              className="inline-flex min-h-11 items-center justify-center rounded-full glass-btn px-6 text-sm font-medium"
             >
+              <GlassFill />
               Get an estimate
             </Link>
           </div>
@@ -302,16 +317,18 @@ function MobileActionBar() {
         <Link
           to="/book"
           tabIndex={show ? 0 : -1}
-          className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-ink text-sm font-medium text-paper active:scale-[0.97]"
+          className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full glass-btn-filled text-sm font-medium"
         >
+          <GlassFill filled />
           <span className="size-2 rounded-full bg-emerald-500" aria-hidden />
           Book a free call
         </Link>
         <Link
           to="/estimate"
           tabIndex={show ? 0 : -1}
-          className="inline-flex min-h-12 flex-1 items-center justify-center rounded-full border border-ink/30 text-sm font-medium text-ink active:scale-[0.97]"
+          className="inline-flex min-h-12 flex-1 items-center justify-center rounded-full glass-btn text-sm font-medium"
         >
+          <GlassFill />
           Get an estimate
         </Link>
       </div>
@@ -337,7 +354,10 @@ function Footer() {
             <ul className="mt-4 grid gap-1">
               {group.links.map((link) => (
                 <li key={link.to}>
-                  <Link to={link.to} className="inline-flex min-h-9 items-center text-sm text-ink/85 transition-colors hover:text-signal">
+                  <Link
+                    to={link.to}
+                    className="inline-flex min-h-9 items-center text-sm text-ink/85 transition-colors hover:text-signal"
+                  >
                     {link.label}
                   </Link>
                 </li>
@@ -349,12 +369,18 @@ function Footer() {
           <p className="text-xs tracking-widest text-muted uppercase">Contact</p>
           <ul className="mt-4 grid gap-1 text-sm">
             <li>
-              <a href="tel:+447484686442" className="inline-flex min-h-9 items-center text-ink/85 transition-colors hover:text-signal">
+              <a
+                href="tel:+447484686442"
+                className="inline-flex min-h-9 items-center text-ink/85 transition-colors hover:text-signal"
+              >
                 07484 686442
               </a>
             </li>
             <li>
-              <a href="mailto:hello@createdbylewis.com" className="inline-flex min-h-9 items-center text-ink/85 transition-colors hover:text-signal">
+              <a
+                href="mailto:hello@createdbylewis.com"
+                className="inline-flex min-h-9 items-center text-ink/85 transition-colors hover:text-signal"
+              >
                 hello@createdbylewis.com
               </a>
             </li>
@@ -376,12 +402,25 @@ function Footer() {
         <div className="mx-auto flex max-w-6xl flex-col gap-8 px-5 py-8 sm:px-8 md:flex-row md:items-end md:justify-between">
           <div>
             <p className="text-xs tracking-widest text-muted uppercase">Pay with</p>
-            <ul className="mt-4 flex flex-nowrap items-center gap-x-4 sm:gap-x-6" aria-label="Payment methods">
-              <li><ApplePayMark /></li>
-              <li><GooglePayMark /></li>
-              <li><PayPalMark /></li>
-              <li><KlarnaMark /></li>
-              <li><ClearpayMark /></li>
+            <ul
+              className="mt-4 flex flex-nowrap items-center gap-x-4 sm:gap-x-6"
+              aria-label="Payment methods"
+            >
+              <li>
+                <ApplePayMark />
+              </li>
+              <li>
+                <GooglePayMark />
+              </li>
+              <li>
+                <PayPalMark />
+              </li>
+              <li>
+                <KlarnaMark />
+              </li>
+              <li>
+                <ClearpayMark />
+              </li>
             </ul>
           </div>
           <TrustpilotBadge />
@@ -412,7 +451,10 @@ function TrustpilotBadge() {
         {allFive ? <Stars rating={5} size={16} /> : null}
         <span className="text-xs text-muted">
           {count} {count === 1 ? "review" : "reviews"}
-          <span aria-hidden className="ml-1.5 inline-block transition-transform group-hover:translate-x-0.5">
+          <span
+            aria-hidden
+            className="ml-1.5 inline-block transition-transform group-hover:translate-x-0.5"
+          >
             ↗
           </span>
         </span>
@@ -439,10 +481,22 @@ function GooglePayMark() {
   return (
     <span className="inline-flex items-center gap-1.5" aria-label="Google Pay">
       <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden>
-        <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
-        <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
-        <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" />
-        <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" />
+        <path
+          fill="#4285F4"
+          d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
+        />
+        <path
+          fill="#34A853"
+          d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
+        />
+        <path
+          fill="#FBBC05"
+          d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"
+        />
+        <path
+          fill="#EA4335"
+          d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
+        />
       </svg>
       <span className="text-[15px] font-medium tracking-tight text-ink">Pay</span>
     </span>
@@ -460,7 +514,10 @@ function PayPalMark() {
 
 function KlarnaMark() {
   return (
-    <span className="text-[15px] font-black tracking-tight text-ink sm:text-[17px]" aria-label="Klarna">
+    <span
+      className="text-[15px] font-black tracking-tight text-ink sm:text-[17px]"
+      aria-label="Klarna"
+    >
       Klarna<span className="text-[#ff8db8]">.</span>
     </span>
   );
@@ -469,7 +526,9 @@ function KlarnaMark() {
 function ClearpayMark() {
   return (
     <span className="inline-flex flex-col text-ink" aria-label="Clearpay">
-      <span className="text-[14px] font-semibold tracking-tight lowercase sm:text-[16px]">clearpay</span>
+      <span className="text-[14px] font-semibold tracking-tight lowercase sm:text-[16px]">
+        clearpay
+      </span>
       <span className="mt-0.5 h-0.5 w-full rounded-full bg-[#00d37f]" />
     </span>
   );

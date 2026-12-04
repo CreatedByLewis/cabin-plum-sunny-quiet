@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { TRUSTPILOT_URL, testimonials, type Testimonial } from "@/lib/testimonials";
+import { GlassFill } from "@/components/ui/glass-fill";
 
 const TP_GREEN = "#00b67a";
 
@@ -10,10 +11,17 @@ export function Stars({ rating, size = 22 }: { rating: number; size?: number }) 
         <span
           key={i}
           className="grid place-items-center"
-          style={{ width: size, height: size, background: i < rating ? TP_GREEN : "var(--color-line)" }}
+          style={{
+            width: size,
+            height: size,
+            background: i < rating ? TP_GREEN : "var(--color-line)",
+          }}
         >
           <svg viewBox="0 0 24 24" width={size * 0.68} height={size * 0.68} aria-hidden>
-            <path fill="#fff" d="M12 2.5l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.7l7.1-.6z" />
+            <path
+              fill="#fff"
+              d="M12 2.5l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.7l7.1-.6z"
+            />
           </svg>
         </span>
       ))}
@@ -25,7 +33,10 @@ export function TrustpilotMark({ className = "" }: { className?: string }) {
   return (
     <span className={`inline-flex items-center gap-1.5 font-medium text-ink ${className}`}>
       <svg viewBox="0 0 24 24" className="size-[1.1em]" aria-hidden>
-        <path fill={TP_GREEN} d="M12 1.5l3.1 7.2 7.8.7-5.9 5.1 1.8 7.7L12 18.1l-6.8 4.1 1.8-7.7-5.9-5.1 7.8-.7z" />
+        <path
+          fill={TP_GREEN}
+          d="M12 1.5l3.1 7.2 7.8.7-5.9 5.1 1.8 7.7L12 18.1l-6.8 4.1 1.8-7.7-5.9-5.1 7.8-.7z"
+        />
       </svg>
       Trustpilot
     </span>
@@ -48,7 +59,10 @@ function Review({ item, firstLineBold }: { item: Testimonial; firstLineBold: boo
 
   return (
     <figure className="lift relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-card p-7 sm:p-9">
-      <div aria-hidden className="pointer-events-none absolute -right-24 -bottom-24 size-72 rounded-full bg-signal/10 blur-3xl" />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -right-24 -bottom-24 size-72 rounded-full bg-signal/10 blur-3xl"
+      />
 
       <div className="relative flex flex-wrap items-center justify-between gap-3">
         <Stars rating={item.rating} />
@@ -57,13 +71,17 @@ function Review({ item, firstLineBold }: { item: Testimonial; firstLineBold: boo
         </time>
       </div>
 
-      <h3 className="relative mt-6 font-display text-2xl leading-tight text-ink sm:text-[1.75rem]">{item.title}</h3>
+      <h3 className="relative mt-6 font-display text-2xl leading-tight text-ink sm:text-[1.75rem]">
+        {item.title}
+      </h3>
 
       <blockquote
         id={id}
         className={
           "relative mt-4 space-y-4 text-[15px] leading-relaxed text-muted " +
-          (clamped ? "max-h-[11.5rem] overflow-hidden [mask-image:linear-gradient(180deg,#000_55%,transparent)]" : "")
+          (clamped
+            ? "max-h-[11.5rem] overflow-hidden [mask-image:linear-gradient(180deg,#000_55%,transparent)]"
+            : "")
         }
       >
         {item.body.map((para, i) =>
@@ -124,15 +142,19 @@ export function Testimonials() {
             href={TRUSTPILOT_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex min-h-11 items-center gap-3 rounded-full border border-line bg-card px-5 py-2.5 text-sm transition-colors hover:border-ink/40"
+            className="group inline-flex min-h-11 items-center gap-3 rounded-full glass-btn px-5 py-2.5 text-sm"
           >
+            <GlassFill />
             <TrustpilotMark />
             <span className="h-4 w-px bg-line" aria-hidden />
             <span className="text-muted">
               {testimonials.length} {testimonials.length === 1 ? "review" : "reviews"}
               {allFive ? ", all 5 stars" : ""}
             </span>
-            <span aria-hidden className="text-muted transition-transform group-hover:translate-x-0.5">
+            <span
+              aria-hidden
+              className="text-muted transition-transform group-hover:translate-x-0.5"
+            >
               ↗
             </span>
           </a>
@@ -154,7 +176,9 @@ export function Testimonials() {
         >
           <span className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
             <TrustpilotMark className="text-lg" />
-            <span className="font-display text-xl leading-snug text-ink sm:text-2xl">Worked with me? I’d love to hear how it went.</span>
+            <span className="font-display text-xl leading-snug text-ink sm:text-2xl">
+              Worked with me? I’d love to hear how it went.
+            </span>
           </span>
           <span className="inline-flex shrink-0 items-center gap-2 text-sm font-medium text-ink">
             Read or leave a review

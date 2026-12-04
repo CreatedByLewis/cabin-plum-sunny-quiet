@@ -12,6 +12,7 @@ import {
   type SupportAttachment,
 } from "@/lib/support";
 import { cn } from "@/lib/utils";
+import { GlassFill } from "@/components/ui/glass-fill";
 
 const DOCS_URL = "/portion/docs";
 
@@ -22,7 +23,10 @@ export const Route = createFileRoute("/support")({
       description:
         "Get help with your CreatedByLewis Shopify theme. Send a support request with screenshots and get a reply within two working days.",
       path: "/support",
-      schema: [webPage("/support", "Theme support", undefined, "ContactPage"), breadcrumbs([["Support", "/support"]])],
+      schema: [
+        webPage("/support", "Theme support", undefined, "ContactPage"),
+        breadcrumbs([["Support", "/support"]]),
+      ],
     }),
   component: SupportPage,
 });
@@ -53,7 +57,10 @@ function SupportPage() {
     const wrongType = picked.find((file) => !ALLOWED_TYPES.includes(file.type));
     const bytes = next.reduce((sum, file) => sum + file.size, 0);
     if (wrongType) {
-      setErrors((current) => ({ ...current, files: `${wrongType.name} isn't an image, PDF or text file.` }));
+      setErrors((current) => ({
+        ...current,
+        files: `${wrongType.name} isn't an image, PDF or text file.`,
+      }));
     } else if (bytes > MAX_ATTACHMENT_BYTES) {
       setErrors((current) => ({ ...current, files: "Keep your files under 3 MB together." }));
     } else {
@@ -73,7 +80,8 @@ function SupportPage() {
     setFailure("");
     const next: Errors = {};
     if (!name.trim()) next.name = "Add your name.";
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) next.email = "That email doesn't look right.";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()))
+      next.email = "That email doesn't look right.";
     if (!storeUrl.trim()) next.storeUrl = "Add your store address so I can take a look.";
     if (message.trim().length < 10) next.message = "Tell me a little more about what's happening.";
     setErrors(next);
@@ -85,7 +93,11 @@ function SupportPage() {
     setSending(true);
     try {
       const attachments: SupportAttachment[] = await Promise.all(
-        files.map(async (file) => ({ name: file.name, type: file.type, data: await toBase64(file) })),
+        files.map(async (file) => ({
+          name: file.name,
+          type: file.type,
+          data: await toBase64(file),
+        })),
       );
       const result = await sendSupportRequest({
         data: {
@@ -117,19 +129,30 @@ function SupportPage() {
     return (
       <main className="mx-auto max-w-2xl px-5 py-12 sm:px-8 sm:py-16">
         <p className="text-xs tracking-widest text-muted uppercase">Theme support</p>
-        <h1 className="mt-4 font-display text-5xl leading-display font-medium text-ink sm:text-6xl">Request received.</h1>
+        <h1 className="mt-4 font-display text-5xl leading-display font-medium text-ink sm:text-6xl">
+          Request received.
+        </h1>
         <p className="mt-4 text-muted" role="status">
-          Thanks{name ? `, ${name.split(" ")[0]}` : ""}. {sentRef ? <>Your reference is <span className="text-ink">{sentRef}</span>. </> : null}
+          Thanks{name ? `, ${name.split(" ")[0]}` : ""}.{" "}
+          {sentRef ? (
+            <>
+              Your reference is <span className="text-ink">{sentRef}</span>.{" "}
+            </>
+          ) : null}
           I've emailed you a copy, and I'll reply within two working days, usually much sooner.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
           <a
             href={DOCS_URL}
-            className="inline-flex min-h-11 items-center rounded-full border border-ink px-5 text-sm font-medium text-ink hover:bg-ink hover:text-paper"
+            className="inline-flex min-h-11 items-center rounded-full glass-btn px-5 text-sm font-medium"
           >
+            <GlassFill />
             Read the documentation
           </a>
-          <Link to="/" className="inline-flex min-h-11 items-center px-2 text-sm text-muted hover:text-ink">
+          <Link
+            to="/"
+            className="inline-flex min-h-11 items-center px-2 text-sm text-muted hover:text-ink"
+          >
             Back home
           </Link>
         </div>
@@ -140,10 +163,12 @@ function SupportPage() {
   return (
     <main className="mx-auto max-w-2xl px-5 py-12 sm:px-8 sm:py-16">
       <p className="text-xs tracking-widest text-muted uppercase">Theme support</p>
-      <h1 className="mt-4 font-display text-5xl leading-display font-medium text-ink sm:text-6xl">How Can I Help?</h1>
+      <h1 className="mt-4 font-display text-5xl leading-display font-medium text-ink sm:text-6xl">
+        How Can I Help?
+      </h1>
       <p className="mt-4 max-w-xl text-muted">
-        For merchants using a CreatedByLewis Shopify theme. Tell me what's happening, add a screenshot if you can,
-        and I'll reply within two working days.
+        For merchants using a CreatedByLewis Shopify theme. Tell me what's happening, add a
+        screenshot if you can, and I'll reply within two working days.
       </p>
       <p className="mt-3 text-sm text-muted">
         Setting up for the first time?{" "}
@@ -183,7 +208,12 @@ function SupportPage() {
           </Field>
         </div>
 
-        <Field id="storeUrl" label="Store address" hint="Your .myshopify.com or custom domain" error={errors.storeUrl}>
+        <Field
+          id="storeUrl"
+          label="Store address"
+          hint="Your .myshopify.com or custom domain"
+          error={errors.storeUrl}
+        >
           <input
             id="storeUrl"
             name="storeUrl"
@@ -199,14 +229,26 @@ function SupportPage() {
 
         <div className="grid gap-6 sm:grid-cols-2">
           <Field id="theme" label="Theme">
-            <select id="theme" name="theme" value={theme} onChange={(event) => setTheme(event.target.value)} className={inputClass(false)}>
+            <select
+              id="theme"
+              name="theme"
+              value={theme}
+              onChange={(event) => setTheme(event.target.value)}
+              className={inputClass(false)}
+            >
               {SUPPORTED_THEMES.map((option) => (
                 <option key={option}>{option}</option>
               ))}
             </select>
           </Field>
           <Field id="topic" label="What's it about?">
-            <select id="topic" name="topic" value={topic} onChange={(event) => setTopic(event.target.value)} className={inputClass(false)}>
+            <select
+              id="topic"
+              name="topic"
+              value={topic}
+              onChange={(event) => setTopic(event.target.value)}
+              className={inputClass(false)}
+            >
               {SUPPORT_TOPICS.map((option) => (
                 <option key={option}>{option}</option>
               ))}
@@ -254,7 +296,10 @@ function SupportPage() {
             {files.length ? (
               <ul className="space-y-2" aria-label="Attached files">
                 {files.map((file, index) => (
-                  <li key={`${file.name}-${index}`} className="flex items-center justify-between gap-3 text-sm">
+                  <li
+                    key={`${file.name}-${index}`}
+                    className="flex items-center justify-between gap-3 text-sm"
+                  >
                     <span className="min-w-0 truncate text-ink">
                       {file.name} <span className="text-muted">· {formatSize(file.size)}</span>
                     </span>
@@ -280,7 +325,9 @@ function SupportPage() {
                 {files.length ? "Add another file" : "Add files"}
               </Button>
             ) : null}
-            {files.length ? <p className="mt-2 text-xs text-muted">{formatSize(totalBytes)} of 3 MB used</p> : null}
+            {files.length ? (
+              <p className="mt-2 text-xs text-muted">{formatSize(totalBytes)} of 3 MB used</p>
+            ) : null}
           </div>
           {errors.files ? (
             <p id="files-error" className="mt-1.5 text-sm text-signal" role="alert">
@@ -291,11 +338,21 @@ function SupportPage() {
 
         <div aria-hidden="true" className="absolute left-[-9999px] h-px w-px overflow-hidden">
           <label htmlFor="company">Company</label>
-          <input id="company" name="company" tabIndex={-1} autoComplete="off" value={company} onChange={(event) => setCompany(event.target.value)} />
+          <input
+            id="company"
+            name="company"
+            tabIndex={-1}
+            autoComplete="off"
+            value={company}
+            onChange={(event) => setCompany(event.target.value)}
+          />
         </div>
 
         {failure ? (
-          <p className="rounded-md border border-signal bg-card px-4 py-3 text-sm text-ink" role="alert">
+          <p
+            className="rounded-md border border-signal bg-card px-4 py-3 text-sm text-ink"
+            role="alert"
+          >
             {failure}
           </p>
         ) : null}
@@ -309,8 +366,8 @@ function SupportPage() {
       </form>
 
       <p className="mt-12 text-sm text-muted">
-        Support covers setting up the theme's features, questions about its settings and fixing theme bugs. It doesn't
-        cover custom design changes or third-party apps, but{" "}
+        Support covers setting up the theme's features, questions about its settings and fixing
+        theme bugs. It doesn't cover custom design changes or third-party apps, but{" "}
         <Link to="/book" className="text-ink underline decoration-line underline-offset-4">
           I'm happy to quote
         </Link>{" "}
@@ -361,7 +418,9 @@ function inputClass(invalid: boolean) {
 }
 
 function formatSize(bytes: number) {
-  return bytes < 1024 * 1024 ? `${Math.max(1, Math.round(bytes / 1024))} KB` : `${(bytes / 1024 / 1024).toFixed(1)} MB`;
+  return bytes < 1024 * 1024
+    ? `${Math.max(1, Math.round(bytes / 1024))} KB`
+    : `${(bytes / 1024 / 1024).toFixed(1)} MB`;
 }
 
 function toBase64(file: File) {

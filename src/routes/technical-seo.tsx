@@ -5,10 +5,12 @@ import { ButtonAnchor, ButtonLink } from "@/components/ui/button";
 import { Stars, TrustpilotMark } from "@/components/testimonials";
 import { BUSINESS_ID, SITE_URL, breadcrumbs, seo, webPage } from "@/lib/seo";
 import { TRUSTPILOT_URL, testimonials } from "@/lib/testimonials";
+import { GlassFill } from "@/components/ui/glass-fill";
 
 const PATH = "/technical-seo";
 
-const GRADIENT = "bg-gradient-to-r from-[#8b7cf7] via-[#d46a9a] to-[#5ec4d8] bg-clip-text text-transparent";
+const GRADIENT =
+  "bg-gradient-to-r from-[#8b7cf7] via-[#d46a9a] to-[#5ec4d8] bg-clip-text text-transparent";
 
 const reasons = [
   {
@@ -33,42 +35,76 @@ const services = [
   {
     title: "Site Audit and Fixes",
     body: "I go through the site the way Google does, page by page, and list everything stopping it from being read, indexed or ranked. Then I fix it.",
-    points: ["A full crawl of every page", "Broken links and crawl errors", "Duplicate and thin pages", "Problems that only show on phones"],
+    points: [
+      "A full crawl of every page",
+      "Broken links and crawl errors",
+      "Duplicate and thin pages",
+      "Problems that only show on phones",
+    ],
   },
   {
     title: "Speed and Core Web Vitals",
     body: "A slow page loses the sale before it loses the ranking. I find what's weighing each page down and trim it.",
-    points: ["Images sized and compressed properly", "Unused code and scripts removed", "The first screen loaded first", "Faster responses from the server"],
+    points: [
+      "Images sized and compressed properly",
+      "Unused code and scripts removed",
+      "The first screen loaded first",
+      "Faster responses from the server",
+    ],
   },
   {
     title: "Mobile First",
     body: "Google ranks you on the phone version of your site, and that's where most of your customers are anyway. It has to work properly there.",
-    points: ["Text and buttons sized for thumbs", "Layouts that don't jump as they load", "Pages that fit every screen"],
+    points: [
+      "Text and buttons sized for thumbs",
+      "Layouts that don't jump as they load",
+      "Pages that fit every screen",
+    ],
   },
   {
     title: "Structured Data",
     body: "Extra code that tells search engines exactly what's on the page, so your results can show prices, stars, opening hours and answers.",
-    points: ["Product, business, menu and FAQ markup", "Tested for rich results", "Errors in Search Console cleared"],
+    points: [
+      "Product, business, menu and FAQ markup",
+      "Tested for rich results",
+      "Errors in Search Console cleared",
+    ],
   },
   {
     title: "Security and HTTPS",
     body: "Browsers warn people away from sites that aren't secure, and Google notices. Every version of your address should land safely in one place.",
-    points: ["HTTPS on every page", "One address, with the rest redirected", "Mixed content and redirect loops fixed"],
+    points: [
+      "HTTPS on every page",
+      "One address, with the rest redirected",
+      "Mixed content and redirect loops fixed",
+    ],
   },
   {
     title: "URLs and Site Structure",
     body: "Clear addresses and sensible links between pages help people and search engines find their way around, and spread the value of your best pages.",
-    points: ["Short, readable page addresses", "Internal links to the pages that sell", "Canonical tags to stop duplicates competing"],
+    points: [
+      "Short, readable page addresses",
+      "Internal links to the pages that sell",
+      "Canonical tags to stop duplicates competing",
+    ],
   },
   {
     title: "Indexing and Crawling",
     body: "If Google can't reach a page, it can't rank it. I make sure the right pages are open to it and the wrong ones aren't.",
-    points: ["robots.txt and XML sitemap set up", "Search Console connected and checked", "Orphaned and accidentally hidden pages found"],
+    points: [
+      "robots.txt and XML sitemap set up",
+      "Search Console connected and checked",
+      "Orphaned and accidentally hidden pages found",
+    ],
   },
   {
     title: "Shops and Ordering Sites",
     body: "Online shops, meal prep menus and restaurant sites have problems of their own, from filter pages that multiply to products that come and go every week.",
-    points: ["Category and product pages tuned", "Filters and variants kept from duplicating", "Prices and stock shown in search results"],
+    points: [
+      "Category and product pages tuned",
+      "Filters and variants kept from duplicating",
+      "Prices and stock shown in search results",
+    ],
   },
 ];
 
@@ -170,11 +206,17 @@ function TechnicalSeoPage() {
         <div className="relative mx-auto grid max-w-6xl items-center gap-14 px-5 pt-14 pb-16 sm:px-8 sm:pt-20 sm:pb-24 lg:grid-cols-[1fr_1.05fr] lg:gap-10">
           <div>
             <nav aria-label="Breadcrumb" className="rise flex items-center gap-2 text-xs">
-              <Link to="/" className="rounded-full border border-line px-3 py-1.5 text-muted transition-colors hover:text-ink">
+              <Link
+                to="/"
+                className="rounded-full border border-line px-3 py-1.5 text-muted transition-colors hover:text-ink"
+              >
                 Home
               </Link>
               <ChevronRight className="size-3.5 text-muted" aria-hidden />
-              <span aria-current="page" className="rounded-full border border-signal/40 bg-signal/15 px-3 py-1.5 text-ink">
+              <span
+                aria-current="page"
+                className="rounded-full border border-signal/40 bg-signal/15 px-3 py-1.5 text-ink"
+              >
                 Technical SEO
               </span>
             </nav>
@@ -184,9 +226,13 @@ function TechnicalSeoPage() {
             >
               Get your site found with <span className={`italic ${GRADIENT}`}>technical SEO.</span>
             </h1>
-            <p className="rise mt-6 max-w-xl text-lg leading-relaxed text-muted" style={{ animationDelay: "240ms" }}>
-              Google can only rank what it can read. I go through how your website is built, find what's holding it back
-              in search, and fix it myself, so the pages you've worked hard on actually get seen.
+            <p
+              className="rise mt-6 max-w-xl text-lg leading-relaxed text-muted"
+              style={{ animationDelay: "240ms" }}
+            >
+              Google can only rank what it can read. I go through how your website is built, find
+              what's holding it back in search, and fix it myself, so the pages you've worked hard
+              on actually get seen.
             </p>
             <div className="rise mt-8 flex flex-wrap gap-3" style={{ animationDelay: "320ms" }}>
               <ButtonLink to="/book">Book a free call</ButtonLink>
@@ -209,14 +255,19 @@ function TechnicalSeoPage() {
                 Faster, Clearer, <span className="italic text-signal">Easier to Find.</span>
               </h2>
               <p className="mt-5 max-w-md leading-relaxed text-muted">
-                Most of what decides whether a page ranks is invisible to the people using it. I look after all of it, so
-                you can get on with running the business.
+                Most of what decides whether a page ranks is invisible to the people using it. I
+                look after all of it, so you can get on with running the business.
               </p>
             </div>
             <ol className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2">
               {reasons.map((r, i) => (
-                <li key={r.title} className="group bg-paper p-6 transition-colors duration-300 hover:bg-card sm:p-7">
-                  <p className={`font-display text-3xl ${GRADIENT}`}>{String(i + 1).padStart(2, "0")}</p>
+                <li
+                  key={r.title}
+                  className="group bg-paper p-6 transition-colors duration-300 hover:bg-card sm:p-7"
+                >
+                  <p className={`font-display text-3xl ${GRADIENT}`}>
+                    {String(i + 1).padStart(2, "0")}
+                  </p>
                   <h3 className="mt-4 font-medium text-ink">{r.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-muted">{r.body}</p>
                 </li>
@@ -241,12 +292,14 @@ function TechnicalSeoPage() {
               <TrustpilotMark className="text-lg" />
               <Stars rating={5} size={22} />
               <span className="text-sm text-muted">
-                Rated 5 stars in every review <ArrowUpRight className="inline size-3.5" aria-hidden />
+                Rated 5 stars in every review{" "}
+                <ArrowUpRight className="inline size-3.5" aria-hidden />
               </span>
             </a>
             <figure>
               <blockquote className="font-display text-2xl leading-snug text-ink sm:text-3xl">
-                “His technical ability and understanding of website development are genuinely impressive.”
+                “His technical ability and understanding of website development are genuinely
+                impressive.”
               </blockquote>
               <figcaption className="mt-4 text-sm text-muted">
                 {review.name}, {review.business}
@@ -275,8 +328,8 @@ function TechnicalSeoPage() {
             </h2>
             <div>
               <p className="max-w-md leading-relaxed text-muted">
-                Speed, structure and a site Google can read from top to bottom: the groundwork that lets everything else
-                you do online pay off.
+                Speed, structure and a site Google can read from top to bottom: the groundwork that
+                lets everything else you do online pay off.
               </p>
               <div className="mt-6">
                 <ButtonLink to="/book">Let's talk</ButtonLink>
@@ -305,7 +358,9 @@ function TechnicalSeoPage() {
             ))}
           </ul>
           <div className="mt-10 flex flex-col gap-4 rounded-2xl border border-line p-6 sm:flex-row sm:items-center sm:justify-between sm:px-8">
-            <p className="font-display text-2xl text-ink">Better rankings start with a quick look.</p>
+            <p className="font-display text-2xl text-ink">
+              Better rankings start with a quick look.
+            </p>
             <ButtonLink to="/book">Book a free call</ButtonLink>
           </div>
         </div>
@@ -316,7 +371,9 @@ function TechnicalSeoPage() {
         <div className="mx-auto grid max-w-6xl gap-8 px-5 py-16 sm:px-8 sm:py-24 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
           <div>
             <p className="eyebrow">FAQs</p>
-            <h2 className="mt-3 font-display text-4xl leading-tight text-ink sm:text-5xl">Questions</h2>
+            <h2 className="mt-3 font-display text-4xl leading-tight text-ink sm:text-5xl">
+              Questions
+            </h2>
           </div>
           <div className="divide-y divide-line border-y border-line">
             {faqs.map((item, i) => (
@@ -345,16 +402,23 @@ function TechnicalSeoPage() {
             <Link to="/packages" className="lift group rounded-2xl border border-line bg-card p-7">
               <p className="flex items-center justify-between font-display text-2xl text-ink">
                 A New Website
-                <ArrowUpRight className="size-5 text-muted transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
+                <ArrowUpRight
+                  className="size-5 text-muted transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                  aria-hidden
+                />
               </p>
               <p className="mt-3 max-w-md text-sm leading-relaxed text-muted">
-                Every site I build comes with all of this done from day one, on Shopify, WordPress or a custom build.
+                Every site I build comes with all of this done from day one, on Shopify, WordPress
+                or a custom build.
               </p>
             </Link>
             <Link to="/blog" className="lift group rounded-2xl border border-line bg-card p-7">
               <p className="flex items-center justify-between font-display text-2xl text-ink">
                 The Blog
-                <ArrowUpRight className="size-5 text-muted transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
+                <ArrowUpRight
+                  className="size-5 text-muted transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                  aria-hidden
+                />
               </p>
               <p className="mt-3 max-w-md text-sm leading-relaxed text-muted">
                 Plain-English advice on platforms, costs and building a website that sells.
@@ -375,7 +439,10 @@ function ServiceSlider() {
     const el = track.current;
     if (!el) return;
     const update = () =>
-      setEdge({ start: el.scrollLeft < 8, end: el.scrollLeft + el.clientWidth > el.scrollWidth - 8 });
+      setEdge({
+        start: el.scrollLeft < 8,
+        end: el.scrollLeft + el.clientWidth > el.scrollWidth - 8,
+      });
     update();
     el.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
@@ -409,8 +476,9 @@ function ServiceSlider() {
               onClick={() => move(-1)}
               disabled={edge.start}
               aria-label="Previous"
-              className="grid size-12 place-items-center rounded-full border border-line text-ink transition-colors hover:border-ink/40 disabled:opacity-30"
+              className="glass-btn grid size-12 place-items-center rounded-full"
             >
+              <GlassFill />
               <ChevronLeft className="size-5" aria-hidden />
             </button>
             <button
@@ -418,8 +486,9 @@ function ServiceSlider() {
               onClick={() => move(1)}
               disabled={edge.end}
               aria-label="Next"
-              className="grid size-12 place-items-center rounded-full border border-line text-ink transition-colors hover:border-ink/40 disabled:opacity-30"
+              className="glass-btn grid size-12 place-items-center rounded-full"
             >
+              <GlassFill />
               <ChevronRight className="size-5" aria-hidden />
             </button>
           </div>
@@ -440,7 +509,8 @@ function ServiceSlider() {
               className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-[#8b7cf7] via-[#d46a9a] to-[#5ec4d8] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
             />
             <p className="font-display text-sm text-signal tabular-nums">
-              {String(i + 1).padStart(2, "0")} <span className="text-muted">/ {String(services.length).padStart(2, "0")}</span>
+              {String(i + 1).padStart(2, "0")}{" "}
+              <span className="text-muted">/ {String(services.length).padStart(2, "0")}</span>
             </p>
             <h3 className="mt-6 font-display text-2xl leading-tight text-ink">{s.title}</h3>
             <p className="mt-3 text-sm leading-relaxed text-muted">{s.body}</p>
@@ -462,14 +532,24 @@ function ServiceSlider() {
 /** Layered hero picture: a client site with the SEO work floating over it. Decorative only. */
 function HeroVisual() {
   return (
-    <div aria-hidden className="seo-hero relative mx-auto aspect-[1/1.08] w-full max-w-[34rem] select-none">
+    <div
+      aria-hidden
+      className="seo-hero relative mx-auto aspect-[1/1.08] w-full max-w-[34rem] select-none"
+    >
       {/* faint guide lines, like a design canvas */}
       <span className="absolute inset-y-0 left-[14%] w-px bg-gradient-to-b from-transparent via-line to-transparent" />
       <span className="absolute inset-y-0 right-[8%] w-px bg-gradient-to-b from-transparent via-line to-transparent" />
 
       {/* the site */}
-      <div className="seo-in absolute top-[3%] right-[15%] left-[20%] h-[86%] overflow-hidden rounded-[1.6rem] border border-white/10 bg-card shadow-[0_50px_100px_-40px_rgba(0,0,0,0.9)]" style={{ animationDelay: "150ms" }}>
-        <img src="/work/macro-kitchen.jpg" alt="" className="size-full object-cover object-[30%_0%]" />
+      <div
+        className="seo-in absolute top-[3%] right-[15%] left-[20%] h-[86%] overflow-hidden rounded-[1.6rem] border border-white/10 bg-card shadow-[0_50px_100px_-40px_rgba(0,0,0,0.9)]"
+        style={{ animationDelay: "150ms" }}
+      >
+        <img
+          src="/work/macro-kitchen.jpg"
+          alt=""
+          className="size-full object-cover object-[30%_0%]"
+        />
         <div className="absolute inset-0 bg-gradient-to-t from-paper/70 via-transparent to-transparent" />
       </div>
 
@@ -478,22 +558,39 @@ function HeroVisual() {
         className="seo-in seo-float absolute top-[20%] left-0 w-[47%] rounded-xl border border-signal/60 bg-paper/90 p-3.5 font-mono text-[10px] leading-[1.65] text-ink/90 shadow-[0_0_0_4px_rgba(139,124,247,0.12),0_30px_60px_-25px_rgba(0,0,0,0.9)] backdrop-blur-md sm:p-4 sm:text-[11.5px]"
         style={{ animationDelay: "350ms" }}
       >
-        <span className="text-muted">&lt;</span><span className="text-[#d46a9a]">title</span><span className="text-muted">&gt;</span>
-        Weekly Meal Prep | Order Online<span className="text-muted">&lt;/</span><span className="text-[#d46a9a]">title</span><span className="text-muted">&gt;</span>
+        <span className="text-muted">&lt;</span>
+        <span className="text-[#d46a9a]">title</span>
+        <span className="text-muted">&gt;</span>
+        Weekly Meal Prep | Order Online<span className="text-muted">&lt;/</span>
+        <span className="text-[#d46a9a]">title</span>
+        <span className="text-muted">&gt;</span>
         <br />
-        <span className="text-muted">&lt;</span><span className="text-[#d46a9a]">link</span> <span className="text-[#5ec4d8]">rel</span>=<span className="text-[#c9c0ff]">"canonical"</span>
+        <span className="text-muted">&lt;</span>
+        <span className="text-[#d46a9a]">link</span> <span className="text-[#5ec4d8]">rel</span>=
+        <span className="text-[#c9c0ff]">"canonical"</span>
         <br />
-        &nbsp;&nbsp;<span className="text-[#5ec4d8]">href</span>=<span className="text-[#c9c0ff]">"/menu"</span> <span className="text-muted">/&gt;</span>
+        &nbsp;&nbsp;<span className="text-[#5ec4d8]">href</span>=
+        <span className="text-[#c9c0ff]">"/menu"</span> <span className="text-muted">/&gt;</span>
         <br />
-        <span className="text-muted">{"{"}</span> <span className="text-[#5ec4d8]">"@type"</span>: <span className="text-[#c9c0ff]">"Product"</span>
+        <span className="text-muted">{"{"}</span> <span className="text-[#5ec4d8]">"@type"</span>:{" "}
+        <span className="text-[#c9c0ff]">"Product"</span>
         <span className="hidden sm:inline">,</span>
         <span className="text-muted sm:hidden"> {"}"}</span>
         <br className="hidden sm:block" />
-        <span className="hidden sm:inline">&nbsp;&nbsp;</span><span className="hidden sm:inline"><span className="text-[#5ec4d8]">"offers"</span>: <span className="text-muted">{"{"}</span> <span className="text-[#5ec4d8]">"price"</span>: <span className="text-[#c9c0ff]">"8.00"</span> <span className="text-muted">{"}"}</span> <span className="text-muted">{"}"}</span></span>
+        <span className="hidden sm:inline">&nbsp;&nbsp;</span>
+        <span className="hidden sm:inline">
+          <span className="text-[#5ec4d8]">"offers"</span>:{" "}
+          <span className="text-muted">{"{"}</span> <span className="text-[#5ec4d8]">"price"</span>:{" "}
+          <span className="text-[#c9c0ff]">"8.00"</span> <span className="text-muted">{"}"}</span>{" "}
+          <span className="text-muted">{"}"}</span>
+        </span>
       </div>
 
       {/* cursor tag */}
-      <div className="seo-in seo-cursor absolute top-[52%] left-[22%] z-10 sm:top-[47%] sm:left-[27%]" style={{ animationDelay: "650ms" }}>
+      <div
+        className="seo-in seo-cursor absolute top-[52%] left-[22%] z-10 sm:top-[47%] sm:left-[27%]"
+        style={{ animationDelay: "650ms" }}
+      >
         <span className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#8b7cf7] to-[#d46a9a] py-2 pr-5 pl-3 text-sm font-semibold text-white shadow-[0_18px_40px_-12px_rgba(212,106,154,0.8)] sm:text-base">
           <svg viewBox="0 0 24 24" className="size-5 -rotate-12 fill-white" aria-hidden>
             <path d="M4 3l16 7-7 2-2 7z" />
@@ -524,7 +621,10 @@ function HeroVisual() {
               className="seo-tick flex items-center gap-2 rounded-lg bg-white/[0.06] px-2.5 py-2 text-[10px] text-ink/90 sm:text-[11.5px]"
               style={{ animationDelay: `${900 + i * 260}ms` }}
             >
-              <span className="grid size-4 shrink-0 place-items-center rounded-full" style={{ background: colour }}>
+              <span
+                className="grid size-4 shrink-0 place-items-center rounded-full"
+                style={{ background: colour }}
+              >
                 <Check className="size-3 text-paper" strokeWidth={3} />
               </span>
               <span className="truncate sm:hidden">{short}</span>
@@ -540,13 +640,39 @@ function HeroVisual() {
         style={{ animationDelay: "700ms" }}
       >
         <div className="flex items-center gap-3 text-[10px] text-muted sm:text-[11px]">
-          <span className="flex items-center gap-1.5"><span className="size-2 rounded-full bg-[#8b7cf7]" />Clicks</span>
-          <span className="flex items-center gap-1.5"><span className="size-2 rounded-full bg-[#5ec4d8]" />Impressions</span>
+          <span className="flex items-center gap-1.5">
+            <span className="size-2 rounded-full bg-[#8b7cf7]" />
+            Clicks
+          </span>
+          <span className="flex items-center gap-1.5">
+            <span className="size-2 rounded-full bg-[#5ec4d8]" />
+            Impressions
+          </span>
         </div>
         <svg viewBox="0 0 220 90" className="mt-2 block w-full overflow-visible" fill="none">
-          <line x1="170" y1="0" x2="170" y2="90" stroke="rgba(255,255,255,0.25)" strokeDasharray="3 4" />
-          <path className="seo-line" d="M0 62 C20 60 30 40 50 38 S80 52 100 44 140 22 170 24 200 20 220 14" stroke="#5ec4d8" strokeWidth="2.5" strokeLinecap="round" />
-          <path className="seo-line" style={{ animationDelay: "250ms" }} d="M0 82 C25 80 35 66 55 64 S90 74 115 62 145 46 170 46 200 40 220 32" stroke="#8b7cf7" strokeWidth="2.5" strokeLinecap="round" />
+          <line
+            x1="170"
+            y1="0"
+            x2="170"
+            y2="90"
+            stroke="rgba(255,255,255,0.25)"
+            strokeDasharray="3 4"
+          />
+          <path
+            className="seo-line"
+            d="M0 62 C20 60 30 40 50 38 S80 52 100 44 140 22 170 24 200 20 220 14"
+            stroke="#5ec4d8"
+            strokeWidth="2.5"
+            strokeLinecap="round"
+          />
+          <path
+            className="seo-line"
+            style={{ animationDelay: "250ms" }}
+            d="M0 82 C25 80 35 66 55 64 S90 74 115 62 145 46 170 46 200 40 220 32"
+            stroke="#8b7cf7"
+            strokeWidth="2.5"
+            strokeLinecap="round"
+          />
           <circle cx="170" cy="24" r="5" fill="#111114" stroke="#5ec4d8" strokeWidth="2" />
           <circle cx="170" cy="46" r="5" fill="#111114" stroke="#8b7cf7" strokeWidth="2" />
         </svg>

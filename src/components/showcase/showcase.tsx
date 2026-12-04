@@ -1,12 +1,31 @@
+import { Glass } from "glisse";
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, ChevronLeft, ChevronRight, Lock, Moon, MousePointerClick, Pause, Play, Sun } from "lucide-react";
-import { useCallback, useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
+import {
+  ArrowUpRight,
+  ChevronLeft,
+  ChevronRight,
+  Lock,
+  Moon,
+  MousePointerClick,
+  Pause,
+  Play,
+  Sun,
+} from "lucide-react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type KeyboardEvent,
+} from "react";
 import { projects, type Project } from "@/lib/content";
 import { Stars } from "@/components/testimonials";
 import { TRUSTPILOT_URL, testimonials } from "@/lib/testimonials";
 import { cn } from "@/lib/utils";
 import { showcase, type ShowcaseEntry } from "./data";
 import { Demo } from "./demos";
+import { GlassFill } from "@/components/ui/glass-fill";
 
 const AUTOPLAY_MS = 9000;
 
@@ -65,7 +84,10 @@ export function Showcase() {
     const row = tabRow.current;
     if (!row) return;
     const update = () =>
-      setEdges({ left: row.scrollLeft > 4, right: row.scrollLeft + row.clientWidth < row.scrollWidth - 4 });
+      setEdges({
+        left: row.scrollLeft > 4,
+        right: row.scrollLeft + row.clientWidth < row.scrollWidth - 4,
+      });
     update();
     row.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
@@ -103,7 +125,7 @@ export function Showcase() {
           aria-label="Projects"
           onKeyDown={onTabKey}
           ref={tabRow}
-          className="relative -mx-5 flex flex-1 gap-1.5 overflow-x-auto px-5 pb-1 [scrollbar-width:none] sm:mx-0 sm:px-0 [&::-webkit-scrollbar]:hidden"
+          className="relative -mx-5 -my-3 flex flex-1 gap-1.5 overflow-x-auto px-5 py-3 [scrollbar-width:none] sm:mx-0 sm:px-0 [&::-webkit-scrollbar]:hidden"
           style={{
             maskImage: `linear-gradient(90deg, ${edges.left ? "transparent" : "#000"}, #000 ${edges.left ? "3rem" : "0"}, #000 calc(100% - ${edges.right ? "3rem" : "0px"}), ${edges.right ? "transparent" : "#000"})`,
             WebkitMaskImage: `linear-gradient(90deg, ${edges.left ? "transparent" : "#000"}, #000 ${edges.left ? "3rem" : "0"}, #000 calc(100% - ${edges.right ? "3rem" : "0px"}), ${edges.right ? "transparent" : "#000"})`,
@@ -122,22 +144,47 @@ export function Showcase() {
                 tabIndex={on ? 0 : -1}
                 onClick={() => select(i)}
                 className={cn(
-                  "group relative min-h-12 shrink-0 overflow-hidden rounded-full border px-3.5 text-left transition-all duration-300 sm:px-4",
-                  on ? "border-[var(--accent)]/60 bg-card text-ink" : "border-line text-muted hover:border-ink/30 hover:text-ink",
+                  "group relative isolate min-h-12 shrink-0 overflow-hidden rounded-full border px-3.5 text-left transition-all duration-300 sm:px-4",
+                  on
+                    ? "border-[var(--accent)]/80 text-ink shadow-[0_0_22px_-4px_var(--accent)]"
+                    : "border-white/15 text-muted hover:border-ink/30 hover:text-ink",
                 )}
               >
+                <Glass
+                  aria-hidden
+                  interactive
+                  tint={
+                    on
+                      ? "color-mix(in srgb, var(--accent) 20%, rgb(255 255 255 / 0.05))"
+                      : "rgb(255 255 255 / 0.05)"
+                  }
+                  className="glass-pill pointer-events-none rounded-full"
+                  style={{ position: "absolute", inset: 0, zIndex: -1 }}
+                />
                 <span className="relative z-10 flex items-center gap-2 text-sm">
-                  <span className={cn("font-display text-xs tabular-nums", on ? "text-[var(--accent)]" : "text-muted")}>{p.index}</span>
+                  <span
+                    className={cn(
+                      "font-display text-xs tabular-nums",
+                      on ? "text-[var(--accent)]" : "text-muted",
+                    )}
+                  >
+                    {p.index}
+                  </span>
                   <span className="font-medium whitespace-nowrap">{p.name}</span>
                   {p.status === "in-progress" ? (
-                    <span className="rounded-full border border-line px-1.5 py-px text-[10px] tracking-wide text-muted uppercase">Soon</span>
+                    <span className="rounded-full border border-line px-1.5 py-px text-[10px] tracking-wide text-muted uppercase">
+                      Soon
+                    </span>
                   ) : null}
                 </span>
                 {on ? (
                   <span
                     key={`${index}-${running}`}
                     aria-hidden
-                    className={cn("absolute bottom-0 left-0 h-0.5 bg-[var(--accent)]", running ? "showcase-progress" : "w-full opacity-40")}
+                    className={cn(
+                      "absolute bottom-0 left-0 h-0.5 bg-[var(--accent)]",
+                      running ? "showcase-progress" : "w-full opacity-40",
+                    )}
                     style={{ animationDuration: `${AUTOPLAY_MS}ms` }}
                   />
                 ) : null}
@@ -146,8 +193,15 @@ export function Showcase() {
           })}
         </div>
         <div className="hidden shrink-0 items-center gap-2 sm:flex">
-          <IconButton label={playing ? "Pause the tour" : "Play the tour"} onClick={() => setPlaying((v) => !v)}>
-            {playing ? <Pause className="size-4" aria-hidden /> : <Play className="size-4" aria-hidden />}
+          <IconButton
+            label={playing ? "Pause the tour" : "Play the tour"}
+            onClick={() => setPlaying((v) => !v)}
+          >
+            {playing ? (
+              <Pause className="size-4" aria-hidden />
+            ) : (
+              <Play className="size-4" aria-hidden />
+            )}
           </IconButton>
           <IconButton label="Previous project" onClick={() => select(index - 1)}>
             <ChevronLeft className="size-5" aria-hidden />
@@ -190,7 +244,9 @@ export function Showcase() {
         <div key={`panel-${project.slug}`} className="showcase-rise min-w-0">
           <div className="flex flex-wrap items-center gap-2">
             <StatusPill project={project} />
-            <span className="text-xs text-muted">{project.role} · {project.year}</span>
+            <span className="text-xs text-muted">
+              {project.role} · {project.year}
+            </span>
           </div>
           <h3 className="mt-4 font-display text-4xl leading-[1.05] text-ink">{project.name}</h3>
           <p className="mt-3 max-w-md leading-relaxed text-muted">{project.lede}</p>
@@ -201,7 +257,11 @@ export function Showcase() {
           <ol className="mt-3 divide-y divide-line border-y border-line">
             {project.built.map((item, i) => {
               const on = focus === i;
-              const where = entry.hotspots.some((h) => h.feature === i) ? "desktop" : entry.phoneFeature === i ? "phone" : null;
+              const where = entry.hotspots.some((h) => h.feature === i)
+                ? "desktop"
+                : entry.phoneFeature === i
+                  ? "phone"
+                  : null;
               return (
                 <li key={item.title}>
                   <button
@@ -217,14 +277,23 @@ export function Showcase() {
                     <span
                       className={cn(
                         "mt-0.5 grid size-6 shrink-0 place-items-center rounded-full border text-[11px] font-medium tabular-nums transition-all duration-200",
-                        on ? "border-[var(--accent)] bg-[var(--accent)] text-[#111114]" : "border-line text-muted group-hover:border-ink/40",
+                        on
+                          ? "border-[var(--accent)] bg-[var(--accent)] text-[#111114]"
+                          : "border-line text-muted group-hover:border-ink/40",
                       )}
                     >
                       {i + 1}
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className="flex items-center justify-between gap-3">
-                        <span className={cn("text-sm font-medium transition-colors", on ? "text-ink" : "text-ink/85")}>{item.title}</span>
+                        <span
+                          className={cn(
+                            "text-sm font-medium transition-colors",
+                            on ? "text-ink" : "text-ink/85",
+                          )}
+                        >
+                          {item.title}
+                        </span>
                         {where ? (
                           <span className="shrink-0 text-[10px] tracking-wider text-muted uppercase opacity-0 transition-opacity group-hover:opacity-100">
                             {where === "phone" ? "On the phone" : "On the page"}
@@ -234,11 +303,15 @@ export function Showcase() {
                       <span
                         className={cn(
                           "grid transition-[grid-template-rows,opacity] duration-300 ease-out",
-                          feature === i ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
+                          feature === i
+                            ? "grid-rows-[1fr] opacity-100"
+                            : "grid-rows-[0fr] opacity-0",
                         )}
                       >
                         <span className="overflow-hidden">
-                          <span className="block pt-1.5 text-sm leading-relaxed text-muted">{item.detail}</span>
+                          <span className="block pt-1.5 text-sm leading-relaxed text-muted">
+                            {item.detail}
+                          </span>
                         </span>
                       </span>
                     </span>
@@ -256,7 +329,12 @@ export function Showcase() {
               </span>
               Try it
             </p>
-            <Demo slug={project.slug} accent={entry.accent} phoneScreen={phoneScreen} onPhoneScreen={setPhoneScreen} />
+            <Demo
+              slug={project.slug}
+              accent={entry.accent}
+              phoneScreen={phoneScreen}
+              onPhoneScreen={setPhoneScreen}
+            />
           </div>
 
           {quote ? (
@@ -284,17 +362,21 @@ export function Showcase() {
             <Link
               to="/work/$slug"
               params={{ slug: project.slug }}
-              className="inline-flex min-h-11 items-center gap-2 rounded-full bg-ink px-5 text-sm font-medium text-paper transition-[background-color,scale] duration-200 hover:bg-ink/90 active:scale-[0.96]"
+              className="inline-flex min-h-11 items-center gap-2 rounded-full glass-btn-filled px-5 text-sm font-medium"
             >
-              {project.status === "in-progress" ? `Read about ${project.name}` : "View the case study"}
+              <GlassFill filled />
+              {project.status === "in-progress"
+                ? `Read about ${project.name}`
+                : "View the case study"}
             </Link>
             {project.status === "in-progress" ? null : (
               <a
                 href={project.url}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-line px-5 text-sm text-ink transition-colors hover:border-ink"
+                className="inline-flex min-h-11 items-center gap-1.5 rounded-full glass-btn px-5 text-sm"
               >
+                <GlassFill />
                 Visit {project.urlLabel}
                 <ArrowUpRight className="size-4" aria-hidden />
               </a>
@@ -304,7 +386,10 @@ export function Showcase() {
       </div>
 
       {/* Facts strip */}
-      <div key={`facts-${project.slug}`} className="showcase-rise mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line lg:grid-cols-5">
+      <div
+        key={`facts-${project.slug}`}
+        className="showcase-rise mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line lg:grid-cols-5"
+      >
         {project.specs.map((spec) => (
           <div key={spec.label} className="bg-paper px-5 py-4">
             <p className="text-[10px] tracking-widest text-muted uppercase">{spec.label}</p>
@@ -315,7 +400,12 @@ export function Showcase() {
           <p className="text-[10px] tracking-widest text-muted uppercase">Palette</p>
           <ul className="mt-2 flex gap-1.5" aria-label={`${project.name} colours`}>
             {entry.colours.map((colour) => (
-              <li key={colour} title={colour} className="size-6 rounded-md border border-line shadow-sm" style={{ background: colour }} />
+              <li
+                key={colour}
+                title={colour}
+                className="size-6 rounded-md border border-line shadow-sm"
+                style={{ background: colour }}
+              />
             ))}
           </ul>
         </div>
@@ -333,14 +423,23 @@ export function Showcase() {
   );
 }
 
-function IconButton({ label, onClick, children }: { label: string; onClick: () => void; children: React.ReactNode }) {
+function IconButton({
+  label,
+  onClick,
+  children,
+}: {
+  label: string;
+  onClick: () => void;
+  children: React.ReactNode;
+}) {
   return (
     <button
       type="button"
       onClick={onClick}
       aria-label={label}
-      className="inline-flex size-11 items-center justify-center rounded-full border border-line text-ink transition-colors hover:border-ink active:scale-95"
+      className="inline-flex size-11 items-center justify-center rounded-full glass-btn"
     >
+      <GlassFill />
       {children}
     </button>
   );
@@ -351,10 +450,17 @@ function StatusPill({ project }: { project: Project }) {
   return (
     <span className="inline-flex items-center gap-2 rounded-full border border-line bg-card px-3 py-1 text-xs text-ink">
       <span className="relative flex size-2">
-        {live ? <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-60" /> : null}
-        <span className={cn("relative inline-flex size-2 rounded-full", live ? "bg-emerald-400" : "bg-amber-400")} />
+        {live ? (
+          <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-60" />
+        ) : null}
+        <span
+          className={cn(
+            "relative inline-flex size-2 rounded-full",
+            live ? "bg-emerald-400" : "bg-amber-400",
+          )}
+        />
       </span>
-      {live ? "Live, taking orders" : project.soonLabel ?? "In the works"}
+      {live ? "Live, taking orders" : (project.soonLabel ?? "In the works")}
     </span>
   );
 }
@@ -388,7 +494,8 @@ function Stage({
   const lit = light && entry.lightImage;
 
   useEffect(() => {
-    if (phoneFocused && entry.phoneFeatureScreen !== undefined) onPhoneScreen(entry.phoneFeatureScreen);
+    if (phoneFocused && entry.phoneFeatureScreen !== undefined)
+      onPhoneScreen(entry.phoneFeatureScreen);
   }, [phoneFocused, entry.phoneFeatureScreen, onPhoneScreen]);
 
   useEffect(() => {
@@ -429,12 +536,22 @@ function Stage({
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 -z-10 rounded-[3rem] sm:-inset-6 opacity-50 blur-3xl transition-colors duration-700"
-        style={{ background: "radial-gradient(60% 55% at 45% 45%, color-mix(in srgb, var(--accent) 45%, transparent), transparent 70%)" }}
+        style={{
+          background:
+            "radial-gradient(60% 55% at 45% 45%, color-mix(in srgb, var(--accent) 45%, transparent), transparent 70%)",
+        }}
       />
       <div
         ref={tilt}
         className="showcase-tilt group/tilt relative"
-        style={{ ["--rx" as string]: "0deg", ["--ry" as string]: "0deg", ["--gx" as string]: "50%", ["--gy" as string]: "30%" } as CSSProperties}
+        style={
+          {
+            ["--rx" as string]: "0deg",
+            ["--ry" as string]: "0deg",
+            ["--gx" as string]: "50%",
+            ["--gy" as string]: "30%",
+          } as CSSProperties
+        }
       >
         {/* Browser */}
         <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#0c0c0f] shadow-[0_40px_80px_-30px_rgba(0,0,0,0.75),0_0_0_1px_rgba(255,255,255,0.03)]">
@@ -456,7 +573,11 @@ function Stage({
                 aria-label={light ? "Show the dark theme" : "Show the light theme"}
                 aria-pressed={!!lit}
               >
-                {lit ? <Moon className="size-3" aria-hidden /> : <Sun className="size-3" aria-hidden />}
+                {lit ? (
+                  <Moon className="size-3" aria-hidden />
+                ) : (
+                  <Sun className="size-3" aria-hidden />
+                )}
                 <span className="hidden sm:inline">{lit ? "Dark" : "Light"}</span>
               </button>
             ) : (
@@ -526,8 +647,15 @@ function Stage({
                 const flip = spot.x > 70;
                 const below = spot.y < 18;
                 return (
-                  <div key={spot.feature} className="absolute z-10" style={{ left: `${spot.x}%`, top: `${spot.y}%` }}>
-                    <div className="transition-[scale] duration-700" style={{ scale: focused ? `${1 / 1.12}` : "1" }}>
+                  <div
+                    key={spot.feature}
+                    className="absolute z-10"
+                    style={{ left: `${spot.x}%`, top: `${spot.y}%` }}
+                  >
+                    <div
+                      className="transition-[scale] duration-700"
+                      style={{ scale: focused ? `${1 / 1.12}` : "1" }}
+                    >
                       <button
                         type="button"
                         onClick={() => onHotspot(spot.feature)}
@@ -536,10 +664,14 @@ function Stage({
                         aria-label={`Feature ${spot.feature + 1}: ${title}`}
                         className={cn(
                           "relative grid size-6 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full text-[11px] font-semibold tabular-nums shadow-[0_4px_14px_rgba(0,0,0,0.45)] transition-all duration-300 sm:size-7",
-                          on ? "scale-110 bg-[var(--accent)] text-[#111114]" : "bg-white/95 text-[#111114] hover:scale-110",
+                          on
+                            ? "scale-110 bg-[var(--accent)] text-[#111114]"
+                            : "bg-white/95 text-[#111114] hover:scale-110",
                         )}
                       >
-                        {!on ? <span className="absolute inset-0 -z-10 animate-ping rounded-full bg-white/50" /> : null}
+                        {!on ? (
+                          <span className="absolute inset-0 -z-10 animate-ping rounded-full bg-white/50" />
+                        ) : null}
                         {spot.feature + 1}
                       </button>
                       <div
@@ -562,7 +694,10 @@ function Stage({
             <div
               aria-hidden
               className="pointer-events-none absolute inset-0 opacity-0 mix-blend-soft-light transition-opacity duration-300 group-hover/tilt:opacity-100"
-              style={{ background: "radial-gradient(40% 50% at var(--gx) var(--gy), rgba(255,255,255,0.35), transparent 70%)" }}
+              style={{
+                background:
+                  "radial-gradient(40% 50% at var(--gx) var(--gy), rgba(255,255,255,0.35), transparent 70%)",
+              }}
             />
           </div>
         </div>
@@ -578,7 +713,9 @@ function Stage({
       </div>
 
       <p className="mt-3 hidden items-center gap-2 text-xs text-muted sm:flex">
-        <span className="grid size-4 place-items-center rounded-full bg-white/90 text-[9px] font-semibold text-[#111114]">1</span>
+        <span className="grid size-4 place-items-center rounded-full bg-white/90 text-[9px] font-semibold text-[#111114]">
+          1
+        </span>
         Tap a number to see what it does.
         {entry.lightImage ? " Flip the theme with the switch in the corner." : ""}
       </p>
@@ -638,7 +775,10 @@ function Phone({
         )}
       >
         <div className="relative overflow-hidden rounded-[1.7rem] bg-[#0b0b0e] sm:rounded-[2rem]">
-          <span aria-hidden className="absolute top-1.5 left-1/2 z-20 h-3.5 w-[34%] -translate-x-1/2 rounded-full bg-black sm:top-2 sm:h-4" />
+          <span
+            aria-hidden
+            className="absolute top-1.5 left-1/2 z-20 h-3.5 w-[34%] -translate-x-1/2 rounded-full bg-black sm:top-2 sm:h-4"
+          />
           <div
             ref={scroller}
             onScroll={() => setScrolled(true)}
@@ -658,7 +798,9 @@ function Phone({
                   aria-hidden={i !== active}
                   className={cn(
                     "absolute inset-0 h-full w-full transition-[opacity,transform] duration-500",
-                    screen.fit === "contain" ? "object-contain object-center" : "object-cover object-top",
+                    screen.fit === "contain"
+                      ? "object-contain object-center"
+                      : "object-cover object-top",
                     i === active ? "scale-100 opacity-100" : "scale-[1.04] opacity-0",
                   )}
                 />
@@ -667,7 +809,10 @@ function Phone({
               <img
                 src={screens[0].src}
                 alt={screens[0].alt}
-                className={cn("w-full", entry.phoneScrolls ? "h-auto" : "h-full object-cover object-top")}
+                className={cn(
+                  "w-full",
+                  entry.phoneScrolls ? "h-auto" : "h-full object-cover object-top",
+                )}
               />
             )}
           </div>
@@ -687,7 +832,10 @@ function Phone({
               onClick={() => onActive(i)}
               aria-label={`Show ${screen.label}`}
               aria-current={i === active}
-              className={cn("h-1.5 rounded-full transition-all duration-300", i === active ? "w-5 bg-[var(--accent)]" : "w-1.5 bg-line hover:bg-muted")}
+              className={cn(
+                "h-1.5 rounded-full transition-all duration-300",
+                i === active ? "w-5 bg-[var(--accent)]" : "w-1.5 bg-line hover:bg-muted",
+              )}
             />
           ))}
         </div>
@@ -745,14 +893,18 @@ export function ProjectExplorer({ project }: { project: Project }) {
                   <span
                     className={cn(
                       "mt-0.5 grid size-6 shrink-0 place-items-center rounded-full border text-[11px] font-medium tabular-nums transition-all duration-200",
-                      on ? "border-[var(--accent)] bg-[var(--accent)] text-[#111114]" : "border-line text-muted group-hover:border-ink/40",
+                      on
+                        ? "border-[var(--accent)] bg-[var(--accent)] text-[#111114]"
+                        : "border-line text-muted group-hover:border-ink/40",
                     )}
                   >
                     {i + 1}
                   </span>
                   <span>
                     <span className="block font-medium text-ink">{item.title}</span>
-                    <span className="mt-1 block text-sm leading-relaxed text-muted">{item.detail}</span>
+                    <span className="mt-1 block text-sm leading-relaxed text-muted">
+                      {item.detail}
+                    </span>
                   </span>
                 </button>
               </li>
@@ -761,7 +913,12 @@ export function ProjectExplorer({ project }: { project: Project }) {
         </ol>
         <div className="mt-6 rounded-2xl border border-line bg-card/70 p-4 sm:p-5">
           <p className="mb-3 text-xs font-medium tracking-widest text-ink uppercase">Try it</p>
-          <Demo slug={project.slug} accent={entry.accent} phoneScreen={phoneScreen} onPhoneScreen={setPhoneScreen} />
+          <Demo
+            slug={project.slug}
+            accent={entry.accent}
+            phoneScreen={phoneScreen}
+            onPhoneScreen={setPhoneScreen}
+          />
         </div>
       </div>
     </div>
@@ -790,10 +947,15 @@ function DesktopPicker({
   const controls = (
     <div className="flex shrink-0 items-center gap-2">
       <p className="mr-1 font-display text-sm text-muted tabular-nums" aria-live="polite">
-        <span className="text-ink">{projects[index].index}</span> / {String(projects.length).padStart(2, "0")}
+        <span className="text-ink">{projects[index].index}</span> /{" "}
+        {String(projects.length).padStart(2, "0")}
       </p>
       <IconButton label={playing ? "Pause the tour" : "Play the tour"} onClick={onTogglePlay}>
-        {playing ? <Pause className="size-4" aria-hidden /> : <Play className="size-4" aria-hidden />}
+        {playing ? (
+          <Pause className="size-4" aria-hidden />
+        ) : (
+          <Play className="size-4" aria-hidden />
+        )}
       </IconButton>
       <IconButton label="Previous project" onClick={() => onSelect(index - 1)}>
         <ChevronLeft className="size-5" aria-hidden />
@@ -807,8 +969,13 @@ function DesktopPicker({
   return (
     <div className="hidden lg:block">
       <div className="flex justify-end">{controls}</div>
-      <div role="tablist" aria-label="Projects" onKeyDown={onKey} className="mt-5 grid gap-2.5"
-        style={{ gridTemplateColumns: `repeat(${projects.length}, minmax(0, 1fr))` }}>
+      <div
+        role="tablist"
+        aria-label="Projects"
+        onKeyDown={onKey}
+        className="mt-5 grid gap-2.5"
+        style={{ gridTemplateColumns: `repeat(${projects.length}, minmax(0, 1fr))` }}
+      >
         {projects.map((p, i) => {
           const on = i === index;
           return (
@@ -837,28 +1004,50 @@ function DesktopPicker({
                   loading="lazy"
                   className={cn(
                     "size-full object-cover object-top transition-[opacity,filter] duration-300",
-                    on ? "" : "opacity-55 saturate-50 group-hover:opacity-90 group-hover:saturate-100",
+                    on
+                      ? ""
+                      : "opacity-55 saturate-50 group-hover:opacity-90 group-hover:saturate-100",
                   )}
                 />
                 {on ? (
                   <span aria-hidden className="absolute inset-x-0 bottom-0 h-0.5 bg-black/40">
                     <span
                       key={`${index}-${running}`}
-                      className={cn("block h-full bg-[var(--accent)]", running ? "showcase-progress" : "w-full")}
+                      className={cn(
+                        "block h-full bg-[var(--accent)]",
+                        running ? "showcase-progress" : "w-full",
+                      )}
                       style={{ animationDuration: `${AUTOPLAY_MS}ms` }}
                     />
                   </span>
                 ) : null}
               </span>
               <span className="mt-2.5 flex items-center gap-1.5 text-xs">
-                <span className={cn("font-display tabular-nums", on ? "text-[var(--accent)]" : "text-muted")}>{p.index}</span>
+                <span
+                  className={cn(
+                    "font-display tabular-nums",
+                    on ? "text-[var(--accent)]" : "text-muted",
+                  )}
+                >
+                  {p.index}
+                </span>
                 <span
                   aria-hidden
-                  className={cn("size-1.5 shrink-0 rounded-full", p.status === "in-progress" ? "bg-amber-400/80" : "bg-emerald-400")}
+                  className={cn(
+                    "size-1.5 shrink-0 rounded-full",
+                    p.status === "in-progress" ? "bg-amber-400/80" : "bg-emerald-400",
+                  )}
                 />
-                <span className="sr-only">{p.status === "in-progress" ? "Coming soon" : "Live"}</span>
+                <span className="sr-only">
+                  {p.status === "in-progress" ? "Coming soon" : "Live"}
+                </span>
               </span>
-              <span className={cn("mt-0.5 block truncate text-sm font-medium transition-colors", on ? "text-ink" : "text-muted group-hover:text-ink")}>
+              <span
+                className={cn(
+                  "mt-0.5 block truncate text-sm font-medium transition-colors",
+                  on ? "text-ink" : "text-muted group-hover:text-ink",
+                )}
+              >
                 {p.name}
               </span>
             </button>

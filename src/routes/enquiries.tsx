@@ -3,6 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
 import { useState } from "react";
 import { listEnquiries, type EnquiryRecord } from "@/lib/enquiries";
+import { GlassFill } from "@/components/ui/glass-fill";
 
 const KEY = "cbl-bookings";
 
@@ -39,7 +40,9 @@ function EnquiriesPage() {
   return (
     <main className="mx-auto max-w-3xl px-5 py-12 sm:px-8">
       <h1 className="font-display text-4xl text-ink">Enquiries</h1>
-      <p className="mt-3 text-muted">Bookings, estimates, orders, and price requests. Not linked from the site.</p>
+      <p className="mt-3 text-muted">
+        Bookings, estimates, orders, and price requests. Not linked from the site.
+      </p>
       <form onSubmit={open} className="mt-6 flex gap-3">
         <input
           type="password"
@@ -49,7 +52,8 @@ function EnquiriesPage() {
           placeholder="Key"
           autoComplete="current-password"
         />
-        <button type="submit" className="min-h-11 rounded-full bg-ink px-5 text-sm text-paper">
+        <button type="submit" className="glass-btn-filled min-h-11 rounded-full px-5 text-sm">
+          <GlassFill filled />
           Open
         </button>
       </form>
@@ -60,7 +64,8 @@ function EnquiriesPage() {
           {rows.map((row) => (
             <li key={row.id} className="py-4">
               <p className="text-xs tracking-widest text-muted uppercase">
-                {row.kind} · {new Date(row.createdAt).toLocaleString("en-GB", { timeZone: "Europe/London" })}
+                {row.kind} ·{" "}
+                {new Date(row.createdAt).toLocaleString("en-GB", { timeZone: "Europe/London" })}
               </p>
               <p className="mt-1 font-medium text-ink">
                 {row.name || "No name"}

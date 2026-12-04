@@ -17,6 +17,7 @@ import { confirmCheckout } from "@/lib/checkout";
 import { sendEnquiry } from "@/lib/enquire";
 import { loadOrders, makeRef, saveOrder, type Order } from "@/lib/orders";
 import { cn } from "@/lib/utils";
+import { GlassFill } from "@/components/ui/glass-fill";
 
 type StartSearch = { package?: PackageId; paid?: string; session_id?: string };
 
@@ -31,12 +32,13 @@ export const Route = createFileRoute("/start")({
     }
     return next;
   },
-  head: () => seo({
-    title: "Start a Website Project | CreatedByLewis",
-    description:
-      "Order a CreatedByLewis website package. You’ll get an invoice to start, and no card details are taken on the site.",
-    path: "/start",
-  }),
+  head: () =>
+    seo({
+      title: "Start a Website Project | CreatedByLewis",
+      description:
+        "Order a CreatedByLewis website package. You’ll get an invoice to start, and no card details are taken on the site.",
+      path: "/start",
+    }),
   component: StartPage,
 });
 
@@ -55,7 +57,11 @@ function addDays(date: Date, days: number) {
 }
 
 function sameDay(a: Date, b: Date) {
-  return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+  return (
+    a.getFullYear() === b.getFullYear() &&
+    a.getMonth() === b.getMonth() &&
+    a.getDate() === b.getDate()
+  );
 }
 
 function monthCells(year: number, month: number) {
@@ -88,7 +94,9 @@ function StartPage() {
   const [about, setAbout] = useState("");
   const earliest = addDays(new Date(), 1);
   const latest = addDays(earliest, 183);
-  const [cursor, setCursor] = useState(() => new Date(earliest.getFullYear(), earliest.getMonth(), 1));
+  const [cursor, setCursor] = useState(
+    () => new Date(earliest.getFullYear(), earliest.getMonth(), 1),
+  );
   const [startDay, setStartDay] = useState<Date | null>(null);
   const [picked, setPicked] = useState<ExtraId[]>([]);
   const [errors, setErrors] = useState<Errors>({});
@@ -140,7 +148,9 @@ function StartPage() {
   const estimate = quote(packageId, picked);
 
   function toggleExtra(id: ExtraId) {
-    setPicked((current) => (current.includes(id) ? current.filter((item) => item !== id) : [...current, id]));
+    setPicked((current) =>
+      current.includes(id) ? current.filter((item) => item !== id) : [...current, id],
+    );
   }
 
   function selectPackage(id: PackageId) {
@@ -152,7 +162,8 @@ function StartPage() {
     event.preventDefault();
     const next: Errors = {};
     if (!name.trim()) next.name = "Add your name.";
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) next.email = "Use an email I can reply to.";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()))
+      next.email = "Use an email I can reply to.";
     if (!business.trim()) next.business = "What’s the business called?";
     if (!about.trim()) next.about = "A sentence on what you sell is enough.";
     if (!startDay) next.timeline = "Pick the day you’d like to start.";
@@ -219,14 +230,20 @@ function StartPage() {
       <main className="mx-auto max-w-3xl px-5 py-14 sm:px-8 sm:py-20">
         <article className="rounded-xl border border-line bg-card p-6 sm:p-8">
           <p className="text-xs tracking-widest text-muted uppercase">Payment</p>
-          <h1 className="mt-3 font-display text-4xl text-ink sm:text-5xl">You’re back from checkout.</h1>
+          <h1 className="mt-3 font-display text-4xl text-ink sm:text-5xl">
+            You’re back from checkout.
+          </h1>
           <p className="mt-4 max-w-lg leading-relaxed text-muted">
-            If Stripe showed a receipt, the deposit is paid and I’ll be in touch with a start date. The rest is
-            due when the site goes live. If you closed the page before paying, nothing was taken.
+            If Stripe showed a receipt, the deposit is paid and I’ll be in touch with a start date.
+            The rest is due when the site goes live. If you closed the page before paying, nothing
+            was taken.
           </p>
         </article>
         <div className="mt-8">
-          <Link to="/" className="inline-flex min-h-11 items-center text-sm text-muted hover:text-ink">
+          <Link
+            to="/"
+            className="inline-flex min-h-11 items-center text-sm text-muted hover:text-ink"
+          >
             Back home
           </Link>
         </div>
@@ -244,24 +261,31 @@ function StartPage() {
               <h1 className="mt-3 font-display text-4xl text-ink sm:text-5xl">Deposit received.</h1>
               <p className="mt-4 max-w-lg leading-relaxed text-muted">
                 {formatGBP(payment.deposit)} is in for {payment.packageName}. I’ll be in touch
-                {payment.email ? ` at ${payment.email}` : ""} with a start date. The rest is due when the site
-                goes live.
+                {payment.email ? ` at ${payment.email}` : ""} with a start date. The rest is due
+                when the site goes live.
               </p>
             </>
           ) : payment?.status === "open" ? (
             <>
-              <h1 className="mt-3 font-display text-4xl text-ink sm:text-5xl">Payment not finished.</h1>
+              <h1 className="mt-3 font-display text-4xl text-ink sm:text-5xl">
+                Payment not finished.
+              </h1>
               <p className="mt-4 max-w-lg leading-relaxed text-muted">{payment.message}</p>
             </>
           ) : (
             <>
-              <h1 className="mt-3 font-display text-4xl text-ink sm:text-5xl">Checking the payment.</h1>
+              <h1 className="mt-3 font-display text-4xl text-ink sm:text-5xl">
+                Checking the payment.
+              </h1>
               <p className="mt-4 text-muted">One moment.</p>
             </>
           )}
         </article>
         <div className="mt-8">
-          <Link to="/" className="inline-flex min-h-11 items-center text-sm text-muted hover:text-ink">
+          <Link
+            to="/"
+            className="inline-flex min-h-11 items-center text-sm text-muted hover:text-ink"
+          >
             Back home
           </Link>
         </div>
@@ -296,8 +320,9 @@ function StartPage() {
         Start a Project.
       </h1>
       <p className="mt-4 max-w-xl text-muted">
-        Choose a package and send me the brief. Prices are negotiable, so say if your budget is different.
-        I’ll reply with a start date and an invoice for the deposit. No card details are taken here.
+        Choose a package and send me the brief. Prices are negotiable, so say if your budget is
+        different. I’ll reply with a start date and an invoice for the deposit. No card details are
+        taken here.
       </p>
 
       <div className="mt-12 grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-16">
@@ -327,7 +352,9 @@ function StartPage() {
                         <span className="font-medium text-ink">{pkg.name}</span>
                         <span className="tabular-nums text-ink">{formatGBP(pkg.price)}</span>
                       </span>
-                      <span className="mt-1 block text-sm leading-relaxed text-muted">{pkg.blurb}</span>
+                      <span className="mt-1 block text-sm leading-relaxed text-muted">
+                        {pkg.blurb}
+                      </span>
                     </span>
                   </label>
                 );
@@ -390,27 +417,41 @@ function StartPage() {
             <ExtrasPicker packageId={packageId} selected={picked} onToggle={toggleExtra} />
             <div>
               <p className="text-sm font-medium text-ink">When do you want to start?</p>
-              <p className="mt-1 text-sm text-muted">Pick a date. We can move it if the brief changes.</p>
+              <p className="mt-1 text-sm text-muted">
+                Pick a date. We can move it if the brief changes.
+              </p>
               <div className="mt-3 rounded-xl border border-line bg-card p-4">
                 <div className="flex items-center justify-between gap-3">
                   <button
                     type="button"
                     className="grid size-11 place-items-center rounded-md text-ink hover:bg-paper disabled:text-muted"
                     aria-label="Previous month"
-                    disabled={cursor.getFullYear() === earliest.getFullYear() && cursor.getMonth() === earliest.getMonth()}
-                    onClick={() => setCursor(new Date(cursor.getFullYear(), cursor.getMonth() - 1, 1))}
+                    disabled={
+                      cursor.getFullYear() === earliest.getFullYear() &&
+                      cursor.getMonth() === earliest.getMonth()
+                    }
+                    onClick={() =>
+                      setCursor(new Date(cursor.getFullYear(), cursor.getMonth() - 1, 1))
+                    }
                   >
                     ‹
                   </button>
                   <p className="font-medium text-ink">
-                    {new Intl.DateTimeFormat("en-GB", { month: "long", year: "numeric" }).format(cursor)}
+                    {new Intl.DateTimeFormat("en-GB", { month: "long", year: "numeric" }).format(
+                      cursor,
+                    )}
                   </p>
                   <button
                     type="button"
                     className="grid size-11 place-items-center rounded-md text-ink hover:bg-paper disabled:text-muted"
                     aria-label="Next month"
-                    disabled={cursor.getFullYear() === latest.getFullYear() && cursor.getMonth() === latest.getMonth()}
-                    onClick={() => setCursor(new Date(cursor.getFullYear(), cursor.getMonth() + 1, 1))}
+                    disabled={
+                      cursor.getFullYear() === latest.getFullYear() &&
+                      cursor.getMonth() === latest.getMonth()
+                    }
+                    onClick={() =>
+                      setCursor(new Date(cursor.getFullYear(), cursor.getMonth() + 1, 1))
+                    }
                   >
                     ›
                   </button>
@@ -439,11 +480,12 @@ function StartPage() {
                         }}
                         className={cn(
                           "grid h-11 place-items-center rounded-md text-sm",
-                          selected && "bg-ink text-paper",
+                          selected && "glass-btn-filled",
                           !selected && !closed && "text-ink hover:bg-paper",
                           closed && "text-muted/40",
                         )}
                       >
+                        {selected ? <GlassFill filled /> : null}
                         {date.getDate()}
                       </button>
                     );
@@ -451,7 +493,9 @@ function StartPage() {
                 </div>
               </div>
               {startDay ? <p className="mt-3 text-sm text-ink">{formatStart(startDay)}</p> : null}
-              {errors.timeline ? <p className="mt-1.5 text-sm text-signal">{errors.timeline}</p> : null}
+              {errors.timeline ? (
+                <p className="mt-1.5 text-sm text-signal">{errors.timeline}</p>
+              ) : null}
             </div>
           </fieldset>
 
@@ -463,11 +507,15 @@ function StartPage() {
               </div>
               <div className="px-2 py-3">
                 <dt className="text-[10px] tracking-widest text-muted uppercase">Build</dt>
-                <dd className="mt-1 font-display text-lg text-ink tabular-nums">{formatGBP(estimate.build)}</dd>
+                <dd className="mt-1 font-display text-lg text-ink tabular-nums">
+                  {formatGBP(estimate.build)}
+                </dd>
               </div>
               <div className="px-2 py-3">
                 <dt className="text-[10px] tracking-widest text-signal uppercase">To start</dt>
-                <dd className="mt-1 font-display text-lg text-ink tabular-nums">{formatGBP(estimate.deposit)}</dd>
+                <dd className="mt-1 font-display text-lg text-ink tabular-nums">
+                  {formatGBP(estimate.deposit)}
+                </dd>
               </div>
             </dl>
             <div className="flex flex-col gap-3 sm:flex-row">
@@ -484,8 +532,9 @@ function StartPage() {
               </p>
             ) : null}
             <p className="mt-3 max-w-md text-sm text-muted">
-              Placing the order sends me the brief. You aren’t charged until you pay the deposit in the
-              summary. If the budget needs to change, say so and we’ll sort it before anything is invoiced.
+              Placing the order sends me the brief. You aren’t charged until you pay the deposit in
+              the summary. If the budget needs to change, say so and we’ll sort it before anything
+              is invoiced.
             </p>
           </div>
         </form>
@@ -514,8 +563,11 @@ function StartPage() {
             ) : null}
           </dl>
           <p id={formId} className="mt-5 text-xs leading-relaxed text-muted">
-            25% now, the rest when it goes live. Pay the deposit below, or send the brief and I’ll invoice you.
-            {estimate.retainer ? " Partner is billed monthly after launch and isn’t part of the build." : ""}
+            25% now, the rest when it goes live. Pay the deposit below, or send the brief and I’ll
+            invoice you.
+            {estimate.retainer
+              ? " Partner is billed monthly after launch and isn’t part of the build."
+              : ""}
           </p>
           <PayDeposit
             packageId={packageId}
@@ -543,8 +595,8 @@ function Receipt({ order }: { order: Order }) {
       <h1 className="mt-3 font-display text-4xl text-ink sm:text-5xl">Thanks, {first}.</h1>
       <p className="mt-4 max-w-lg leading-relaxed text-muted">
         {order.business} is in the queue. A confirmation is on its way to {order.email}. Pay the{" "}
-        {formatGBP(order.deposit)} deposit to get started, or wait and I’ll send an invoice to that address. We
-        can still talk through the budget before any work begins.
+        {formatGBP(order.deposit)} deposit to get started, or wait and I’ll send an invoice to that
+        address. We can still talk through the budget before any work begins.
       </p>
       <dl className="mt-8 space-y-2 border-t border-line pt-6 text-sm">
         <Row label="Reference" value={order.ref} strong />
@@ -559,7 +611,11 @@ function Receipt({ order }: { order: Order }) {
         {order.care ? (
           <Row
             label="Partner"
-            value={months ? `${formatGBP(order.care)}/mo for ${months} months` : `${formatGBP(order.care)}/mo`}
+            value={
+              months
+                ? `${formatGBP(order.care)}/mo for ${months} months`
+                : `${formatGBP(order.care)}/mo`
+            }
           />
         ) : null}
         <Row label="Start" value={order.timeline} />
@@ -611,7 +667,9 @@ function Row({ label, value, strong = false }: { label: string; value: string; s
   return (
     <div className="flex items-baseline justify-between gap-4">
       <dt className={strong ? "text-ink" : "text-muted"}>{label}</dt>
-      <dd className={cn("text-right tabular-nums", strong ? "font-medium text-ink" : "text-ink")}>{value}</dd>
+      <dd className={cn("text-right tabular-nums", strong ? "font-medium text-ink" : "text-ink")}>
+        {value}
+      </dd>
     </div>
   );
 }
