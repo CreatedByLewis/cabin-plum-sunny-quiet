@@ -25,6 +25,203 @@ export type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "template-vs-custom-website",
+    title: "Template vs Custom Website: Which Do You Need?",
+    description:
+      "Template vs custom website: what each really means, what they cost, where templates fall short and how to decide which your UK small business actually needs.",
+    published: "2026-12-05",
+    updated: "2026-12-05",
+    readingMinutes: 8,
+    tags: ["Web Design", "Ecommerce", "Shopify", "Small Business", "Pricing"],
+    lede: "Almost everyone who gets in touch about a new website asks some version of the same question: can’t I just buy a template? Sometimes the honest answer is yes. A good template on a good platform has launched plenty of successful businesses. Other times a template ends up costing more than it saves, because the business doesn’t sell the way the template expects. This guide explains what “template” and “custom” actually mean, where each one works, and how to tell which you need.",
+    body: [
+      { type: "h2", text: "The Quick Answer" },
+      {
+        type: "p",
+        text: "Choose a template if you sell in a standard way, your range is fairly simple and your budget is tight. Choose a custom design if the way people order from you is part of what makes the business work, or if you keep bolting apps onto a template to make it do things it wasn’t built for. In short:",
+      },
+      {
+        type: "list",
+        items: [
+          "**A template suits** a new business testing an idea, a shop with ordinary products and ordinary delivery, or anyone comfortable setting it up themselves.",
+          "**A custom design suits** businesses with a weekly menu, build-your-own boxes, delivery areas, order cutoffs or subscriptions, and anyone whose brand has to stand out from competitors on the same platform.",
+          "**Most good small business sites sit in between:** a solid platform such as Shopify, with a design and ordering flow made for that business rather than a theme with the logo swapped.",
+          "**Judge the choice on running costs and orders, not just the build price.** A cheap template plus several monthly apps can overtake a custom build within a couple of years.",
+        ],
+      },
+
+      { type: "h2", text: "What “Template” and “Custom” Actually Mean" },
+      {
+        type: "p",
+        text: "The words get used loosely, and that’s where a lot of confusion comes from. It helps to think of four levels rather than two:",
+      },
+      {
+        type: "table",
+        caption: "The four common levels, from least to most bespoke.",
+        head: ["Level", "What it is", "Who usually builds it"],
+        rows: [
+          ["Template as it comes", "A ready-made theme with your logo, colours, words and photos added", "You, on a website builder or Shopify"],
+          ["Customised template", "A theme rearranged and restyled, sometimes with small code changes", "You or a freelancer"],
+          ["Custom design on a platform", "A design made for your business, built on Shopify or WordPress so you keep their checkout, payments and admin", "A web designer"],
+          ["Fully custom build", "A site written from scratch, often connected to the services you already use", "A web designer or developer"],
+        ],
+      },
+      {
+        type: "p",
+        text: "When people say they want a custom website, they usually mean the third level. You don’t need someone to reinvent the checkout or the order emails. You need the pages and the way people order to fit your business, while the platform handles the dull, important parts like payments and security.",
+      },
+
+      { type: "h2", text: "What a Template Gets Right" },
+      {
+        type: "p",
+        text: "I build custom sites for a living, but I’d be doing you a disservice if I pretended templates were bad. They’re not. On Shopify, the Theme Store has free themes made by Shopify itself and paid themes made by independent designers. Shopify lets you try a paid theme in your own store before you buy it, customise it in the theme editor and keep those changes if you go ahead. That’s a fair way to shop.",
+      },
+      {
+        type: "list",
+        items: [
+          "**It’s quick.** You can have a decent-looking shop live in days rather than weeks.",
+          "**It’s cheap to start.** A free theme costs nothing, and even a paid one is usually a small cost next to a design fee.",
+          "**It’s tested.** Popular themes are used by many stores, so the basics tend to work on phones and in most browsers.",
+          "**It gets updates.** Shopify can add theme updates to your store as a draft copy, so you can check them before publishing, and it applies bug and security fixes automatically.",
+          "**You can see it before you commit.** What you preview is roughly what you’ll get.",
+        ],
+      },
+      {
+        type: "callout",
+        title: "Read the small print on paid themes",
+        text: "Shopify says a paid theme bought from the Theme Store is licensed only to the store you bought it for, and third-party theme purchases are final sale, so refunds aren’t offered. Use the free trial properly before you pay, on a phone as well as a laptop.",
+      },
+
+      { type: "h2", text: "Where Templates Fall Short" },
+      {
+        type: "p",
+        text: "Templates are built to suit as many shops as possible. That’s their strength and their weakness. The trouble starts when your business doesn’t look like the average shop the theme was designed around.",
+      },
+      { type: "h3", text: "Your Ordering Doesn’t Fit the Shape" },
+      {
+        type: "p",
+        text: "A standard theme assumes someone browses products, adds a few to a basket and checks out. That works for candles and T-shirts. It works less well when customers need to pick ten meals from this week’s menu, check you deliver to their postcode, see Friday’s cutoff and choose a delivery day. The usual fix is to add apps for each job, and each one tends to bring its own look, its own monthly fee and its own code on every page.",
+      },
+      { type: "h3", text: "Support Stops at Customisation" },
+      {
+        type: "p",
+        text: "This catches a lot of people out. Shopify’s own guidance says support for paid themes comes from the theme developer, and that third-party theme developers don’t provide customisations. Shopify Support itself doesn’t write custom code, and won’t troubleshoot themes with significant code changes. So once a template has been heavily changed to fit your business, you’re usually relying on whoever changed it.",
+      },
+      { type: "h3", text: "Updates Can Clash With Your Changes" },
+      {
+        type: "p",
+        text: "Settings you change in the theme editor carry across to an updated theme. Changes made directly in the theme’s code are only carried across if they don’t conflict with the update, and if they do, someone has to copy them over by hand. A lightly customised template updates smoothly. A heavily edited one can turn every update into a small project.",
+      },
+      { type: "h3", text: "You Look Like Everyone Else" },
+      {
+        type: "p",
+        text: "Popular themes are popular. If three other meal prep companies in your area use the same one, customers can struggle to tell you apart. For a business that relies on trust and a premium feel, that matters more than people expect.",
+      },
+
+      { type: "h2", text: "What Custom Gets You" },
+      {
+        type: "p",
+        text: "A custom design starts from your business rather than from a layout. The question isn’t “where does my logo go” but “what does someone need to see and do before they’ll order”. In practice, that means:",
+      },
+      {
+        type: "list",
+        items: [
+          "**The ordering flow fits how you sell.** For [The Macro Kitchen](/work/the-macro-kitchen), customers say who’s eating, choose how many meals a week, pick dishes from this week’s menu and pay once or subscribe, all in one flow. The menu comes straight from the kitchen’s Shopify products, so changing the week never means editing the site.",
+          "**Practical details sit up front.** On [JKitchen Cooks](/work/jkitchen-cooks), the postcode check and the Friday 5pm cutoff come before the box, so nobody builds an order the drivers can’t deliver.",
+          "**Fewer monthly app fees.** On [Real Food Delivered](/work/real-food-delivered), the build-a-box belongs to the kitchen, so there’s no monthly fee to an outside box builder.",
+          "**It works with what you already use.** For restaurants like [ZaNapoli](/work/zanapoli), a custom build linked to the booking system the staff already know, rather than forcing a new one on them.",
+          "**It looks like you.** The design comes from your food, your photos and your brand, not from a demo store.",
+        ],
+      },
+
+      { type: "h2", text: "The Trade-Offs of Going Custom" },
+      {
+        type: "p",
+        text: "Custom isn’t automatically better, and anyone who tells you it is wants to sell you something. The honest downsides:",
+      },
+      {
+        type: "list",
+        items: [
+          "**It costs more up front.** You’re paying for design and build time rather than a ready-made theme.",
+          "**It takes longer.** Weeks rather than days, because the planning is part of the work.",
+          "**You can’t see it fully until it’s designed.** You’re trusting the designer’s process, so look at their past work closely.",
+          "**You depend on someone who knows the code.** Make sure you can change prices, products and pages yourself, and that a handover is part of the deal.",
+          "**It can be overdone.** A custom site with features nobody uses is just an expensive template. The extra work should go into the things that win orders.",
+        ],
+      },
+
+      { type: "h2", text: "Cost Over Three Years, Not Just at Launch" },
+      {
+        type: "p",
+        text: "The build price is the number everyone compares, but it’s rarely the full story. Your platform plan, domain and card fees are the same either way. The difference usually shows up in apps and fixes. A template that needs a box builder, a delivery date picker, a postcode checker and a subscription app can end up with several monthly bills, plus someone’s time whenever they don’t play nicely together. A custom build costs more on day one and can cost less every month after.",
+      },
+      {
+        type: "p",
+        text: "I’ve broken down typical UK build and running costs in [how much a website costs in the UK](/blog/how-much-does-a-website-cost-uk). Before you decide, add up twelve months of every app you’d need on a template and compare the total, not the headline.",
+      },
+      {
+        type: "callout",
+        title: "Own it either way",
+        text: "Template or custom, the domain, the platform account and any paid apps should be in your name. If you ever change designer, you should be able to take the site with you.",
+      },
+
+      { type: "h2", text: "How to Decide: A Practical Checklist" },
+      {
+        type: "p",
+        text: "Work through these questions. The more you answer yes to, the more a custom design is likely to pay for itself.",
+      },
+      {
+        type: "list",
+        items: [
+          "Do customers need to build or customise their order, such as picking meals or filling a box?",
+          "Do you only deliver to certain postcodes, on certain days, or with an order cutoff?",
+          "Do you want people on a weekly or monthly subscription?",
+          "Does your menu or range change every week?",
+          "Would you need three or more apps to make a template do what you need?",
+          "Are you competing with businesses that already use the same popular themes?",
+          "Do you need the site to link up with booking, delivery or stock systems you already use?",
+          "Have you already outgrown a template and found yourself working around it?",
+        ],
+      },
+      {
+        type: "p",
+        text: "If you answered no to almost everything, a well-chosen template is probably the right call for now. Pick one built for your catalogue size, trial it on your phone, write good product pages and spend the money you’ve saved on photography. You can always go custom when the business proves it needs it.",
+      },
+      {
+        type: "p",
+        text: "If you’re unsure which platform to put it on, my [Shopify vs WordPress vs Squarespace guide](/blog/shopify-vs-wordpress-vs-squarespace) covers the differences.",
+      },
+
+      { type: "h2", text: "What I’d Recommend" },
+      {
+        type: "p",
+        text: "Start from how your customers order, not from how the site looks. If a template lets them order easily on a phone without a pile of add-ons, use it and keep your money. If you’re already bending a template out of shape, or your business depends on boxes, menus, delivery areas or subscriptions, a custom design on a proper platform is usually the better long-term buy.",
+      },
+      {
+        type: "p",
+        text: "Every site I build is designed around what the business sells rather than dropped into a template, on clear [packages](/packages) that start at £1,000, with the price shaped to your budget. You can [see the sites I’ve built](/work), [get a rough estimate](/estimate) online, or [book a free consultation](/book) and I’ll tell you honestly whether you need custom work or whether a good template would do the job.",
+      },
+    ],
+    sources: [
+      {
+        label: "Shopify Help Center: Choosing themes",
+        url: "https://help.shopify.com/en/manual/online-store/themes/choose-themes",
+      },
+      {
+        label: "Shopify Help Center: Adding, previewing and buying themes",
+        url: "https://help.shopify.com/en/manual/online-store/themes/adding-themes",
+      },
+      {
+        label: "Shopify Help Center: Theme support",
+        url: "https://help.shopify.com/en/manual/online-store/themes/theme-support",
+      },
+      {
+        label: "Shopify Help Center: Updating themes",
+        url: "https://help.shopify.com/en/manual/online-store/themes/managing-themes/updating-themes",
+      },
+    ],
+  },
+  {
     slug: "website-speed-how-to-fix-a-slow-site",
     title: "Why Website Speed Matters and How to Fix a Slow Site",
     description:
