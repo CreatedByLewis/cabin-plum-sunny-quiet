@@ -49,6 +49,7 @@ function Article() {
   const { post } = Route.useLoaderData();
   return (
     <main>
+      <div className="reading-progress" aria-hidden />
       <article className="mx-auto max-w-3xl px-5 pt-10 pb-16 sm:px-8 sm:pt-14">
         <Link to="/blog" className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-ink">
           <ArrowLeft className="h-4 w-4" /> All articles

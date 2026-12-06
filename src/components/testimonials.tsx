@@ -79,10 +79,8 @@ function Review({ item, firstLineBold }: { item: Testimonial; firstLineBold: boo
       <blockquote
         id={id}
         className={
-          "relative mt-4 space-y-4 text-[15px] leading-relaxed text-muted " +
-          (clamped
-            ? "max-h-[11.5rem] overflow-hidden [mask-image:linear-gradient(180deg,#000_55%,transparent)]"
-            : "")
+          "review-body relative mt-4 space-y-4 overflow-hidden text-[15px] leading-relaxed text-muted " +
+          (long ? (clamped ? "h-[11.5rem] [mask-image:linear-gradient(180deg,#000_55%,transparent)]" : "h-auto") : "")
         }
       >
         {item.body.map((para, i) =>
@@ -208,7 +206,19 @@ function ReviewCarousel() {
   useEffect(() => {
     update();
     window.addEventListener("resize", update);
-    return () => window.removeEventListener("resize", update);
+    // Scroll snap events: move the dots while the swipe is still in progress
+    const el = track.current;
+    const onSnapping = (event: Event) => {
+      const target = (event as Event & { snapTargetInline?: Element | null }).snapTargetInline;
+      if (!el || !target) return;
+      const i = Array.from(el.children).indexOf(target);
+      if (i >= 0) setActive(i);
+    };
+    el?.addEventListener("scrollsnapchanging", onSnapping);
+    return () => {
+      window.removeEventListener("resize", update);
+      el?.removeEventListener("scrollsnapchanging", onSnapping);
+    };
   }, [update]);
 
   const goTo = (i: number) => {
@@ -230,7 +240,7 @@ function ReviewCarousel() {
             key={`${item.name}-${item.date}`}
             aria-roledescription="slide"
             aria-label={`${i + 1} of ${testimonials.length}`}
-            className="w-[86%] shrink-0 snap-start sm:w-[70%] md:w-[calc(50%-0.5rem)]"
+            className="review-slide w-[86%] shrink-0 snap-start sm:w-[70%] md:w-[calc(50%-0.5rem)]"
           >
             <Review item={item} firstLineBold={i === 0} />
           </li>

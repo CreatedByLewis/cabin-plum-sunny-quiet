@@ -69,7 +69,7 @@ function Header() {
   const isActive = (to: string) => pathname === to || pathname.startsWith(`${to}/`);
 
   return (
-    <header
+    <header data-vt="site-header"
       className={cn(
         "sticky top-0 z-30 border-b transition-[background-color,border-color,backdrop-filter] duration-300",
         open ? "border-line/70 bg-paper" : "border-transparent bg-transparent",
