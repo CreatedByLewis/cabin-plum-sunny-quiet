@@ -2,15 +2,15 @@ import { seo, webPage, SITE_URL } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Clock3, Code2, Store, Wallet } from "lucide-react";
 import { Glass } from "glisse";
+import { PackageAccordion } from "@/components/package-accordion";
 import { useEffect, useRef, useState } from "react";
 import { Stars, Testimonials, TrustpilotMark } from "@/components/testimonials";
 import { TRUSTPILOT_URL, testimonials } from "@/lib/testimonials";
 import { clientLogos } from "@/components/client-logos";
 import { Showcase } from "@/components/showcase/showcase";
-import { PackageCard } from "@/components/package-card";
 import { PricesNote } from "@/components/prices-note";
 import { ButtonLink } from "@/components/ui/button";
-import { extras, faqs, formatGBP, packages, practice, projects } from "@/lib/content";
+import { faqs, formatGBP, packages, practice, projects } from "@/lib/content";
 
 export const Route = createFileRoute("/")({
   head: () => seo({
@@ -192,7 +192,7 @@ function Home() {
             className="rise mx-auto mt-7 max-w-xl text-lg leading-relaxed text-ink/85"
             style={{ animationDelay: "720ms" }}
           >
-            An <strong className="font-medium text-ink">ecommerce specialist</strong> for brands that sell, from{" "}
+            An <strong className="font-medium text-ink">ecommerce specialist</strong> for brands that sell, from strategy and{" "}
             <strong className="font-medium text-ink">brand development</strong> to{" "}
             <strong className="font-medium text-ink">custom builds</strong>. Just me, from brief to launch, and never
             a template.
@@ -235,7 +235,7 @@ function Home() {
                 Three Ways to <span className="italic text-signal">Sell.</span>
               </h2>
               <p className="mt-4 max-w-xl leading-relaxed text-muted">
-                Each one is shaped around your business, not dropped into a template. Pay 25% to start and the
+                Each one is shaped around your business in discovery, never dropped into a template. Pay 25% to start and the
                 rest when the site goes live, or spread the cost.
               </p>
             </div>
@@ -248,36 +248,10 @@ function Home() {
             </Link>
           </div>
 
-          <div className="mt-10 grid items-stretch gap-4 lg:grid-cols-3">
-            {packages.map((pkg) => (
-              <PackageCard key={pkg.id} pkg={pkg} />
-            ))}
-          </div>
+          <PackageAccordion />
 
-          <div className="mt-4 grid overflow-hidden rounded-2xl border border-line bg-card/40 lg:grid-cols-2">
-            <div className="flex flex-col p-6 sm:p-8">
-              <p className="text-xs tracking-widest text-muted uppercase">After launch · optional</p>
-              <h3 className="mt-3 font-display text-3xl text-ink">
-                Partner <span className="text-muted">·</span>{" "}
-                <span className="tabular-nums">{formatGBP(extras.find((e) => e.id === "care")?.price ?? 150)}</span>
-                <span className="font-sans text-base text-muted"> a month</span>
-              </h3>
-              <p className="mt-3 max-w-md text-sm leading-relaxed text-muted">
-                For six months after launch, on top of any package. I make your product and menu changes, fix
-                anything that breaks, and add one planned improvement a month.
-              </p>
-              <Link
-                to="/packages"
-                hash="extras"
-                className="group mt-auto inline-flex min-h-11 items-center gap-2 pt-4 text-sm font-medium text-ink"
-              >
-                How Partner works
-                <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden />
-              </Link>
-            </div>
-            <div className="border-t border-line p-6 sm:p-8 lg:border-t-0 lg:border-l">
-              <PricesNote bare />
-            </div>
+          <div className="mt-4 rounded-2xl border border-line bg-card/40 p-6 sm:p-8">
+            <PricesNote bare />
           </div>
         </div>
       </section>
@@ -314,7 +288,7 @@ function Home() {
           </div>
           <h2 className="mt-8 font-display text-4xl text-ink sm:text-5xl">About Lewis</h2>
           <p className="mt-6 text-lg leading-relaxed text-ink">
-            I design it and I build it, so you deal with the same person from the brief to launch. I treat
+            I design it and I build it, from discovery and strategy through to QA and launch, so you deal with the same person the whole way. I treat
             every site as if it were my own.
           </p>
           <p className="mt-4 leading-relaxed text-muted">
@@ -323,8 +297,7 @@ function Home() {
             at scale, anywhere in the UK.
           </p>
           <p className="mt-4 leading-relaxed text-muted">
-            We go through how you actually sell before I design anything, on a video call or in person if that
-            suits. While the site’s being built, I’m on call. Prices are a starting point, and if your budget
+            We map how you actually sell, your customers and their user journeys, before I design anything, on a video call or in person if that suits. While the site’s being built, I’m on call. Prices are a starting point, and if your budget
             is different, the scope moves with it.
           </p>
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
@@ -413,22 +386,22 @@ const steps = [
   {
     n: "01",
     title: "Brief",
-    body: "What you sell, who it’s for, and what the site needs to do.",
+    body: "Discovery first: what you sell, who it’s for and the user journeys the site has to support, agreed in a clear brief.",
   },
   {
     n: "02",
     title: "Design",
-    body: "Fonts, layout and how people move through the offer. You see it before it’s built.",
+    body: "Bespoke UI/UX around your brand and conversion goals. You see it, and refine it in set revision rounds, before it’s built.",
   },
   {
     n: "03",
     title: "Build",
-    body: "Built for your business, then tested on a phone the way a customer would use it, including the spots where people get stuck.",
+    body: "A responsive build with your integrations wired in, then cross-browser and real-device testing, including the spots where people get stuck.",
   },
   {
     n: "04",
     title: "Launch",
-    body: "Live on your domain, with a walkthrough of how to update it. Search is set up so the pages can be found.",
+    body: "SSL, domain and redirects handled, technical SEO and analytics in place, and a walkthrough so your team can run it.",
   },
 ];
 

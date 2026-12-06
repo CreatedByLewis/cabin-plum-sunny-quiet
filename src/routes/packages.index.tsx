@@ -123,14 +123,14 @@ function PackagesPage() {
 const notes = [
   {
     title: "In Person or on a Call",
-    body: "Meet in person or on a video call and go through what the site needs to do.",
+    body: "Discovery and strategy, in person or on a video call: your customers, their user journeys and what the site needs to do.",
   },
   {
     title: "On Call During the Build",
-    body: "While it’s being built, I’m available pretty much any time to talk about how it’s going.",
+    body: "While it’s being built and tested on real devices, I’m available pretty much any time to talk about how it’s going.",
   },
   {
     title: "Partner, After Launch",
-    body: "£150 a month for six months. Product changes, fixes and one planned improvement a month. A new brand or a second project is quoted separately.",
+    body: "An optional care retainer at £150 a month for six months: hosting, backups and security updates, product changes, fixes and one planned improvement a month. A new brand or a second project is quoted separately.",
   },
 ];

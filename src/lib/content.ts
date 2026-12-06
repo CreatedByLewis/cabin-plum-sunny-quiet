@@ -358,11 +358,12 @@ export const packages: Package[] = [
       "Shop is the homepage and the store. Someone lands, sees what you sell and buys it there.",
     ],
     includes: [
-      "Bespoke design, built around the products you sell",
-      "A homepage laid out for desktop and mobile",
-      "A store customers can buy from",
-      "Built to be clear and easy to use, so people stay and come back",
-      "A walkthrough, then launch on your domain",
+      "A discovery call and a clear brief before design begins",
+      "Bespoke UI/UX design, built around the products you sell",
+      "A responsive homepage, laid out for desktop and mobile",
+      "A store customers can buy from, with a secure payment gateway",
+      "Tested across browsers and real devices, so people stay and come back",
+      "A walkthrough, then SSL and launch on your domain",
     ],
     highlights: ["A homepage and a store", "Laid out for desktop and mobile", "Live on your domain"],
     retainer: null,
@@ -382,9 +383,9 @@ export const packages: Package[] = [
       "The build-a-box is custom. Customers put their own order together, and it belongs to you, so you’re not paying an outside company every month to use theirs.",
     ],
     includes: [
-      "Bespoke design, built around the products you sell",
-      "A homepage laid out for desktop and mobile",
-      "A postcode checker, so people know if you deliver to them",
+      "Bespoke UI/UX design, built around the products you sell and the way customers order",
+      "A responsive homepage, laid out for desktop and mobile",
+      "A postcode check, so people know if you deliver to them",
       "A custom hero image, made for this offer",
       "A custom build-a-box, so customers can put their own order together",
       "The box is yours. No monthly fee to an outside builder",
@@ -402,25 +403,24 @@ export const packages: Package[] = [
     time: "About 4 weeks",
     featured: true,
     blurb:
-      "Everything in Shop and Box, plus weekly or monthly subscriptions to keep customers coming back, and a refresh of your branding.",
-    fit: "You want people to come back on a subscription, and you want the site to be found.",
+      "Everything in Shop and Box, taken further: discovery and strategy, a bespoke UI/UX design system, subscriptions and integrations, technical SEO, and a full handover with support after launch.",
+    fit: "You want a full-service build, from strategy to support, with customers coming back on a subscription.",
     story: [
-      "Stay includes everything in Shop and Box: the homepage, the store, a postcode check, a custom hero, and a build-a-box your customers use themselves. You still don’t pay another company for the box.",
-      "On top of that sits a weekly or monthly subscription, so customers stay with you instead of having to remember to order again.",
-      "Search is part of the build. I write the copy, place the images, and set the links so the pages can be found. If you already have a brand, I refresh it so the site matches.",
+      "Stay starts with discovery and strategy. We research your customers, map the user journeys and plan the information architecture, then agree it all in a clear project brief before any design begins.",
+      "The design is original UI/UX, shaped around your brand and your conversion goals, backed by a reusable design system and set revision rounds. It includes everything in Shop and Box, with a build-a-box your customers use themselves and no monthly fee to another company.",
+      "The build runs on a flexible CMS or a custom stack, with the integrations you need: weekly or monthly subscriptions, CRM, booking tools and payment gateways. Technical SEO, speed and analytics are set up as part of the work, and every page is tested across browsers and on real devices before launch.",
     ],
     includes: [
-      "Bespoke design, built around the products you sell",
-      "A homepage laid out for desktop and mobile",
-      "A postcode checker and a custom hero image",
-      "A custom build-a-box for customers to create their own order, with no fee to an outside company",
-      "Weekly or monthly subscriptions, so customers stay with you",
-      "Search engine optimisation, written around what you sell",
-      "A refresh of your existing branding, so the site and the brand match",
-      "Copywriting, images and links set up so search engines can read every page",
-      "Launched on your domain",
+      "Everything in Shop and Box, including your own build-a-box with no monthly app fee",
+      "Discovery and strategy: research, user journeys and information architecture, agreed in a clear project brief before design begins",
+      "Bespoke UI/UX design, tailored to your brand and conversion goals, with a reusable design system and set revision rounds",
+      "Custom development on a flexible CMS or custom stack, with integrations such as weekly or monthly subscriptions, CRM, booking tools and payment gateways",
+      "Content and media: copywriting, custom graphics or photography sourcing, content migration from an older site, and clear ownership of every asset",
+      "Technical SEO and performance: clean site structure, metadata, mobile responsiveness, speed optimisation, analytics and tracking, and redirects if we’re replacing a site",
+      "QA, launch and handover: cross-browser and real-device testing, SSL and domain launch, source files and credentials handed over, and a walkthrough for your team",
+      "Post-launch support: a bug-fix window after go-live, with Partner available as an optional care retainer for hosting, backups, security updates and minor edits",
     ],
-    highlights: ["Everything in Box", "Weekly or monthly subscriptions", "Search-ready copy and a branding refresh"],
+    highlights: ["Everything in Box, plus discovery and strategy", "Subscriptions, CRM and payment integrations", "Technical SEO, real-device QA and a full handover"],
     retainer: null,
   },
 ];
@@ -428,27 +428,27 @@ export const packages: Package[] = [
 export const practice = [
   {
     title: "Shaped to the Business",
-    body: "The package is a starting point. The pages, the words and the way people order are worked out for your business: how you deliver, what you won’t sell, and what has to happen before anything goes out the door. Nothing is dropped in from a template.",
+    body: "The package is a starting point. In discovery we map the user journeys and work out the pages, the words and the way people order for your business: how you deliver, what you won’t sell, and what has to happen before anything goes out the door. Nothing is dropped in from a template.",
   },
   {
     title: "They Can Finish the Order",
-    body: "People can check you deliver to them, build their order and pay on their phone, without having to call you.",
+    body: "People can check you deliver to them, build their order and pay through a secure payment gateway on their phone, without having to call you.",
   },
   {
     title: "The Box Is Yours",
-    body: "On Box and Stay, customers put the order together themselves. It’s built for your menu, and you don’t pay another company a monthly fee to use theirs.",
+    body: "On Box and Stay, customers put the order together themselves. It’s a custom build for your menu, and you don’t pay another company a monthly fee to use theirs.",
   },
   {
     title: "They Come Back",
-    body: "On Stay, customers can sign up to a weekly or monthly subscription, so the next order doesn’t rely on them remembering to come back.",
+    body: "On Stay, customers can sign up to a weekly or monthly subscription, connected to your CRM if you use one, so the next order doesn’t rely on them remembering to come back.",
   },
   {
     title: "Built to Be Found",
-    body: "On Stay, the page titles, descriptions, images and links are written around what you sell, so search engines can make sense of the site. It’s part of the build, not a separate marketing contract.",
+    body: "On Stay, technical SEO is built in: a clean site structure, metadata, fast pages and analytics, with titles, images and links written around what you sell. It’s part of the build, not a separate marketing contract.",
   },
   {
     title: "A Handover You Can Use",
-    body: "Before launch we sit down, in person or on a call, and I show you how orders come in and how to change a price, a product or a page. Partner keeps that support going afterwards.",
+    body: "Every page is tested across browsers and real devices. Then we sit down, in person or on a call, and I show you how orders come in and how to change a price, a product or a page. Partner, the optional care retainer, keeps that support going afterwards.",
   },
 ];
 
@@ -478,11 +478,11 @@ export const faqs = [
   },
   {
     q: "What does Partner cover?",
-    a: "£150 a month for six months after launch. I handle product and menu changes up to an agreed hour a week, fix anything that breaks, and make one planned improvement a month. A new brand, a new sales channel or a feature that’s really a second project is quoted separately.",
+    a: "£150 a month for six months after launch. It’s an optional care retainer: I keep hosting, backups and security updates in hand, make product and menu changes up to an agreed hour a week, fix anything that breaks, and make one planned improvement a month. A new brand, a new sales channel or a feature that’s really a second project is quoted separately.",
   },
   {
     q: "Is this a template?",
-    a: "No. Every site is bespoke and built around the products you sell, so it’s clear on desktop and mobile and people come back to order again. If something on the list doesn’t fit, we take it out.",
+    a: "No. Every site is original UI/UX, built around your brand and the products you sell, so it’s clear on desktop and mobile and people come back to order again. If something on the list doesn’t fit, we take it out.",
   },
   {
     q: "Where do you work?",
@@ -494,7 +494,7 @@ export const faqs = [
   },
   {
     q: "What happens if someone leaves the checkout?",
-    a: "On Stay, checkout and the follow-up are part of the build, so a half-finished order is less likely to disappear. On Shop and Box we can add that if the business needs it.",
+    a: "On Stay, checkout, payment and the follow-up are integrated into the build, so a half-finished order is less likely to disappear. On Shop and Box we can add that if the business needs it.",
   },
 ];
 
