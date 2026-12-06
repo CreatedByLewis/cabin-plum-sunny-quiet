@@ -2,6 +2,7 @@ import { seo, webPage, breadcrumbs } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PackageCard } from "@/components/package-card";
 import { PricesNote } from "@/components/prices-note";
+import { BoxSavings } from "@/components/box-savings";
 import { ButtonLink } from "@/components/ui/button";
 import { extras, faqs, formatGBP, packages, practice } from "@/lib/content";
 
@@ -91,6 +92,8 @@ function PackagesPage() {
           ))}
         </ul>
       </section>
+
+      <BoxSavings />
 
       <section className="border-t border-line">
         <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-16">

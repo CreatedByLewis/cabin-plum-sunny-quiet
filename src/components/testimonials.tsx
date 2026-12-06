@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { TRUSTPILOT_URL, testimonials, type Testimonial } from "@/lib/testimonials";
 import { GlassFill } from "@/components/ui/glass-fill";
 
@@ -160,13 +161,7 @@ export function Testimonials() {
           </a>
         </div>
 
-        <ul className="mt-10 grid gap-4 md:grid-cols-2">
-          {testimonials.map((item, i) => (
-            <li key={`${item.name}-${item.date}`}>
-              <Review item={item} firstLineBold={i === 0} />
-            </li>
-          ))}
-        </ul>
+        <ReviewCarousel />
 
         <a
           href={TRUSTPILOT_URL}
@@ -189,5 +184,103 @@ export function Testimonials() {
         </a>
       </div>
     </section>
+  );
+}
+
+function ReviewCarousel() {
+  const track = useRef<HTMLUListElement>(null);
+  const [active, setActive] = useState(0);
+  const [edges, setEdges] = useState({ start: true, end: false });
+
+  const update = useCallback(() => {
+    const el = track.current;
+    if (!el) return;
+    const items = Array.from(el.children) as HTMLElement[];
+    const left = el.scrollLeft;
+    let best = 0;
+    items.forEach((item, i) => {
+      if (Math.abs(item.offsetLeft - el.offsetLeft - left) < Math.abs(items[best].offsetLeft - el.offsetLeft - left)) best = i;
+    });
+    setActive(best);
+    setEdges({ start: left < 8, end: left + el.clientWidth >= el.scrollWidth - 8 });
+  }, []);
+
+  useEffect(() => {
+    update();
+    window.addEventListener("resize", update);
+    return () => window.removeEventListener("resize", update);
+  }, [update]);
+
+  const goTo = (i: number) => {
+    const el = track.current;
+    const item = el?.children[i] as HTMLElement | undefined;
+    if (!el || !item) return;
+    el.scrollTo({ left: item.offsetLeft - el.offsetLeft, behavior: "smooth" });
+  };
+
+  return (
+    <div className="mt-10" role="region" aria-roledescription="carousel" aria-label="Client reviews">
+      <ul
+        ref={track}
+        onScroll={update}
+        className="-mx-5 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:-mx-8 sm:scroll-px-8 sm:px-8 [&::-webkit-scrollbar]:hidden"
+      >
+        {testimonials.map((item, i) => (
+          <li
+            key={`${item.name}-${item.date}`}
+            aria-roledescription="slide"
+            aria-label={`${i + 1} of ${testimonials.length}`}
+            className="w-[86%] shrink-0 snap-start sm:w-[70%] md:w-[calc(50%-0.5rem)]"
+          >
+            <Review item={item} firstLineBold={i === 0} />
+          </li>
+        ))}
+      </ul>
+
+      <div className="mt-5 flex items-center justify-between gap-4">
+        <div className="flex items-center gap-2" role="tablist" aria-label="Choose a review">
+          {testimonials.map((item, i) => (
+            <button
+              key={item.name + item.date}
+              type="button"
+              role="tab"
+              aria-selected={i === active}
+              aria-label={`Review ${i + 1}, ${item.name}`}
+              onClick={() => goTo(i)}
+              className="grid h-11 min-w-6 place-items-center"
+            >
+              <span
+                className={
+                  "block h-2 rounded-full transition-all duration-300 " +
+                  (i === active ? "w-6 bg-signal" : "w-2 bg-ink/25 hover:bg-ink/50")
+                }
+              />
+            </button>
+          ))}
+        </div>
+        <div className="flex gap-2">
+          <button
+            type="button"
+            aria-label="Previous review"
+            disabled={edges.start}
+            onClick={() => goTo(Math.max(0, active - 1))}
+            className="glass-btn inline-flex size-11 items-center justify-center rounded-full"
+          >
+            <GlassFill />
+            <ArrowLeft className="size-4" aria-hidden />
+          </button>
+          <button
+            type="button"
+            aria-label="Next review"
+            disabled={edges.end}
+            onClick={() => goTo(Math.min(testimonials.length - 1, active + 1))}
+            className="glass-btn inline-flex size-11 items-center justify-center rounded-full"
+          >
+            <GlassFill />
+            <ArrowRight className="size-4" aria-hidden />
+          </button>
+        </div>
+      </div>
+    </div>
   );
 }

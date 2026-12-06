@@ -514,3 +514,40 @@
   --lg-saturate: var(--lg-field-saturate);
   --lg-rim-lit: along;
 }
+
+/* Savings slider */
+.savings-range {
+  appearance: none;
+  height: 44px;
+  background: transparent;
+  cursor: pointer;
+}
+.savings-range::-webkit-slider-runnable-track {
+  height: 8px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--color-signal) var(--fill), rgb(255 255 255 / 0.1) var(--fill));
+}
+.savings-range::-moz-range-track {
+  height: 8px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--color-signal) var(--fill), rgb(255 255 255 / 0.1) var(--fill));
+}
+.savings-range::-webkit-slider-thumb {
+  appearance: none;
+  margin-top: -10px;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 0 0 6px rgb(139 124 247 / 0.25), 0 6px 16px rgb(0 0 0 / 0.4);
+}
+.savings-range::-moz-range-thumb {
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 0 0 6px rgb(139 124 247 / 0.25), 0 6px 16px rgb(0 0 0 / 0.4);
+}
+.savings-range:focus-visible { outline: none; }
+.savings-range:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 6px rgb(139 124 247 / 0.6); }

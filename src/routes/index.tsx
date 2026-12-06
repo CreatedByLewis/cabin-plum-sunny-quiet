@@ -524,11 +524,22 @@ function ProcessSteps() {
     const measure = () => {
       frame = 0;
       const line = window.innerHeight * 0.6;
+      const items = Array.from(el.children).filter((c) => c.tagName === "LI") as HTMLElement[];
       let next = -1;
-      Array.from(el.children).forEach((child, i) => {
+      items.forEach((child, i) => {
         if (child.getBoundingClientRect().top < line) next = i;
       });
       setActive(next);
+      // phone rail: one line from the first circle to the last, filled up to the reading line
+      const box = el.getBoundingClientRect();
+      const start = items[0].offsetTop + 20;
+      const end = items[items.length - 1].offsetTop + 20;
+      const length = Math.max(0, end - start);
+      const fill = Math.min(length, Math.max(0, line - box.top - start));
+      el.style.setProperty("--rail-top", `${start}px`);
+      el.style.setProperty("--rail-h", `${length}px`);
+      el.style.setProperty("--rail-fill", `${fill}px`);
+      el.style.setProperty("--rail-tip", fill > 0 && fill < length ? "1" : "0");
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(measure);
@@ -546,8 +557,26 @@ function ProcessSteps() {
   return (
     <ol
       ref={ref}
-      className="mt-10 sm:grid sm:grid-cols-2 sm:gap-px sm:overflow-hidden sm:rounded-2xl sm:border sm:border-line sm:bg-line lg:grid-cols-4"
+      className="relative isolate mt-10 sm:grid sm:grid-cols-2 sm:gap-px sm:overflow-hidden sm:rounded-2xl sm:border sm:border-line sm:bg-line lg:grid-cols-4"
     >
+      {/* phone: one continuous rail behind the circles */}
+      <span
+        aria-hidden
+        className="pointer-events-none absolute left-5 w-px -translate-x-1/2 bg-line sm:hidden"
+        style={{ top: "var(--rail-top, 20px)", height: "var(--rail-h, 0px)" }}
+      >
+        <span
+          className="absolute inset-x-0 top-0 h-full bg-gradient-to-b from-[#8b7cf7] via-[#c77dd8] to-[#5ec4d8]"
+          style={{ clipPath: "inset(0 0 calc(100% - var(--rail-fill, 0px)) 0)" }}
+        />
+        <span
+          className="absolute left-1/2 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white shadow-[0_0_12px_3px_color-mix(in_srgb,var(--color-signal)_80%,transparent)] transition-opacity duration-300"
+          style={{
+            top: "var(--rail-fill, 0px)",
+            opacity: "var(--rail-tip, 0)",
+          }}
+        />
+      </span>
       {steps.map((step, i) => {
         const reached = i <= active;
         const current = i === active;
@@ -561,31 +590,25 @@ function ProcessSteps() {
               aria-hidden
               className="absolute inset-x-0 top-0 hidden h-px origin-left scale-x-0 bg-gradient-to-r from-signal to-transparent transition-transform duration-500 group-hover:scale-x-100 sm:block"
             />
-            {/* phone: soft violet wash behind the step you're on */}
+            {/* phone: soft violet glow behind the step you're on, fading out on every side */}
             <span
               aria-hidden
               className={
-                "pointer-events-none absolute -inset-x-4 -top-4 bottom-2 -z-10 rounded-3xl bg-[radial-gradient(120%_90%_at_0%_0%,color-mix(in_srgb,var(--color-signal)_26%,transparent),transparent_70%)] transition-opacity duration-700 sm:hidden " +
+                "pointer-events-none absolute -top-10 -right-6 -bottom-2 -left-10 -z-10 bg-[radial-gradient(closest-side_at_30%_40%,color-mix(in_srgb,var(--color-signal)_22%,transparent),transparent)] transition-opacity duration-700 ease-out sm:hidden " +
                 (current ? "opacity-100" : "opacity-0")
               }
             />
-            {i < steps.length - 1 ? (
-              <span aria-hidden className="absolute top-10 bottom-0 left-5 w-px bg-line sm:hidden">
-                <span
-                  className={
-                    "absolute inset-0 origin-top bg-gradient-to-b from-[#8b7cf7] via-[#d46a9a] to-[#5ec4d8] transition-transform duration-700 ease-out " +
-                    (i < active ? "scale-y-100" : "scale-y-0")
-                  }
-                />
-              </span>
-            ) : null}
             <p
               className={
-                "flex items-center gap-3 font-display text-sm text-signal max-sm:absolute max-sm:top-0 max-sm:left-0 max-sm:size-10 max-sm:justify-center max-sm:rounded-full max-sm:border max-sm:transition-all max-sm:duration-500 " +
+                "flex items-center gap-3 font-display text-sm text-signal max-sm:absolute max-sm:top-0 max-sm:left-0 max-sm:z-10 max-sm:size-10 max-sm:justify-center max-sm:rounded-full max-sm:border max-sm:transition-[background-color,border-color,box-shadow,color,scale] max-sm:duration-500 max-sm:ease-out " +
                 (reached
-                  ? "max-sm:border-signal/70 max-sm:bg-[color-mix(in_srgb,var(--color-signal)_22%,var(--color-paper))] max-sm:text-ink max-sm:shadow-[0_0_26px_-2px_color-mix(in_srgb,var(--color-signal)_75%,transparent)]"
-                  : "max-sm:border-line max-sm:bg-card") +
-                (current ? " max-sm:scale-110" : "")
+                  ? "max-sm:border-signal/70 max-sm:bg-[color-mix(in_srgb,var(--color-signal)_22%,var(--color-paper))] max-sm:text-ink "
+                  : "max-sm:border-line max-sm:bg-card ") +
+                (current
+                  ? "max-sm:scale-110 max-sm:shadow-[0_0_28px_-2px_color-mix(in_srgb,var(--color-signal)_80%,transparent)]"
+                  : reached
+                    ? "max-sm:shadow-[0_0_14px_-4px_color-mix(in_srgb,var(--color-signal)_60%,transparent)]"
+                    : "")
               }
             >
               {step.n}
