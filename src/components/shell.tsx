@@ -90,7 +90,7 @@ function Header() {
         </div>
         <Link
           to="/"
-          className="relative z-10 flex items-center gap-2.5 text-ink"
+          className="relative z-10 flex items-center gap-2.5 text-ink max-md:absolute max-md:top-1/2 max-md:left-1/2 max-md:-translate-x-1/2 max-md:-translate-y-1/2"
           aria-label="CreatedByLewis, home"
         >
           <Wordmark />
@@ -137,7 +137,7 @@ function Header() {
 
         <button
           type="button"
-          className="glass-btn inline-flex size-11 items-center justify-center rounded-full md:hidden"
+          className="glass-btn ml-auto inline-flex size-11 items-center justify-center rounded-full md:hidden"
           aria-expanded={open}
           aria-controls="mobile-nav"
           onClick={() => setOpen((value) => !value)}
@@ -208,8 +208,8 @@ function Header() {
 
 function Wordmark() {
   return (
-    <span className="flex items-center gap-2 text-ink">
-      <span className="grid size-9 place-items-center rounded-lg bg-signal font-display text-lg italic leading-none text-on-signal">
+    <span className="flex items-center gap-1.5 text-ink">
+      <span className="grid size-8 place-items-center rounded-[9px] bg-signal font-display text-base italic leading-none text-on-signal">
         L
       </span>
       <span className="text-[15px] font-medium tracking-tight whitespace-nowrap sm:text-base">
