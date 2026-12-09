@@ -25,6 +25,221 @@ export type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "how-to-write-product-pages-that-sell",
+    title: "How to Write Product Pages That Sell",
+    description:
+      "How to write product pages that sell: what to put above the fold, how to write descriptions, photos, prices and delivery info, with a checklist for UK shops.",
+    published: "2026-12-09",
+    updated: "2026-12-09",
+    readingMinutes: 9,
+    tags: ["Ecommerce", "Copywriting", "Shopify", "Small Business", "SEO"],
+    lede: "Your product page is where the decision gets made. The homepage brings people in and the checkout takes the money, but the product page is where someone looks at what you sell and decides whether it’s worth it. Most small shops treat it as a box to fill in: a photo, a price, a line or two copied from the supplier. This guide covers what a product page actually needs to do, how to write one that answers the questions customers really have, and the UK rules on prices and food information you can’t skip.",
+    body: [
+      { type: "h2", text: "The Quick Answer" },
+      {
+        type: "p",
+        text: "A product page that sells answers the customer’s questions before they have to ask them, in the order they ask them. On a phone, in the first screen, they want to know what it is, what it costs and how they get it. Further down, they want the detail that settles any doubt. In practice:",
+      },
+      {
+        type: "list",
+        items: [
+          "**Lead with a clear name, a real photo and the full price,** including any fees they can’t avoid.",
+          "**Say who it’s for and what it does for them** in a sentence or two, before the specifications.",
+          "**Put the practical details close to the button:** delivery days, cutoffs, sizes, what’s in the box.",
+          "**Write for scanning,** with short paragraphs, plain headings and a list of the facts people compare.",
+          "**Answer the objections** you hear on the phone or in messages, right there on the page.",
+          "**Show honest proof,** such as real reviews and real photos, never invented ones.",
+        ],
+      },
+
+      { type: "h2", text: "What a Product Page Has to Do" },
+      {
+        type: "p",
+        text: "It helps to think of a product page as doing three jobs at once. It has to persuade, because someone needs a reason to choose you over the shop in the next tab. It has to reassure, because people won’t pay until they’re confident about what turns up and when. And it has to inform, because some information is required by law. Most weak pages only manage the last job; the best do all three without feeling long.",
+      },
+
+      { type: "h2", text: "The First Screen on a Phone" },
+      {
+        type: "p",
+        text: "Most of your visitors will see your product page on a phone, so start there. Before anyone scrolls, they should be able to see these things without hunting:",
+      },
+      {
+        type: "table",
+        caption: "What belongs in the first screen, and why.",
+        head: ["Element", "What good looks like", "Why it matters"],
+        rows: [
+          ["Product name", "Plain words people would search for, not an internal code", "Confirms they’re in the right place"],
+          ["Main photo", "The real product, well lit, filling the frame", "People buy what they can see"],
+          ["Price", "The full price, with any unavoidable fees included", "No surprises later, and it’s the law"],
+          ["Key choice", "Size, flavour or box size, with the default clear", "They can’t buy until they choose"],
+          ["Add to basket", "One obvious button, big enough for a thumb", "The page exists to get this tapped"],
+          ["Delivery promise", "When it arrives, or the next cutoff", "Often the deciding question"],
+        ],
+      },
+      {
+        type: "p",
+        text: "Everything else can live further down. Long descriptions, care instructions and reviews are important, but they belong below the point where someone can already decide to buy.",
+      },
+
+      { type: "h2", text: "Writing the Description" },
+      {
+        type: "p",
+        text: "This is the part most owners dread, and the part most likely to be copied from a supplier. Copied text reads like everyone else’s, says nothing about why you’re different, and gives search engines no reason to prefer your page. Writing your own doesn’t need to be hard if you follow a simple order.",
+      },
+      { type: "h3", text: "Start With Who It’s For" },
+      {
+        type: "p",
+        text: "Open with one or two sentences that tell the right customer this is for them. “High-protein meals for people who train and don’t want to cook every night” does more work than “Delicious, nutritious meals made with love”. The first tells someone whether to keep reading. The second could be on any food site in the country.",
+      },
+      { type: "h3", text: "Turn Features Into Outcomes" },
+      {
+        type: "p",
+        text: "A feature is what the product has. An outcome is what that means for the person buying it. You need both, but lead with the outcome and back it up with the feature. “Ready in three minutes from the fridge, so lunch at your desk takes less time than queuing for a sandwich” beats “microwaveable tray”.",
+      },
+      { type: "h3", text: "Write It Like You’d Say It" },
+      {
+        type: "p",
+        text: "Read your description out loud. If you wouldn’t say it to a customer across a counter, cut it. Words like “premium”, “high quality” and “artisan” are so common that people skim past them. Specific details are more convincing: where it’s made, what goes in it, how big the portion is, how long it keeps.",
+      },
+      { type: "h3", text: "Make It Easy to Scan" },
+      {
+        type: "p",
+        text: "Few people read a product page from top to bottom. They skim for the detail they care about. Keep paragraphs short, use small headings such as “What’s Inside” or “Delivery”, and put the facts people compare, such as weights, sizes or nutrition, in a list or table rather than buried in a sentence.",
+      },
+      {
+        type: "callout",
+        title: "Your inbox is a copywriting brief",
+        text: "Look at the last twenty questions customers asked by message, email or phone. Every one of them is something your product pages didn’t answer. Write the answers onto the pages and you’ll usually see fewer questions and more orders.",
+      },
+
+      { type: "h2", text: "Photos That Do the Selling" },
+      {
+        type: "p",
+        text: "On most shops, photos do more persuading than words. You don’t need a studio, but you do need honest, consistent pictures. Aim for a set that answers the visual questions in order: what it looks like, how big it is, what’s inside, and what it looks like in use.",
+      },
+      {
+        type: "list",
+        items: [
+          "**A clean main shot** on a simple background, the same style across every product so the range looks tidy.",
+          "**A scale shot** with a hand, a plate or a familiar object, because people misjudge size from close-ups.",
+          "**A detail shot** of texture, ingredients or stitching, whatever shows quality in your product.",
+          "**An in-use shot** that helps people picture it in their own kitchen, home or day.",
+          "**The real thing,** not a supplier render, if what arrives can look different from the catalogue.",
+        ],
+      },
+      {
+        type: "p",
+        text: "Every image should also have alt text, a short description that’s read aloud by screen readers and shown if the picture fails to load. Shopify lets you add it to each product image in the admin and recommends keeping it to 125 characters or fewer. Describe what’s in the picture plainly, such as “Chicken katsu curry with rice in a meal prep tray”, rather than stuffing it with keywords.",
+      },
+
+      { type: "h2", text: "Prices, Fees and Delivery: Get These Right" },
+      {
+        type: "p",
+        text: "This is where the law and good selling point the same way. The Competition and Markets Authority’s price transparency guidance says the price you show should be the total price, including charges the customer can’t avoid, such as mandatory fees and VAT. Showing a compulsory fee separately is not normally enough. Mandatory delivery charges should be included in the total where they can reasonably be worked out, and where delivery varies, for example by area, you need to give enough information for people to work it out, as prominently as the price itself.",
+      },
+      {
+        type: "p",
+        text: "Optional extras, such as next-day delivery, can be shown separately from the headline price, but they still need to be clear on the page. The guidance points out that the CMA can fine businesses up to 10% of turnover for breaking these rules, so a surprise charge at checkout is no longer just bad for sales.",
+      },
+      {
+        type: "p",
+        text: "For subscriptions, show what someone pays each time and how often, not just the first box. If there’s an introductory discount, say what the price becomes after it. My guide to [selling subscriptions on Shopify](/blog/selling-subscriptions-on-shopify) covers the rest of that set-up.",
+      },
+      {
+        type: "callout",
+        title: "I’m not a lawyer",
+        text: "This is a practical summary, not legal advice. If your pricing is complicated, with booking fees, deposits or variable charges, read the CMA guidance in full or speak to a solicitor before you launch.",
+      },
+
+      { type: "h2", text: "Extra Rules for Food Businesses" },
+      {
+        type: "p",
+        text: "If you sell food online, your product pages carry more weight. The Food Standards Agency’s advice to online sellers is that the information that would appear on a label, apart from the best-before or use-by date, must be available to customers free of charge before they complete the purchase. That includes the name of the food, the ingredients, the 14 regulated allergens emphasised so they stand out, storage instructions and, where required, nutrition information.",
+      },
+      {
+        type: "p",
+        text: "In practice, the product page is the natural place for it. On [The Macro Kitchen](/work/the-macro-kitchen), protein, carbs, fat, calories and allergens sit on every dish, so customers check them while choosing rather than after they’ve paid. On a menu that changes weekly, the trick is to keep this information with the product in Shopify, so it updates when the dish does, instead of in a PDF someone forgets to replace.",
+      },
+      {
+        type: "p",
+        text: "I’ve covered the rest of what a food site needs in [what every meal prep website needs](/blog/what-every-meal-prep-website-needs).",
+      },
+
+      { type: "h2", text: "Proof and Reassurance" },
+      {
+        type: "p",
+        text: "People buying from a small business for the first time are taking a risk. Your job is to make that risk feel small. Useful reassurance includes:",
+      },
+      {
+        type: "list",
+        items: [
+          "**Real reviews,** ideally on the product they relate to. Never write your own or pay for them; it isn’t worth the damage to trust.",
+          "**Customer photos** if you have them, because they show the product as it really arrives.",
+          "**A short, plain returns or refunds line** near the button, with a link to the full policy.",
+          "**Who you are,** such as where it’s made and by whom, because a real business behind the product makes a difference.",
+          "**Clear contact details,** so someone with a question can ask rather than leave.",
+        ],
+      },
+
+      { type: "h2", text: "Help Google Understand the Page" },
+      {
+        type: "p",
+        text: "Good product pages are also good for search. A clear, specific name and a description written in your own words give search engines something to work with. Behind the scenes, product structured data describes the product, price and availability in a format Google reads, and Google’s merchant listing results can show price, availability, shipping and returns information from it. Most modern Shopify themes add the basics automatically, but it’s worth checking yours does, and that the price it reports matches what customers see. Clear text about what you sell also helps you [get found in AI search](/blog/get-found-in-ai-search).",
+      },
+
+      { type: "h2", text: "A Checklist for Every Product Page" },
+      {
+        type: "p",
+        text: "Go through your best-selling product first, on your phone, and tick these off. Then work through the rest of the range.",
+      },
+      {
+        type: "list",
+        items: [
+          "The name says what it is in words a customer would use.",
+          "The main photo, price and add to basket button are visible without scrolling.",
+          "The price includes every fee the customer can’t avoid.",
+          "Delivery cost, days or the next cutoff are on the page, not just at checkout.",
+          "The first lines say who it’s for and why they’d want it.",
+          "Key facts sit in a list or table that’s easy to scan.",
+          "There are at least three honest photos, including one that shows size.",
+          "Every image has short, descriptive alt text.",
+          "Food products show ingredients, allergens and storage before purchase.",
+          "The top three customer questions are answered on the page.",
+          "Reviews, returns and contact details are easy to find.",
+          "The description is your own writing, not the supplier’s.",
+        ],
+      },
+
+      { type: "h2", text: "What I’d Recommend" },
+      {
+        type: "p",
+        text: "Don’t try to rewrite every product in one go. Pick your five best sellers, fix them properly using the checklist above, and watch whether questions drop and orders rise. Then use what you learn as a template for the rest. Better product pages are one of the cheapest improvements you can make, because the traffic is already arriving.",
+      },
+      {
+        type: "p",
+        text: "Sometimes the page itself is the problem: a theme that hides delivery details, buries the button on a phone, or can’t show a weekly menu properly. That’s the kind of thing I design around. You can [see how I’ve laid out menus and products for food businesses](/work), [get a rough estimate](/estimate) for a new site, or [book a free consultation](/book) and I’ll look at your product pages with you and tell you honestly what I’d change first.",
+      },
+    ],
+    sources: [
+      {
+        label: "GOV.UK: Price transparency (CMA209) summary",
+        url: "https://www.gov.uk/government/publications/price-transparency-cma209/providing-clear-and-accurate-information-about-prices-summary",
+      },
+      {
+        label: "Food Standards Agency: Advice to businesses selling food online",
+        url: "https://www.food.gov.uk/sites/default/files/media/document/advice-to-businesses-selling-food-online_0.pdf",
+      },
+      {
+        label: "Shopify Help Center: Adding alt text to media",
+        url: "https://help.shopify.com/en/manual/products/product-media/add-alt-text",
+      },
+      {
+        label: "Google Search Central: Merchant listing structured data",
+        url: "https://developers.google.com/search/docs/appearance/structured-data/merchant-listing",
+      },
+    ],
+  },
+  {
     slug: "template-vs-custom-website",
     title: "Template vs Custom Website: Which Do You Need?",
     description:
