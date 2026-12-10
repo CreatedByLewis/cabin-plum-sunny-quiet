@@ -1,7 +1,6 @@
 import { seo, webPage, SITE_URL } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Clock3, Code2, Store, Wallet } from "lucide-react";
-import { Glass } from "glisse";
 import { PackageAccordion } from "@/components/package-accordion";
 import { useEffect, useRef, useState } from "react";
 import { Stars, Testimonials, TrustpilotMark } from "@/components/testimonials";
@@ -612,11 +611,7 @@ function PlatformExpertise() {
       <ul className="mx-auto mt-4 grid max-w-sm grid-cols-2 gap-2 sm:flex sm:max-w-none sm:flex-wrap sm:justify-center sm:gap-2.5">
         {platforms.map(({ name, note, icon: Icon, logo, logoHeight }) => (
           <li key={name} className="relative isolate min-h-[4.5rem] sm:min-h-0">
-            <Glass
-              aria-hidden
-              className="glass-chip"
-              style={{ position: "absolute", inset: 0, zIndex: -1, borderRadius: 999 }}
-            />
+<span aria-hidden className="absolute inset-0 -z-10 rounded-3xl bg-[#262626] sm:rounded-full" />
             <span className="flex h-full flex-col items-center justify-center gap-2 px-3 py-3 sm:h-12 sm:flex-row sm:gap-3 sm:px-4 sm:py-0">
               {logo ? (
                 <img src={logo} alt={name} style={{ height: logoHeight }} className="w-auto max-w-full" />

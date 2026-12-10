@@ -3,7 +3,7 @@ import { ArrowRight, Check, Clock3, Wallet } from "lucide-react";
 import { ButtonAnchor, ButtonLink } from "@/components/ui/button";
 import { formatGBP, type Package } from "@/lib/content";
 import { cn } from "@/lib/utils";
-import { GlassButton } from "@/components/liquid-glass";
+import { Pill } from "@/components/ui/pill";
 
 export const DEPOSIT_RATE = 0.25;
 
@@ -93,17 +93,12 @@ export function PackageCard({ pkg, detailed = false }: { pkg: Package; detailed?
             </ButtonLink>
           </>
         ) : (
-          <GlassButton
-            asChild
-            size="lg"
-            material="tinted"
-            className={cn(featured ? "bg-white text-[#2f3131] font-medium" : "border border-white/15 bg-[#2a2a31] text-ink font-medium", "w-full")}
-          >
+          <Pill asChild tone={featured ? "light" : "dark"} className="w-full">
             <Link to="/packages/$id" params={{ id: pkg.id }} className="group">
               See what’s in {pkg.name}
               <ArrowRight className="transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden />
             </Link>
-          </GlassButton>
+          </Pill>
         )}
       </div>
     </article>

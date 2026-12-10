@@ -1,12 +1,12 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { ArrowRight, Instagram, Menu, X } from "lucide-react";
-import { Glass } from "glisse";
+import { ArrowRight, Instagram } from "lucide-react";
+import { DynamicMenu } from "@/components/dynamic-menu";
 import { useEffect, useState, type ReactNode } from "react";
 import { Stars, TrustpilotMark } from "@/components/testimonials";
 import { TRUSTPILOT_URL, testimonials } from "@/lib/testimonials";
 import { projects } from "@/lib/content";
 import { cn } from "@/lib/utils";
-import { GlassButton, GlassButtonGroup, GlassButtonGroupItem } from "@/components/liquid-glass";
+import { Pill } from "@/components/ui/pill";
 
 const links = [
   { label: "Work", to: "/work" },
@@ -15,6 +15,11 @@ const links = [
   { label: "SEO", to: "/technical-seo" },
   { label: "Blog", to: "/blog" },
 ] as const;
+
+const menuItems = links.map((link) =>
+  link.to === "/work" ? { ...link, note: `${projects.length} live` } : link,
+);
+
 
 export function Shell({ children }: { children: ReactNode }) {
   return (
@@ -37,18 +42,10 @@ export function Shell({ children }: { children: ReactNode }) {
 function Header() {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
     setOpen(false);
   }, [pathname]);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -71,229 +68,77 @@ function Header() {
       <header
         data-vt="site-header"
         className={cn(
-          "sticky top-0 z-30 border-b transition-[background-color,border-color,backdrop-filter] duration-300",
+          "sticky top-0 z-30 border-b md:bg-paper",
           "border-transparent bg-transparent",
         )}
       >
         <div
           className={cn(
-            "relative mx-3 mt-2 flex items-center justify-between gap-4 rounded-full pr-1.5 pl-2 transition-[height] duration-300 md:mx-auto md:mt-0 md:max-w-6xl md:rounded-none md:px-8",
-            scrolled ? "h-14 md:h-16" : "h-14 md:h-[4.5rem]",
+            "relative mx-3 mt-2 flex items-center justify-between gap-4 rounded-full pr-1 pl-2 md:mx-auto md:mt-0 md:max-w-6xl md:rounded-none md:px-8",
+            "h-14 md:h-16",
           )}
         >
-          <div aria-hidden className="pointer-events-none absolute inset-0 rounded-full md:hidden">
-            <Glass
-              variant="regular"
-              className="site-bar"
-              style={{ position: "absolute", inset: 0, borderRadius: "inherit" }}
-            />
-          </div>
           <Link
             to="/"
-            className="relative z-10 flex items-center gap-2.5 text-ink max-md:absolute max-md:top-1/2 max-md:left-1/2 max-md:-translate-x-1/2 max-md:-translate-y-1/2"
+            className="relative z-10 hidden items-center gap-2.5 text-ink md:flex"
             aria-label="CreatedByLewis, home"
           >
             <Wordmark />
           </Link>
 
           <nav className="hidden md:block" aria-label="Primary">
-            <GlassButtonGroup
-              size="lg"
-              aria-label="Pages"
-              className="border border-white/15 bg-[#2a2a31] text-ink"
-            >
+            <ul className="flex h-12 items-center gap-1 rounded-full bg-[#262626] px-1.5">
               {links.map((link) => {
                 const active = isActive(link.to);
                 return (
-                  <GlassButtonGroupItem
-                    key={link.to}
-                    asChild
-                    className={cn(
-                      "px-4 text-sm",
-                      active
-                        ? "bg-white/[0.14] font-medium text-ink"
-                        : "text-ink/70 hover:text-ink",
-                    )}
-                  >
-                    <Link to={link.to} aria-current={active ? "page" : undefined}>
+                  <li key={link.to}>
+                    <Link
+                      to={link.to}
+                      aria-current={active ? "page" : undefined}
+                      className={cn(
+                        "flex h-9 items-center rounded-full px-4 text-sm font-medium transition-colors duration-150",
+                        active ? "bg-white/10 text-white" : "text-white/65 hover:text-white",
+                      )}
+                    >
                       {link.label}
                     </Link>
-                  </GlassButtonGroupItem>
+                  </li>
                 );
               })}
-            </GlassButtonGroup>
+            </ul>
           </nav>
 
           <div className="hidden items-center gap-2.5 md:flex">
-            <GlassButton
-              asChild
-              size="lg"
-              material="tinted"
-              className="border border-white/15 bg-[#2a2a31] text-ink font-medium"
+            <Link
+              to="/book"
+              aria-current={isActive("/book") ? "page" : undefined}
+              className="flex h-12 items-center gap-2 rounded-full bg-[#262626] px-5 text-sm font-medium text-white transition-colors duration-150 hover:bg-[#303030]"
             >
-              <Link to="/book" aria-current={isActive("/book") ? "page" : undefined}>
-                <span className="relative flex size-2" aria-hidden>
-                  <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-50 [animation-duration:2.4s]" />
-                  <span className="relative inline-flex size-2 rounded-full bg-emerald-400" />
-                </span>
-                Book a call
-              </Link>
-            </GlassButton>
-            <GlassButton
-              asChild
-              size="lg"
-              material="tinted"
-              className="bg-white text-[#2f3131] font-medium"
+              <span className="size-2 rounded-full bg-emerald-400" aria-hidden />
+              Book a call
+            </Link>
+            <Link
+              to="/start"
+              className="group flex h-12 items-center gap-2 rounded-full bg-white px-5 text-sm font-medium text-[#1f1f1f] transition-colors duration-150 hover:bg-white/90"
             >
-              <Link to="/start" className="group">
-                Start a project
-                <ArrowRight
-                  className="transition-transform duration-200 group-hover:translate-x-0.5"
-                  aria-hidden
-                />
-              </Link>
-            </GlassButton>
+              Start a project
+              <ArrowRight
+                className="size-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                aria-hidden
+              />
+            </Link>
           </div>
 
-          <GlassButton
-            asChild
-            size="lg"
-            material="tinted"
-            className="border border-white/15 bg-[#2a2a31] text-ink font-medium w-12 !px-0"
-          >
-            <button
-              type="button"
-              className="ml-auto md:hidden"
-              aria-expanded={open}
-              aria-controls="mobile-nav"
-              onClick={() => setOpen((value) => !value)}
-            >
-              <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
-              {open ? <X aria-hidden /> : <Menu aria-hidden />}
-            </button>
-          </GlassButton>
+          <DynamicMenu
+            open={open}
+            onToggle={() => setOpen((value) => !value)}
+            onClose={() => setOpen(false)}
+            items={menuItems}
+            isActive={isActive}
+            brand={<Wordmark />}
+          />
         </div>
       </header>
-      {open ? (
-        <nav
-          id="mobile-nav"
-          className="menu-sheet fixed inset-0 z-20 flex flex-col overflow-hidden md:hidden"
-          aria-label="Mobile"
-        >
-          {/* Colour for the glass to bend: the hero's three lights as soft discs the glass can see */}
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-0 overflow-hidden bg-[#141416]"
-          >
-            <span className="absolute -top-32 -left-36 size-[30rem] rounded-full bg-[radial-gradient(circle,#6f5ce0_0%,#4a3da8_38%,transparent_70%)]" />
-            <span className="absolute top-20 -right-44 size-[30rem] rounded-full bg-[radial-gradient(circle,#1c8f94_0%,#14666a_38%,transparent_70%)]" />
-            <span className="absolute -bottom-24 -left-28 size-[32rem] rounded-full bg-[radial-gradient(circle,#a83d68_0%,#7a2c4c_38%,transparent_70%)]" />
-          </div>
-
-          <div className="menu-rise relative flex min-h-0 flex-1 flex-col overflow-y-auto px-5 pt-[5.5rem] pb-4">
-            <GlassButtonGroup
-              orientation="vertical"
-              size="lg"
-              material="clear"
-              tint={0.12}
-              aria-label="Pages"
-              className="w-full"
-            >
-              {links.map((link, i) => {
-                const active = isActive(link.to);
-                return (
-                  <GlassButtonGroupItem
-                    key={link.to}
-                    asChild
-                    className={cn(
-                      "group w-full !justify-between px-5 font-display text-[23px] font-normal tracking-[-0.01em]",
-                      active ? "bg-white/[0.16] text-white" : "text-white/80",
-                    )}
-                  >
-                    <Link to={link.to} aria-current={active ? "page" : undefined}>
-                      <span
-                        className={cn(
-                          "menu-word transition-[translate,color] duration-200 ease-out group-active:translate-x-1.5 group-active:text-white",
-                          active && "italic",
-                        )}
-                        style={{ animationDelay: `${120 + i * 55}ms` }}
-                      >
-                        {link.label}
-                      </span>
-                      {active ? (
-                        <span className="font-sans text-xs font-medium tracking-normal text-white/70">
-                          You’re here
-                        </span>
-                      ) : null}
-                    </Link>
-                  </GlassButtonGroupItem>
-                );
-              })}
-            </GlassButtonGroup>
-
-            <p className="mt-7 text-sm text-muted">Latest work</p>
-            <ul className="mt-3 grid grid-cols-2 gap-x-3 gap-y-4">
-              {projects.slice(0, 4).map((project) => (
-                <li key={project.slug}>
-                  <Link
-                    to="/work/$slug"
-                    params={{ slug: project.slug }}
-                    className="group block focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
-                  >
-                    <span className="block aspect-[16/11] overflow-hidden rounded-2xl border border-white/10 bg-card">
-                      <img
-                        src={`/work/thumbs/${project.slug}.jpg`}
-                        alt=""
-                        loading="lazy"
-                        className="size-full object-cover object-left-top transition-transform duration-500 group-active:scale-[0.97]"
-                      />
-                    </span>
-                    <span className="mt-2 block truncate text-[13px] text-ink/85">
-                      {project.name}
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="menu-rise relative border-t border-white/10 bg-paper/60 px-5 pt-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] backdrop-blur-xl">
-            <div className="grid grid-cols-2 gap-2">
-              <GlassButton
-                asChild
-                size="lg"
-                material="tinted"
-                className="border border-white/15 bg-[#2a2a31] text-ink font-medium"
-              >
-                <Link to="/book">
-                  <span className="size-2 rounded-full bg-emerald-400" aria-hidden />
-                  Book a call
-                </Link>
-              </GlassButton>
-              <GlassButton
-                asChild
-                size="lg"
-                material="tinted"
-                className="bg-white text-[#2f3131] font-medium"
-              >
-                <Link to="/start">Start a project</Link>
-              </GlassButton>
-            </div>
-            <a
-              href={TRUSTPILOT_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-3 flex min-h-9 items-center justify-center gap-2.5 text-xs text-muted"
-            >
-              <TrustpilotMark className="text-[13px]" />
-              <Stars rating={5} size={13} />
-              <span>
-                {testimonials.length} {testimonials.length === 1 ? "review" : "reviews"}
-              </span>
-            </a>
-          </div>
-        </nav>
-      ) : null}
     </>
   );
 }
@@ -343,22 +188,12 @@ function ClosingCta() {
             A free call, in person or on video. Nothing to pay, and no deposit until you’re sure.
           </p>
           <div className="relative mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <GlassButton
-              asChild
-              size="lg"
-              material="tinted"
-              className="bg-white text-[#2f3131] font-medium"
-            >
+            <Pill asChild tone="light">
               <Link to="/book">Book a call</Link>
-            </GlassButton>
-            <GlassButton
-              asChild
-              size="lg"
-              material="tinted"
-              className="border border-white/15 bg-[#2a2a31] text-ink font-medium"
-            >
+            </Pill>
+            <Pill asChild tone="dark">
               <Link to="/estimate">Get an estimate</Link>
-            </GlassButton>
+            </Pill>
           </div>
         </div>
       </div>
@@ -409,33 +244,28 @@ function MobileActionBar() {
   return (
     <div
       className={cn(
-        "fixed inset-x-0 bottom-0 z-20 border-t border-line/70 bg-paper/95 px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] backdrop-blur-xl transition-[translate,opacity] duration-300 md:hidden",
-        show ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-full opacity-0",
+        "fixed inset-x-0 bottom-0 z-20 border-t border-line/70 bg-paper/95 px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] backdrop-blur-xl md:hidden",
+        show ? "" : "pointer-events-none invisible",
       )}
       aria-hidden={!show}
     >
       <div className="mx-auto flex max-w-md gap-2.5">
-        <GlassButton
-          asChild
-          size="lg"
-          material="tinted"
-          className="bg-white text-[#2f3131] font-medium"
+        {/* Plain buttons, not glass: page glass scrolls underneath this bar and two glass bodies melt together. */}
+        <Link
+          to="/book"
+          tabIndex={show ? 0 : -1}
+          className="flex h-12 flex-1 items-center justify-center gap-2 rounded-full bg-white text-[15px] font-medium text-[#1f1f1f] active:scale-[0.98]"
         >
-          <Link to="/book" tabIndex={show ? 0 : -1} className="flex-1">
-            <span className="size-2 rounded-full bg-emerald-500" aria-hidden />
-            Book a free call
-          </Link>
-        </GlassButton>
-        <GlassButton
-          asChild
-          size="lg"
-          material="tinted"
-          className="border border-white/15 bg-[#2a2a31] text-ink font-medium"
+          <span className="size-2 rounded-full bg-emerald-500" aria-hidden />
+          Book a free call
+        </Link>
+        <Link
+          to="/estimate"
+          tabIndex={show ? 0 : -1}
+          className="flex h-12 flex-1 items-center justify-center rounded-full bg-[#262626] text-[15px] font-medium text-white active:scale-[0.98]"
         >
-          <Link to="/estimate" tabIndex={show ? 0 : -1} className="flex-1">
-            Get an estimate
-          </Link>
-        </GlassButton>
+          Get an estimate
+        </Link>
       </div>
     </div>
   );

@@ -5,7 +5,7 @@ import { ButtonAnchor, ButtonLink } from "@/components/ui/button";
 import { Stars, TrustpilotMark } from "@/components/testimonials";
 import { BUSINESS_ID, SITE_URL, breadcrumbs, seo, webPage } from "@/lib/seo";
 import { TRUSTPILOT_URL, testimonials } from "@/lib/testimonials";
-import { GlassButton } from "@/components/liquid-glass";
+import { Pill } from "@/components/ui/pill";
 
 const PATH = "/technical-seo";
 
@@ -471,7 +471,7 @@ function ServiceSlider() {
             </h2>
           </div>
           <div className="flex gap-2">
-            <GlassButton asChild size="lg" material="tinted" className="border border-white/15 bg-[#2a2a31] text-ink font-medium w-12 !px-0">
+            <Pill asChild tone="dark" icon>
               <button
               type="button"
               onClick={() => move(-1)}
@@ -479,8 +479,8 @@ function ServiceSlider() {
               aria-label="Previous">
               <ChevronLeft aria-hidden />
             </button>
-            </GlassButton>
-            <GlassButton asChild size="lg" material="tinted" className="border border-white/15 bg-[#2a2a31] text-ink font-medium w-12 !px-0">
+            </Pill>
+            <Pill asChild tone="dark" icon>
               <button
               type="button"
               onClick={() => move(1)}
@@ -488,7 +488,7 @@ function ServiceSlider() {
               aria-label="Next">
               <ChevronRight aria-hidden />
             </button>
-            </GlassButton>
+            </Pill>
           </div>
         </div>
       </div>

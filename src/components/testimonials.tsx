@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { TRUSTPILOT_URL, testimonials, type Testimonial } from "@/lib/testimonials";
-import { GlassButton, GlassButtonGroup, GlassButtonGroupItem, GlassButtonGroupSeparator } from "@/components/liquid-glass";
+import { Pill } from "@/components/ui/pill";
 
 const TP_GREEN = "#00b67a";
 
@@ -137,7 +137,7 @@ export function Testimonials() {
             <p className="eyebrow">From clients</p>
             <h2 className="mt-3 font-display text-4xl text-ink sm:text-5xl">In Their Words</h2>
           </div>
-          <GlassButton asChild size="lg" material="tinted" className="border border-white/15 bg-[#2a2a31] text-ink font-medium">
+          <Pill asChild tone="dark">
             <a
             href={TRUSTPILOT_URL}
             target="_blank"
@@ -156,7 +156,7 @@ export function Testimonials() {
               ↗
             </span>
           </a>
-          </GlassButton>
+          </Pill>
         </div>
 
         <ReviewCarousel />
@@ -268,23 +268,26 @@ function ReviewCarousel() {
             </button>
           ))}
         </div>
-        <GlassButtonGroup size="lg" aria-label="Move through the reviews" className="border border-white/15 bg-[#232329] text-ink">
-          <GlassButtonGroupItem
+        <div className="flex gap-2" role="group" aria-label="Move through the reviews">
+          <Pill
+            tone="dark"
+            icon
             aria-label="Previous review"
             disabled={edges.start}
             onClick={() => goTo(Math.max(0, active - 1))}
           >
             <ArrowLeft aria-hidden />
-          </GlassButtonGroupItem>
-          <GlassButtonGroupSeparator />
-          <GlassButtonGroupItem
+          </Pill>
+          <Pill
+            tone="dark"
+            icon
             aria-label="Next review"
             disabled={edges.end}
             onClick={() => goTo(Math.min(testimonials.length - 1, active + 1))}
           >
             <ArrowRight aria-hidden />
-          </GlassButtonGroupItem>
-        </GlassButtonGroup>
+          </Pill>
+        </div>
       </div>
     </div>
   );

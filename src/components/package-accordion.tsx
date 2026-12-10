@@ -4,7 +4,7 @@ import { ArrowRight, Check, ChevronDown, Clock3, Wallet } from "lucide-react";
 import { formatGBP, packages } from "@/lib/content";
 import { DEPOSIT_RATE } from "@/components/package-card";
 import { cn } from "@/lib/utils";
-import { GlassButton } from "@/components/liquid-glass";
+import { Pill } from "@/components/ui/pill";
 
 /** Homepage packages: slim rows that open one at a time, starting on the most popular. */
 export function PackageAccordion() {
@@ -119,17 +119,12 @@ export function PackageAccordion() {
                         </li>
                       ))}
                     </ul>
-                    <GlassButton
-                      asChild
-                      size="lg"
-                      material="tinted"
-                      className={cn(featured ? "bg-white text-[#2f3131] font-medium" : "border border-white/15 bg-[#2a2a31] text-ink font-medium", "mt-6 self-start max-sm:w-full")}
-                    >
+                    <Pill asChild tone={featured ? "light" : "dark"} className="mt-6 self-start max-sm:w-full">
                       <Link to="/packages/$id" params={{ id: pkg.id }} className="group">
                         See what’s in {pkg.name}
                         <ArrowRight className="transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden />
                       </Link>
-                    </GlassButton>
+                    </Pill>
                   </div>
                 </div>
               </div>

@@ -11,7 +11,7 @@
   --color-signal: #8b7cf7;
   --color-signal-hover: #7466e4;
   --color-on-signal: #ffffff;
-  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Fraunces", ui-serif, Georgia, serif;
   --leading-display: 1.05;
   --shadow-frame: 0 24px 48px -28px rgb(0 0 0 / 0.7);
@@ -255,17 +255,6 @@
 
 /* Scroll reveal: sections rise into place as they enter the viewport.
    Pure CSS, so browsers without scroll timelines just show the content. */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    main > section:not(:first-child) > div,
-    .reveal {
-      animation: reveal-rise linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 38%;
-    }
-  }
-}
-
 @keyframes reveal-rise {
   from {
     opacity: 0;
@@ -290,8 +279,7 @@
     filter: none;
   }
 }
-.word-rise,
-.rise {
+.word-rise {
   animation: word-rise 900ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 .word-rise {
@@ -536,19 +524,6 @@ html:active-view-transition [data-vt="site-header"] { view-transition-name: site
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
 
-/* Review carousel: cards ease in and out as they cross the edges */
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-range: entry) {
-    .review-slide {
-      animation: slide-in linear both, slide-out linear both;
-      animation-timeline: view(inline), view(inline);
-      animation-range: entry 0% entry 100%, exit 0% exit 100%;
-    }
-    @keyframes slide-in { from { opacity: 0.35; scale: 0.94; } }
-    @keyframes slide-out { to { opacity: 0.35; scale: 0.94; } }
-  }
-}
-
 /* Blog posts: reading progress along the top edge */
 .reading-progress { display: none; }
 @media (prefers-reduced-motion: no-preference) {
@@ -572,78 +547,55 @@ html:active-view-transition [data-vt="site-header"] { view-transition-name: site
 .review-body { transition: height 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
 @media (prefers-reduced-motion: reduce) { .review-body { transition: none; } }
 
-/* ── Atmospheric Glass (preview) ─────────────────────────────────
-   Frosted glass from the "Atmospheric Glass" design system. Switched on with
-   <html data-glass="atmos">; without it the site keeps Glisse's refractive glass. */
-html[data-glass="atmos"] {
-  --atmos-glass: rgb(255 255 255 / 0.1);
-  --atmos-glass-raised: rgb(255 255 255 / 0.2);
-  --atmos-ghost: rgb(255 255 255 / 0.05);
-  --atmos-edge: rgb(255 255 255 / 0.2);
-  --atmos-shine: inset 1px 1px 0 rgb(255 255 255 / 0.28);
-  --atmos-drop: 0 8px 32px 0 rgb(0 0 0 / 0.1);
-}
-
-/* Every glass surface: 20px frost, 10% white, 1px white edge, top-left shine */
-html[data-glass="atmos"] .lg-glass {
-  -webkit-backdrop-filter: blur(20px) saturate(140%) !important;
-  backdrop-filter: blur(20px) saturate(140%) !important;
-  background: var(--atmos-glass) !important;
-  border: 1px solid var(--atmos-edge) !important;
-  box-shadow: var(--atmos-shine), var(--atmos-drop) !important;
-}
-html[data-glass="atmos"] .lg-glass::before,
-html[data-glass="atmos"] .lg-glass::after { display: none !important; }
-
-/* Raised surfaces (nav bar, phone header bar): 40px frost */
-html[data-glass="atmos"] .site-tabs > .lg-tab-bar-glass,
-html[data-glass="atmos"] .site-bar {
-  -webkit-backdrop-filter: blur(40px) saturate(140%) !important;
-  backdrop-filter: blur(40px) saturate(140%) !important;
-}
-html[data-glass="atmos"] .site-tabs .lg-tab-bar-thumb,
-html[data-glass="atmos"] .site-tabs [class*="indicator"] {
-  background: var(--atmos-glass-raised) !important;
-  box-shadow: var(--atmos-shine) !important;
-}
-
-/* Buttons: soft rounded-xl corners, labels a touch bolder for legibility on glass */
-html[data-glass="atmos"] .glass-btn,
-html[data-glass="atmos"] .glass-btn-filled {
-  border-radius: 1.5rem !important;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-}
-/* Ghost buttons: barely-there 5% glass */
-html[data-glass="atmos"] .glass-btn > .glass-fill {
-  background: var(--atmos-ghost) !important;
-}
-/* Primary buttons: solid white, dark label */
-html[data-glass="atmos"] .glass-btn-filled { color: #2f3131 !important; }
-html[data-glass="atmos"] .glass-btn-filled > .glass-fill {
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
-  background: #ffffff !important;
-  border-color: rgb(255 255 255 / 0.6) !important;
-  box-shadow: 0 8px 32px 0 rgb(0 0 0 / 0.18) !important;
-}
-html[data-glass="atmos"] .glass-btn-filled:hover > .glass-fill { background: #c6c6c7 !important; }
-
-/* Project pills: same frost, but the selected one keeps its site's colour */
-html[data-glass="atmos"] [role="tab"][aria-selected="true"] > .glass-pill {
-  background: color-mix(in srgb, var(--accent) 18%, rgb(255 255 255 / 0.08)) !important;
-  border-color: color-mix(in srgb, var(--accent) 70%, transparent) !important;
-}
-
 /* Phone menu: one rise as it opens, lights drifting behind the glass */
 @media (prefers-reduced-motion: no-preference) {
   .menu-rise { animation: menu-rise 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
   .menu-rise + .menu-rise { animation-delay: 90ms; }
   @keyframes menu-rise { from { opacity: 0; translate: 0 14px; } }
-  .menu-word { display: inline-block; animation: menu-word 480ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
-  @keyframes menu-word { from { opacity: 0; translate: 0 0.6em; filter: blur(4px); } }
+  /* Slide only: the words are never hidden, so a browser that skips the animation still shows them */
+  .menu-word { display: inline-block; animation: menu-word 420ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+  @keyframes menu-word { from { transform: translateY(0.45em); } }
 }
 
 /* While the phone menu is open the page beneath is out of sight, so the menu's glass bends only its own backdrop */
-html[data-menu-open] main,
-html[data-menu-open] footer { visibility: hidden; }
+
+/* ...and the page cannot scroll or rubber-band behind it */
+html[data-menu-open],
+html[data-menu-open] body { overflow: hidden; overscroll-behavior: none; }
+
+/* Phone header pill that grows into the menu: one flat surface, no glass */
+.dyn-menu {
+  background: #262626;
+  box-shadow: 0 10px 40px rgb(0 0 0 / 0.35);
+  will-change: width, height;
+}
+
+/* Flat range slider (app-fee saver) */
+.flat-range {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 48px;
+  background: transparent;
+  cursor: pointer;
+}
+.flat-range::-webkit-slider-runnable-track {
+  height: 8px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--color-signal) var(--fill), #262626 var(--fill));
+}
+.flat-range::-moz-range-track { height: 8px; border-radius: 999px; background: #262626; }
+.flat-range::-moz-range-progress { height: 8px; border-radius: 999px; background: var(--color-signal); }
+.flat-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 28px;
+  height: 28px;
+  margin-top: -10px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.4);
+}
+.flat-range::-moz-range-thumb { width: 28px; height: 28px; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 2px 8px rgb(0 0 0 / 0.4); }
+.flat-range:focus-visible { outline: 2px solid var(--color-signal); outline-offset: 4px; border-radius: 999px; }

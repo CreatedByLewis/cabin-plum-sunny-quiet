@@ -1,6 +1,5 @@
 import { useId, useState } from "react";
 import { Check } from "lucide-react";
-import { RangeSlider } from "@/components/liquid-glass/controls/RangeSlider";
 
 const MIN = 50;
 const MAX = 300;
@@ -52,17 +51,17 @@ export function BoxSavings() {
               </span>
             </div>
             <div className="relative mt-5">
-              <RangeSlider
-                label="Your app’s monthly fee"
-                showValue={false}
+              <input
+                type="range"
+                className="flat-range"
+                aria-label="Your app’s monthly fee"
+                aria-valuetext={`${gbp(fee)} a month`}
                 value={fee}
-                onChange={setFee}
+                onChange={(event) => setFee(Number(event.target.value))}
                 min={MIN}
                 max={MAX}
                 step={5}
-                size="lg"
-                color="#8b7cf7"
-                theme="dark"
+                style={{ "--fill": `${((fee - MIN) / (MAX - MIN)) * 100}%` } as React.CSSProperties}
               />
             </div>
             <div className="relative mt-2 flex justify-between text-xs text-muted tabular-nums">

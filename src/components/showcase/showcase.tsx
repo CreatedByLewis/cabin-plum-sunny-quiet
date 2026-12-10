@@ -24,7 +24,7 @@ import { TRUSTPILOT_URL, testimonials } from "@/lib/testimonials";
 import { cn } from "@/lib/utils";
 import { showcase, type ShowcaseEntry } from "./data";
 import { Demo } from "./demos";
-import { GlassButton, GlassLens } from "@/components/liquid-glass";
+import { Pill } from "@/components/ui/pill";
 
 const AUTOPLAY_MS = 9000;
 
@@ -124,14 +124,12 @@ export function Showcase() {
           aria-label="Projects"
           onKeyDown={onTabKey}
           ref={tabRow}
-          data-glass-host
           className="relative isolate -mx-5 -my-7 flex flex-1 gap-1.5 overflow-x-auto px-5 py-7 [scrollbar-width:none] sm:mx-0 sm:px-0 [&::-webkit-scrollbar]:hidden"
           style={{
             maskImage: `linear-gradient(90deg, ${edges.left ? "transparent" : "#000"}, #000 ${edges.left ? "3rem" : "0"}, #000 calc(100% - ${edges.right ? "3rem" : "0px"}), ${edges.right ? "transparent" : "#000"})`,
             WebkitMaskImage: `linear-gradient(90deg, ${edges.left ? "transparent" : "#000"}, #000 ${edges.left ? "3rem" : "0"}, #000 calc(100% - ${edges.right ? "3rem" : "0px"}), ${edges.right ? "transparent" : "#000"})`,
           }}
         >
-          <GlassLens value={index} />
           {projects.map((p, i) => {
             const on = i === index;
             return (
@@ -153,9 +151,8 @@ export function Showcase() {
               >
                 {on ? (
                   <span
-                    data-glass-highlight
                     aria-hidden
-                    className="absolute inset-0 rounded-full bg-[color-mix(in_srgb,var(--accent)_26%,#1c1c22)] [[data-glass-moving]_&]:opacity-0"
+                    className="absolute inset-0 rounded-full bg-[color-mix(in_srgb,var(--accent)_26%,#1c1c22)]"
                   />
                 ) : null}
                 <span className="relative z-20 flex items-center gap-2 text-sm">
@@ -356,7 +353,7 @@ export function Showcase() {
           ) : null}
 
           <div className="mt-7 flex flex-wrap items-center gap-3">
-            <GlassButton asChild size="lg" material="tinted" className="bg-white text-[#2f3131] font-medium">
+            <Pill asChild tone="light">
               <Link
               to="/work/$slug"
               params={{ slug: project.slug }}>
@@ -364,9 +361,9 @@ export function Showcase() {
                 ? `Read about ${project.name}`
                 : "View the case study"}
             </Link>
-            </GlassButton>
+            </Pill>
             {project.status === "in-progress" ? null : (
-              <GlassButton asChild size="lg" material="tinted" className="border border-white/15 bg-[#2a2a31] text-ink font-medium">
+              <Pill asChild tone="dark">
                 <a
                 href={project.url}
                 target="_blank"
@@ -374,7 +371,7 @@ export function Showcase() {
                 Visit {project.urlLabel}
                 <ArrowUpRight className="size-4" aria-hidden />
               </a>
-              </GlassButton>
+              </Pill>
             )}
           </div>
         </div>
@@ -428,14 +425,14 @@ function IconButton({
   children: React.ReactNode;
 }) {
   return (
-    <GlassButton asChild size="lg" material="tinted" className="border border-white/15 bg-[#2a2a31] text-ink font-medium w-12 !px-0">
+    <Pill asChild tone="dark" icon>
       <button
       type="button"
       onClick={onClick}
       aria-label={label}>
       {children}
     </button>
-    </GlassButton>
+    </Pill>
   );
 }
 
