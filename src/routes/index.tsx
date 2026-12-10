@@ -171,7 +171,7 @@ function Home() {
               ↗
             </span>
           </a>
-          <h1 className="mt-7 font-sans text-5xl leading-[1.02] font-medium tracking-tight text-ink sm:text-7xl lg:text-8xl">
+          <h1 className="mt-7 font-headline text-5xl leading-[1.02] font-medium tracking-tight text-ink sm:text-7xl lg:text-8xl">
             {["Creative", "Sites,"].map((word, i) => (
               <span key={word + i} className="word-rise" style={{ animationDelay: `${80 + i * 70}ms` }}>
                 {word}&nbsp;

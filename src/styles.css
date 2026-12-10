@@ -11,6 +11,7 @@
   --color-signal: #8b7cf7;
   --color-signal-hover: #7466e4;
   --color-on-signal: #ffffff;
+  --font-headline: "Outfit", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Fraunces", ui-serif, Georgia, serif;
   --leading-display: 1.05;
