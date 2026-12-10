@@ -670,3 +670,7 @@ html[data-hero-top] body {
   background-color: #4a4180;
 }
 .page-surface { background-color: var(--color-paper); }
+
+/* Nothing decorative may make the page wider than the screen: on a phone that shrinks the whole
+   page and leaves a strip of background down the right edge. */
+body { overflow-x: clip; }

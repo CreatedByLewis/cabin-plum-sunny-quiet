@@ -70,7 +70,9 @@ function Sheen() {
 function Home() {
   return (
     <main>
-      <section className="relative">
+      {/* overflow-x: clip keeps decorative layers from making the page wider than the screen,
+          while still letting the gradient extend up behind the nav */}
+      <section className="relative [overflow-x:clip]">
         <div className="relative">
         <HeroGradient />
         <div className="relative z-10 mx-auto max-w-4xl lg:max-w-5xl px-5 pt-14 pb-20 text-center sm:pt-24 sm:pb-28">
@@ -153,7 +155,7 @@ function Home() {
         </div>
       </section>
 
-      <section className="border-t border-line">
+      <section className="border-t border-line [overflow-x:clip]">
         <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
           <h2 className="font-display text-4xl text-ink sm:text-5xl">How It Goes</h2>
           <ProcessSteps />
