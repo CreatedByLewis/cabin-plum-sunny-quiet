@@ -17,6 +17,7 @@ import { confirmCheckout } from "@/lib/checkout";
 import { sendEnquiry } from "@/lib/enquire";
 import { loadOrders, makeRef, saveOrder, type Order } from "@/lib/orders";
 import { cn } from "@/lib/utils";
+import { trackEvent } from "@/lib/meta-pixel";
 import { pillClass } from "@/components/ui/pill";
 import { ArrowRight, Check, ChevronLeft, ChevronRight } from "lucide-react";
 
@@ -220,6 +221,7 @@ function StartPage() {
       setSending(false);
     }
 
+    trackEvent("Lead", { content_name: "Start a project", content_category: estimate.pkg.name });
     const saved = saveOrder(order);
     setPast(saved);
     setPlaced(order);

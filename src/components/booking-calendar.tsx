@@ -14,6 +14,7 @@ import {
 } from "@/lib/booking";
 import { bookCall, takenSlots } from "@/lib/enquire";
 import { cn } from "@/lib/utils";
+import { trackEvent } from "@/lib/meta-pixel";
 
 type Done = { when: string; emailed: boolean; googleUrl: string; outlookUrl: string };
 const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
@@ -92,6 +93,7 @@ export function BookingCalendar() {
       const result = await bookCall({ data: { startsAt: `${day}T${time}`, ...form } });
       if (result.ok) {
         setDone({ when: result.when, emailed: result.emailed, googleUrl: result.googleUrl, outlookUrl: result.outlookUrl });
+        trackEvent("Schedule", { content_name: "Free call" });
       } else {
         setError(result.message);
         if (result.reason === "taken" || result.reason === "closed") {

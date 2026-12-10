@@ -3,6 +3,8 @@ import { SpeedInsights } from "@vercel/speed-insights/react";
 import { AuthProvider } from "@/lib/auth/provider";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
 import { Shell } from "@/components/shell";
+import { CookieBanner } from "@/components/cookie-banner";
+import { MetaPixel } from "@/components/meta-pixel";
 import appCss from "../styles.css?url";
 import { packages } from "@/lib/content";
 import { BUSINESS_ID, PERSON_ID, SITE_URL, WEBSITE_ID } from "@/lib/seo";
@@ -130,6 +132,8 @@ export const Route = createRootRoute({
             <Outlet />
           </Shell>
         </AuthProvider>
+        <CookieBanner />
+        <MetaPixel />
         <Scripts />
         <SpeedInsights />
       </body>

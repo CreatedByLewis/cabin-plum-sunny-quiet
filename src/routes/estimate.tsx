@@ -18,6 +18,7 @@ import { formatGBP, quote, timelines, type ExtraId } from "@/lib/content";
 import { makeRef, saveOrder, type Order } from "@/lib/orders";
 import { sendEnquiry } from "@/lib/enquire";
 import { cn } from "@/lib/utils";
+import { trackEvent } from "@/lib/meta-pixel";
 
 const TOTAL = 6;
 
@@ -119,6 +120,7 @@ function EstimatePage() {
       setSending(false);
     }
 
+    trackEvent("Lead", { content_name: "Estimate request", content_category: estimate.pkg.name });
     saveOrder(order);
     setPlaced(order);
     window.scrollTo({ top: 0, behavior: "smooth" });

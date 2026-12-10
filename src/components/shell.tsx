@@ -7,6 +7,7 @@ import { TRUSTPILOT_URL, testimonials } from "@/lib/testimonials";
 import { projects } from "@/lib/content";
 import { cn } from "@/lib/utils";
 import { Pill } from "@/components/ui/pill";
+import { openCookieSettings } from "@/lib/consent";
 
 const links = [
   { label: "Work", to: "/work" },
@@ -334,6 +335,23 @@ function Footer() {
                 <Instagram className="size-4" aria-hidden />
                 Instagram
               </a>
+            </li>
+            <li>
+              <Link
+                to="/privacy"
+                className="inline-flex min-h-9 items-center text-ink/85 transition-colors hover:text-signal"
+              >
+                Privacy and cookies
+              </Link>
+            </li>
+            <li>
+              <button
+                type="button"
+                onClick={() => openCookieSettings()}
+                className="inline-flex min-h-9 items-center rounded-sm text-ink/85 transition-colors hover:text-signal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
+              >
+                Cookie settings
+              </button>
             </li>
           </ul>
         </div>

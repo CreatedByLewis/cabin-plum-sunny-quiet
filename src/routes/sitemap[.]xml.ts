@@ -19,6 +19,7 @@ function build() {
     "/work",
     "/web-designer-newcastle",
     "/technical-seo",
+    "/privacy",
     ...projects.map((project) => `/work/${project.slug}`),
     "/blog",
     ...posts.map((post) => `/blog/${post.slug}`),
