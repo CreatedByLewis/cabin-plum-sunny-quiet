@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import {
+  ChevronDown,
   ArrowUpRight,
   ChevronLeft,
   ChevronRight,
@@ -39,6 +40,8 @@ export function Showcase() {
   const [hoverFeature, setHoverFeature] = useState<number | null>(null);
   const [light, setLight] = useState(false);
   const [phoneScreen, setPhoneScreen] = useState(0);
+  // Phones only: the features, demo, quote and facts stay folded away until asked for
+  const [more, setMore] = useState(false);
   const [playing, setPlaying] = useState(true);
   const [visible, setVisible] = useState(false);
   const root = useRef<HTMLDivElement>(null);
@@ -245,6 +248,21 @@ export function Showcase() {
           <h3 className="mt-4 font-display text-4xl leading-[1.05] text-ink">{project.name}</h3>
           <p className="mt-3 max-w-md leading-relaxed text-muted">{project.lede}</p>
 
+          <button
+            type="button"
+            className="mt-6 flex h-12 w-full items-center justify-between rounded-full bg-[#262626] px-5 text-[15px] font-medium text-white active:scale-[0.99] sm:hidden"
+            aria-expanded={more}
+            aria-controls="work-more work-facts"
+            onClick={() => setMore((value) => !value)}
+          >
+            {more ? "Hide the details" : "See what’s built in"}
+            <ChevronDown
+              className={cn("size-5 transition-transform duration-200", more && "rotate-180")}
+              aria-hidden
+            />
+          </button>
+
+          <div id="work-more" className={cn(!more && "max-sm:hidden")}>
           <p className="mt-7 flex items-center gap-2 text-xs tracking-widest text-muted uppercase">
             <MousePointerClick className="size-3.5" aria-hidden /> What’s built in
           </p>
@@ -351,6 +369,7 @@ export function Showcase() {
               </figcaption>
             </figure>
           ) : null}
+          </div>
 
           <div className="mt-7 flex flex-wrap items-center gap-3">
             <Pill asChild tone="light">
@@ -380,7 +399,11 @@ export function Showcase() {
       {/* Facts strip */}
       <div
         key={`facts-${project.slug}`}
-        className="showcase-rise mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line lg:grid-cols-5"
+        id="work-facts"
+        className={cn(
+          !more && "max-sm:hidden",
+          "showcase-rise mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line lg:grid-cols-5",
+        )}
       >
         {project.specs.map((spec) => (
           <div key={spec.label} className="bg-paper px-5 py-4">
