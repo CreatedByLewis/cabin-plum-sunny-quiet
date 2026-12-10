@@ -27,9 +27,9 @@ export default function HeroGradientCanvas({ animate }: { animate: boolean }) {
         rotationX={0}
         rotationY={10}
         rotationZ={50}
-        color1="#b100ab"
-        color2="#fd6eff"
-        color3="#c780d9"
+        color1="#6a3fe0"
+        color2="#8b7cf7"
+        color3="#5a3fc0"
         reflection={0.2}
         wireframe={false}
         shader="defaults"
@@ -40,7 +40,7 @@ export default function HeroGradientCanvas({ animate }: { animate: boolean }) {
         lightType="3d"
         brightness={0.7}
         envPreset="dawn"
-        grain="on"
+        grain="off"
       />
     </ShaderGradientCanvas>
   );

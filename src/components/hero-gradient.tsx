@@ -18,7 +18,7 @@ export function HeroGradient() {
 
   return (
     <div aria-hidden className="hero-gradient pointer-events-none absolute inset-x-0 -top-24 bottom-0 overflow-hidden">
-      <div className="absolute inset-0 bg-[radial-gradient(120%_90%_at_30%_20%,#b100ab_0%,#7a2a86_45%,#3a1a44_85%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(120%_90%_at_30%_20%,#7a45c9_0%,#4b2c86_45%,#231a3c_85%)]" />
       {ready ? (
         <Suspense fallback={null}>
           <div className="hero-gradient-in absolute inset-0">
