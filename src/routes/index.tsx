@@ -118,7 +118,7 @@ function Home() {
             <div>
               <p className="eyebrow">Packages</p>
               <h2 className="mt-3 font-display text-4xl text-ink sm:text-5xl">
-                Three Ways to <span className="italic text-signal">Sell.</span>
+                Three Packages, <span className="text-signal">One Standard</span>
               </h2>
               <p className="mt-4 max-w-xl leading-relaxed text-muted">
                 Each one is shaped around your business in discovery, never dropped into a template. Pay 25% to start and the

@@ -26,7 +26,7 @@ function PackagesPage() {
       <section className="mx-auto max-w-6xl px-5 pt-14 pb-12 sm:px-8 sm:pt-20">
         <p className="text-xs tracking-widest text-muted uppercase">Ways to work</p>
         <h1 className="mt-4 max-w-3xl font-display text-5xl leading-display font-medium text-ink sm:text-6xl">
-          Three Ways to Sell.
+          Three Packages, One Standard
         </h1>
         <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">
           Every site is shaped around what you sell and built so people can finish an order on a desktop or
