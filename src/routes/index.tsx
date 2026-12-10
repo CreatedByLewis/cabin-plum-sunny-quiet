@@ -1,4 +1,5 @@
 import { seo, webPage, SITE_URL } from "@/lib/seo";
+import { WordRoll } from "@/components/word-roll";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Clock3, Code2, Store, Wallet } from "lucide-react";
 import { PackageAccordion } from "@/components/package-accordion";
@@ -10,6 +11,18 @@ import { Showcase } from "@/components/showcase/showcase";
 import { PricesNote } from "@/components/prices-note";
 import { ButtonLink } from "@/components/ui/button";
 import { faqs, formatGBP, packages, practice, projects } from "@/lib/content";
+
+const BUILT_FOR = [
+  "Restaurants",
+  "Cafes",
+  "Meal Prep",
+  "Fitness",
+  "Clothing",
+  "Products",
+  "Florists",
+  "Butchers",
+  "Bakers",
+] as const;
 
 export const Route = createFileRoute("/")({
   head: () => seo({
@@ -34,106 +47,6 @@ export const Route = createFileRoute("/")({
 });
 
 /** Three facts a visitor actually asks about: proof, time and what it costs to start. */
-function HeroStats() {
-  const live = projects.filter((p) => p.status !== "in-progress").length;
-  const weeks = packages.map((p) => Number(p.time.match(/\d+/)?.[0] ?? 0)).filter(Boolean);
-  const minWeeks = Math.min(...weeks);
-  const maxWeeks = Math.max(...weeks);
-  const startPrice = Math.min(...packages.map((p) => p.price));
-  const deposit = 0.25;
-
-  const card =
-    "group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-card/45 p-3 text-left backdrop-blur transition-[transform,border-color,background-color] duration-300 hover:-translate-y-0.5 hover:border-signal/40 hover:bg-card/70 sm:p-5";
-  const label = "flex items-center gap-2 text-[10px] tracking-wide text-muted uppercase sm:text-[11px] sm:tracking-widest";
-  const chip =
-    "hidden size-6 shrink-0 place-items-center rounded-full bg-signal/12 text-signal ring-1 ring-signal/20 sm:grid";
-  const value = "mt-2 font-display text-[1.65rem] leading-none text-ink tabular-nums sm:mt-3 sm:text-4xl";
-  const note = "mt-auto pt-3 text-[10.5px] leading-snug text-muted sm:text-xs";
-
-  return (
-    <ul
-      className="rise mx-auto mt-10 grid max-w-2xl grid-cols-3 gap-2 sm:gap-3"
-      style={{ animationDelay: "920ms" }}
-      aria-label="At a glance"
-    >
-      <li>
-        <Link to="/work" className={card}>
-          <Sheen />
-          <span className={label}>
-            <span className={chip} aria-hidden>
-              <Store className="size-3.5" />
-            </span>
-            Sites live
-          </span>
-          <span className={value}>{live}</span>
-          <span className={note}>
-            <span className="mb-2 flex h-1 items-center gap-1" aria-hidden>
-              {Array.from({ length: live }, (_, i) => (
-                <span key={i} className="relative flex size-1.5 sm:size-2">
-                  <span
-                    className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-50"
-                    style={{ animationDelay: `${i * 350}ms`, animationDuration: "2.4s" }}
-                  />
-                  <span className="relative inline-flex size-full rounded-full bg-emerald-400" />
-                </span>
-              ))}
-            </span>
-            Taking orders<span className="hidden sm:inline"> now</span>
-          </span>
-        </Link>
-      </li>
-      <li>
-        <Link to="/packages" className={card}>
-          <Sheen />
-          <span className={label}>
-            <span className={chip} aria-hidden>
-              <Clock3 className="size-3.5" />
-            </span>
-            Live in
-          </span>
-          <span className={`${value} whitespace-nowrap`}>
-            {minWeeks}–{maxWeeks}
-            <span className="ml-1 font-sans text-xs text-muted sm:text-base">
-              <span className="sm:hidden">wks</span>
-              <span className="hidden sm:inline">weeks</span>
-            </span>
-          </span>
-          <span className={note}>
-            <span className="mb-2 flex gap-1" aria-hidden>
-              {Array.from({ length: maxWeeks }, (_, i) => (
-                <span
-                  key={i}
-                  className={`h-1 flex-1 rounded-full ${i < minWeeks ? "bg-signal" : "bg-signal/25"}`}
-                />
-              ))}
-            </span>
-            Brief to launch
-          </span>
-        </Link>
-      </li>
-      <li>
-        <Link to="/packages" className={card}>
-          <Sheen />
-          <span className={label}>
-            <span className={chip} aria-hidden>
-              <Wallet className="size-3.5" />
-            </span>
-            To start
-          </span>
-          <span className={value}>{formatGBP(startPrice * deposit)}</span>
-          <span className={note}>
-            <span className="mb-2 flex h-1 overflow-hidden rounded-full bg-signal/20" aria-hidden>
-              <span className="h-full rounded-full bg-signal" style={{ width: `${deposit * 100}%` }} />
-            </span>
-            The rest at launch
-          </span>
-        </Link>
-      </li>
-    </ul>
-  );
-}
-
-/** A hairline highlight along the top edge and a soft glow that wakes on hover. */
 function Sheen() {
   return (
     <>
@@ -187,15 +100,11 @@ function Home() {
               <span className="text-shimmer pr-[0.06em] font-display italic">Order</span>.
             </span>
           </h1>
-          <p
-            className="rise mx-auto mt-7 max-w-xl text-lg leading-relaxed text-ink/85"
-            style={{ animationDelay: "720ms" }}
-          >
-            An <strong className="font-medium text-ink">ecommerce specialist</strong> for brands that sell, from strategy and{" "}
-            <strong className="font-medium text-ink">brand development</strong> to{" "}
-            <strong className="font-medium text-ink">custom builds</strong>. Just me, from brief to launch, and never
-            a template.
-          </p>
+          <WordRoll
+            lead="Websites Built For"
+            words={BUILT_FOR}
+            className="mx-auto mt-8 w-fit text-[min(40px,8.4vw)]"
+          />
           <div className="rise mt-9 flex flex-wrap items-center justify-center gap-3" style={{ animationDelay: "820ms" }}>
             <ButtonLink to="/book" className="group shadow-[0_10px_40px_-10px_color-mix(in_srgb,var(--color-signal)_70%,transparent)]">
               Book a call
@@ -206,7 +115,6 @@ function Home() {
             </ButtonLink>
           </div>
           <PlatformExpertise />
-          <HeroStats />
         </div>
         <ClientStrip />
       </section>
@@ -406,44 +314,49 @@ const steps = [
 
 function ClientStrip() {
   const clients = projects.filter((p) => clientLogos[p.slug]);
-  const row = [...clients, ...clients, ...clients];
+  // enough copies to fill a wide screen, then doubled so the loop has no seam
+  const row = [...clients, ...clients];
   return (
-    <div className="relative z-10 border-y border-line bg-paper/40 py-6 backdrop-blur-sm">
-      <div className="mx-auto flex max-w-6xl items-center gap-6 px-5 sm:px-8">
-        <p className="hidden shrink-0 text-[11px] tracking-[0.22em] text-muted uppercase sm:block">Built for</p>
-        <div className="marquee-mask group/marquee relative flex-1 overflow-hidden">
-          <ul
-            className="marquee flex w-max items-center gap-16 group-hover/marquee:[animation-play-state:paused] sm:gap-20"
-            style={{ animationDuration: `${clients.length * 3 * 4.5}s` }}
-            aria-label="Clients"
-          >
-            {[...row, ...row].map((project, i) => {
-              const logo = clientLogos[project.slug];
-              const hidden = i >= clients.length;
-              return (
-                <li key={`${project.slug}-${i}`} aria-hidden={hidden} className="flex items-center">
-                  <Link
-                    to="/work/$slug"
-                    params={{ slug: project.slug }}
-                    tabIndex={hidden ? -1 : undefined}
-                    aria-label={`${project.name} case study`}
-                    className="block text-ink/55 transition-colors duration-300 hover:text-ink"
-                  >
+    <div className="relative z-10 pt-4 pb-14 sm:pb-20">
+      <p className="text-center text-sm text-muted">
+        Built for {clients.length} brands, each one live and taking orders
+      </p>
+      <div className="marquee-mask group/marquee relative mt-6 overflow-hidden">
+        <ul
+          className="marquee flex w-max items-stretch group-hover/marquee:[animation-play-state:paused] group-focus-within/marquee:[animation-play-state:paused]"
+          style={{ animationDuration: `${clients.length * 2 * 5.5}s` }}
+          aria-label="Clients"
+        >
+          {[...row, ...row].map((project, i) => {
+            const logo = clientLogos[project.slug];
+            const hidden = i >= clients.length;
+            return (
+              <li key={`${project.slug}-${i}`} aria-hidden={hidden} className="pr-3 sm:pr-4">
+                <Link
+                  to="/work/$slug"
+                  params={{ slug: project.slug }}
+                  tabIndex={hidden ? -1 : undefined}
+                  aria-label={`${project.name} case study`}
+                  className="group/logo flex h-[104px] w-[188px] flex-col items-center justify-center gap-3 rounded-[22px] bg-[#1c1c1f] px-5 text-white/70 transition-colors duration-200 hover:bg-[#262626] hover:text-white focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-signal sm:h-[120px] sm:w-[232px]"
+                >
+                  <span className="flex h-11 items-center justify-center">
                     <span
-                      className={`block [&>svg]:h-full [&>svg]:w-auto ${logo.height}`}
+                      className={`block [&>svg]:h-full [&>svg]:w-auto [&>svg]:max-w-[150px] sm:[&>svg]:max-w-[180px] ${logo.height}`}
                       dangerouslySetInnerHTML={{ __html: logo.svg }}
                     />
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
+                  </span>
+                  <span className="text-center text-[11px] leading-tight text-white/45 transition-colors duration-200 group-hover/logo:text-white/70">
+                    {project.focus}
+                  </span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
       </div>
     </div>
   );
 }
-
 function PracticeList() {
   const [open, setOpen] = useState(0);
   return (
