@@ -17,6 +17,8 @@ import { confirmCheckout } from "@/lib/checkout";
 import { sendEnquiry } from "@/lib/enquire";
 import { loadOrders, makeRef, saveOrder, type Order } from "@/lib/orders";
 import { cn } from "@/lib/utils";
+import { pillClass } from "@/components/ui/pill";
+import { ArrowRight, Check, ChevronLeft, ChevronRight } from "lucide-react";
 
 type StartSearch = { package?: PackageId; paid?: string; session_id?: string };
 
@@ -226,39 +228,24 @@ function StartPage() {
 
   if (search.paid === "1" && !search.session_id) {
     return (
-      <main className="mx-auto max-w-3xl px-5 py-14 sm:px-8 sm:py-20">
-        <article className="rounded-xl border border-line bg-card p-6 sm:p-8">
-          <p className="text-xs tracking-widest text-muted uppercase">Payment</p>
-          <h1 className="mt-3 font-display text-4xl text-ink sm:text-5xl">
-            You’re back from checkout.
-          </h1>
-          <p className="mt-4 max-w-lg leading-relaxed text-muted">
+      <StatusPanel label="Payment">
+          <h1 className={statusTitle}>You’re back from checkout</h1>
+          <p className={statusText}>
             If Stripe showed a receipt, the deposit is paid and I’ll be in touch with a start date.
             The rest is due when the site goes live. If you closed the page before paying, nothing
             was taken.
           </p>
-        </article>
-        <div className="mt-8">
-          <Link
-            to="/"
-            className="inline-flex min-h-11 items-center text-sm text-muted hover:text-ink"
-          >
-            Back home
-          </Link>
-        </div>
-      </main>
+      </StatusPanel>
     );
   }
 
   if (search.session_id) {
     return (
-      <main className="mx-auto max-w-3xl px-5 py-14 sm:px-8 sm:py-20">
-        <article className="rounded-xl border border-line bg-card p-6 sm:p-8">
-          <p className="text-xs tracking-widest text-muted uppercase">Payment</p>
+      <StatusPanel label="Payment">
           {payment?.status === "paid" ? (
             <>
-              <h1 className="mt-3 font-display text-4xl text-ink sm:text-5xl">Deposit received.</h1>
-              <p className="mt-4 max-w-lg leading-relaxed text-muted">
+              <h1 className={statusTitle}>Deposit received</h1>
+              <p className={statusText}>
                 {formatGBP(payment.deposit)} is in for {payment.packageName}. I’ll be in touch
                 {payment.email ? ` at ${payment.email}` : ""} with a start date. The rest is due
                 when the site goes live.
@@ -266,318 +253,394 @@ function StartPage() {
             </>
           ) : payment?.status === "open" ? (
             <>
-              <h1 className="mt-3 font-display text-4xl text-ink sm:text-5xl">
-                Payment not finished.
-              </h1>
-              <p className="mt-4 max-w-lg leading-relaxed text-muted">{payment.message}</p>
+              <h1 className={statusTitle}>Payment not finished</h1>
+              <p className={statusText}>{payment.message}</p>
             </>
           ) : (
             <>
-              <h1 className="mt-3 font-display text-4xl text-ink sm:text-5xl">
-                Checking the payment.
-              </h1>
-              <p className="mt-4 text-muted">One moment.</p>
+              <h1 className={statusTitle}>Checking the payment</h1>
+              <p className={statusText}>One moment.</p>
             </>
           )}
-        </article>
-        <div className="mt-8">
-          <Link
-            to="/"
-            className="inline-flex min-h-11 items-center text-sm text-muted hover:text-ink"
-          >
-            Back home
-          </Link>
-        </div>
-      </main>
+      </StatusPanel>
     );
   }
 
   if (placed) {
     return (
-      <main className="mx-auto max-w-3xl px-5 py-14 sm:px-8 sm:py-20">
-        <Receipt order={placed} />
-        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-          <Button type="button" variant="secondary" onClick={() => setPlaced(null)}>
-            Place another order
-          </Button>
-          <Link
-            to="/"
-            className="inline-flex min-h-11 items-center justify-center rounded-full px-5 text-sm text-muted hover:text-ink"
-          >
-            Back home
-          </Link>
+      <main className="py-6 sm:py-10">
+        <div className="mx-auto max-w-[88rem] px-2 sm:px-3">
+          <div className="rounded-[28px] bg-[#19191c] px-5 py-10 sm:rounded-[36px] sm:px-10 sm:py-16">
+            <div className="mx-auto max-w-2xl">
+              <Receipt order={placed} />
+              <div className="mt-6 flex flex-col gap-2 sm:flex-row">
+                <Button type="button" variant="secondary" onClick={() => setPlaced(null)}>
+                  Place another order
+                </Button>
+                <ButtonLink to="/" variant="secondary">
+                  Back home
+                </ButtonLink>
+              </div>
+              <Earlier orders={past.filter((item) => item.ref !== placed.ref)} onOpen={setPlaced} />
+            </div>
+          </div>
         </div>
-        <Earlier orders={past.filter((item) => item.ref !== placed.ref)} onOpen={setPlaced} />
       </main>
     );
   }
 
   return (
-    <main className="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16">
-      <p className="text-xs tracking-widest text-muted uppercase">Order</p>
-      <h1 className="mt-3 max-w-2xl font-display text-5xl leading-display font-medium text-ink sm:text-6xl">
-        Start a Project.
-      </h1>
-      <p className="mt-4 max-w-xl text-muted">
-        Choose a package and send me the brief. Prices are negotiable, so say if your budget is
-        different. I’ll reply with a start date and an invoice for the deposit. No card details are
-        taken here.
-      </p>
+    <main className="py-6 sm:py-10">
+      <div className="mx-auto max-w-[88rem] px-2 sm:px-3">
+        <div className="rounded-[28px] bg-[#19191c] px-5 py-10 sm:rounded-[36px] sm:px-10 sm:py-16 lg:px-16">
+          <div className="mx-auto max-w-6xl">
+            <p className="flex items-center gap-2.5 text-sm text-white/60">
+              <span className="size-2 rounded-full bg-signal" aria-hidden />
+              Start a project
+            </p>
+            <h1 className="mt-4 max-w-2xl font-headline text-[2.5rem] leading-[1.05] font-medium tracking-tight text-white sm:text-[3.25rem]">
+              Three steps and your build is booked in
+            </h1>
+            <p className="mt-5 max-w-xl text-[17px] leading-relaxed text-white/70">
+              Choose a package, tell me about the business and pick a start date. I’ll reply with a confirmed
+              date. Prices are negotiable, so say if your budget is different.
+            </p>
 
-      <div className="mt-12 grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-16">
-        <form id="project-order" className="space-y-12" onSubmit={onSubmit} noValidate>
-          <fieldset>
-            <legend className="font-display text-2xl text-ink">Package</legend>
-            <div className="mt-4 space-y-3">
-              {packages.map((pkg) => {
-                const selected = pkg.id === packageId;
-                return (
-                  <label
-                    key={pkg.id}
-                    className={cn(
-                      "flex cursor-pointer gap-4 rounded-xl border p-4 transition-colors duration-200",
-                      selected ? "border-ink bg-card" : "border-line hover:border-ink/40",
-                    )}
+            <div className="mt-10 grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_21rem] lg:gap-12">
+              <form id="project-order" className="space-y-4" onSubmit={onSubmit} noValidate>
+                {/* 1. Package */}
+                <fieldset className={stepCard}>
+                  <StepTitle n={1} title="Choose a package" />
+                  <div className="mt-6 grid gap-3 md:grid-cols-3">
+                    {packages.map((pkg) => {
+                      const selected = pkg.id === packageId;
+                      return (
+                        <label
+                          key={pkg.id}
+                          className={cn(
+                            "relative flex cursor-pointer flex-col rounded-[22px] p-5 transition-colors duration-150 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-signal",
+                            selected ? "bg-white text-[#1f1f1f]" : "bg-[#262626] text-white hover:bg-[#2e2e33]",
+                          )}
+                        >
+                          <input
+                            type="radio"
+                            name="package"
+                            className="sr-only"
+                            checked={selected}
+                            onChange={() => selectPackage(pkg.id)}
+                          />
+                          <span className="flex items-center justify-between gap-2">
+                            <span className="font-headline text-xl font-medium">{pkg.name}</span>
+                            <span
+                              aria-hidden
+                              className={cn(
+                                "grid size-6 place-items-center rounded-full",
+                                selected ? "bg-signal text-white" : "bg-white/10 text-transparent",
+                              )}
+                            >
+                              <Check className="size-3.5" />
+                            </span>
+                          </span>
+                          <span className="mt-3 font-headline text-3xl font-medium tracking-tight tabular-nums">
+                            {formatGBP(pkg.price)}
+                          </span>
+                          <span className={cn("mt-1 text-xs", selected ? "text-black/55" : "text-white/50")}>{pkg.time}</span>
+                          <span className={cn("mt-3 text-sm leading-relaxed", selected ? "text-black/70" : "text-white/65")}>
+                            {pkg.fit}
+                          </span>
+                        </label>
+                      );
+                    })}
+                  </div>
+                  <Link
+                    to="/packages"
+                    className="mt-4 inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-white/70 hover:text-white"
                   >
-                    <input
-                      type="radio"
-                      name="package"
-                      className="mt-1 size-4 accent-signal"
-                      checked={selected}
-                      onChange={() => selectPackage(pkg.id)}
-                    />
-                    <span className="min-w-0 flex-1">
-                      <span className="flex items-baseline justify-between gap-4">
-                        <span className="font-medium text-ink">{pkg.name}</span>
-                        <span className="tabular-nums text-ink">{formatGBP(pkg.price)}</span>
-                      </span>
-                      <span className="mt-1 block text-sm leading-relaxed text-muted">
-                        {pkg.blurb}
-                      </span>
-                    </span>
-                  </label>
-                );
-              })}
-            </div>
-          </fieldset>
+                    Compare what’s in each <ArrowRight className="size-4" aria-hidden />
+                  </Link>
+                </fieldset>
 
-          <fieldset className="space-y-5">
-            <legend className="font-display text-2xl text-ink">The Brief</legend>
-            <Field id="name" label="Your name" error={errors.name}>
-              <input
-                id="name"
-                name="name"
-                autoComplete="name"
-                value={name}
-                onChange={(event) => setName(event.target.value)}
-                className={inputClass(Boolean(errors.name))}
-                aria-invalid={Boolean(errors.name)}
-                aria-describedby={errors.name ? "name-error" : undefined}
-              />
-            </Field>
-            <Field id="email" label="Email" error={errors.email}>
-              <input
-                id="email"
-                name="email"
-                type="email"
-                autoComplete="email"
-                inputMode="email"
-                value={email}
-                onChange={(event) => setEmail(event.target.value)}
-                className={inputClass(Boolean(errors.email))}
-                aria-invalid={Boolean(errors.email)}
-                aria-describedby={errors.email ? "email-error" : undefined}
-              />
-            </Field>
-            <Field id="business" label="Business" error={errors.business}>
-              <input
-                id="business"
-                name="business"
-                autoComplete="organization"
-                value={business}
-                onChange={(event) => setBusiness(event.target.value)}
-                className={inputClass(Boolean(errors.business))}
-                aria-invalid={Boolean(errors.business)}
-                aria-describedby={errors.business ? "business-error" : undefined}
-              />
-            </Field>
-            <Field id="about" label="What do you sell?" error={errors.about}>
-              <textarea
-                id="about"
-                name="about"
-                rows={4}
-                value={about}
-                onChange={(event) => setAbout(event.target.value)}
-                className={cn(inputClass(Boolean(errors.about)), "min-h-28 py-3")}
-                aria-invalid={Boolean(errors.about)}
-                aria-describedby={errors.about ? "about-error" : undefined}
-              />
-            </Field>
-            <ExtrasPicker packageId={packageId} selected={picked} onToggle={toggleExtra} />
-            <div>
-              <p className="text-sm font-medium text-ink">When do you want to start?</p>
-              <p className="mt-1 text-sm text-muted">
-                Pick a date. We can move it if the brief changes.
-              </p>
-              <div className="mt-3 rounded-xl border border-line bg-card p-4">
-                <div className="flex items-center justify-between gap-3">
-                  <button
-                    type="button"
-                    className="grid size-11 place-items-center rounded-md text-ink hover:bg-paper disabled:text-muted"
-                    aria-label="Previous month"
-                    disabled={
-                      cursor.getFullYear() === earliest.getFullYear() &&
-                      cursor.getMonth() === earliest.getMonth()
-                    }
-                    onClick={() =>
-                      setCursor(new Date(cursor.getFullYear(), cursor.getMonth() - 1, 1))
-                    }
-                  >
-                    ‹
-                  </button>
-                  <p className="font-medium text-ink">
-                    {new Intl.DateTimeFormat("en-GB", { month: "long", year: "numeric" }).format(
-                      cursor,
-                    )}
+                {/* 2. The business */}
+                <fieldset className={stepCard}>
+                  <StepTitle n={2} title="Tell me about the business" />
+                  <div className="mt-6 grid gap-4 sm:grid-cols-2">
+                    <Field id="name" label="Your name" error={errors.name}>
+                      <input
+                        id="name"
+                        name="name"
+                        autoComplete="name"
+                        value={name}
+                        onChange={(event) => setName(event.target.value)}
+                        className={inputClass(Boolean(errors.name))}
+                        aria-invalid={Boolean(errors.name)}
+                        aria-describedby={errors.name ? "name-error" : undefined}
+                      />
+                    </Field>
+                    <Field id="email" label="Email" error={errors.email}>
+                      <input
+                        id="email"
+                        name="email"
+                        type="email"
+                        autoComplete="email"
+                        inputMode="email"
+                        value={email}
+                        onChange={(event) => setEmail(event.target.value)}
+                        className={inputClass(Boolean(errors.email))}
+                        aria-invalid={Boolean(errors.email)}
+                        aria-describedby={errors.email ? "email-error" : undefined}
+                      />
+                    </Field>
+                    <div className="sm:col-span-2">
+                      <Field id="business" label="Business name" error={errors.business}>
+                        <input
+                          id="business"
+                          name="business"
+                          autoComplete="organization"
+                          value={business}
+                          onChange={(event) => setBusiness(event.target.value)}
+                          className={inputClass(Boolean(errors.business))}
+                          aria-invalid={Boolean(errors.business)}
+                          aria-describedby={errors.business ? "business-error" : undefined}
+                        />
+                      </Field>
+                    </div>
+                    <div className="sm:col-span-2">
+                      <Field id="about" label="What do you sell, and what should the site do?" error={errors.about}>
+                        <textarea
+                          id="about"
+                          name="about"
+                          rows={4}
+                          value={about}
+                          onChange={(event) => setAbout(event.target.value)}
+                          className={cn(inputClass(Boolean(errors.about)), "h-32 resize-none py-3")}
+                          aria-invalid={Boolean(errors.about)}
+                          aria-describedby={errors.about ? "about-error" : undefined}
+                        />
+                      </Field>
+                    </div>
+                  </div>
+                </fieldset>
+
+                {/* 3. Timing and after launch */}
+                <fieldset className={stepCard}>
+                  <StepTitle n={3} title="Pick a start date" />
+                  <p className="mt-2 text-sm text-white/55">We can move it if the brief changes.</p>
+                  <div className="mt-5 max-w-md">
+                    <div className="flex items-center justify-between gap-3">
+                      <p className="font-headline text-lg font-medium text-white" aria-live="polite">
+                        {new Intl.DateTimeFormat("en-GB", { month: "long", year: "numeric" }).format(cursor)}
+                      </p>
+                      <div className="flex gap-1.5">
+                        <button
+                          type="button"
+                          className={pillClass("dark", true)}
+                          aria-label="Previous month"
+                          disabled={
+                            cursor.getFullYear() === earliest.getFullYear() &&
+                            cursor.getMonth() === earliest.getMonth()
+                          }
+                          onClick={() => setCursor(new Date(cursor.getFullYear(), cursor.getMonth() - 1, 1))}
+                        >
+                          <ChevronLeft aria-hidden />
+                        </button>
+                        <button
+                          type="button"
+                          className={pillClass("dark", true)}
+                          aria-label="Next month"
+                          disabled={
+                            cursor.getFullYear() === latest.getFullYear() && cursor.getMonth() === latest.getMonth()
+                          }
+                          onClick={() => setCursor(new Date(cursor.getFullYear(), cursor.getMonth() + 1, 1))}
+                        >
+                          <ChevronRight aria-hidden />
+                        </button>
+                      </div>
+                    </div>
+                    <div className="mt-4 grid grid-cols-7 gap-1 text-center text-xs text-white/40">
+                      {WEEKDAYS.map((label) => (
+                        <span key={label} className="pb-1">
+                          {label}
+                        </span>
+                      ))}
+                    </div>
+                    <div id="timeline" tabIndex={-1} className="grid grid-cols-7 gap-1 outline-none">
+                      {monthCells(cursor.getFullYear(), cursor.getMonth()).map((date, index) => {
+                        if (!date) return <span key={`empty-${index}`} />;
+                        const closed = date < earliest || date > latest;
+                        const selected = startDay ? sameDay(date, startDay) : false;
+                        return (
+                          <button
+                            key={`${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`}
+                            type="button"
+                            disabled={closed}
+                            aria-pressed={selected}
+                            aria-label={formatStart(date)}
+                            onClick={() => {
+                              setStartDay(date);
+                              setErrors((current) => ({ ...current, timeline: undefined }));
+                            }}
+                            className={cn(
+                              "grid aspect-square place-items-center rounded-full text-[15px] tabular-nums transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal",
+                              selected && "bg-white font-semibold text-[#1f1f1f]",
+                              !selected && !closed && "bg-[#2b2b30] text-white hover:bg-signal",
+                              closed && "text-white/20",
+                            )}
+                          >
+                            {date.getDate()}
+                          </button>
+                        );
+                      })}
+                    </div>
+                    {startDay ? (
+                      <p className="mt-4 text-sm text-white">
+                        Starting <span className="font-medium">{formatStart(startDay)}</span>
+                      </p>
+                    ) : null}
+                    {errors.timeline ? (
+                      <p className="mt-2 text-sm text-amber-300" role="alert">
+                        {errors.timeline}
+                      </p>
+                    ) : null}
+                  </div>
+
+                  <div className="mt-8 border-t border-white/10 pt-7">
+                    <ExtrasPicker packageId={packageId} selected={picked} onToggle={toggleExtra} />
+                  </div>
+                </fieldset>
+
+                {/* Send */}
+                <div className={stepCard}>
+                  <dl className="mb-5 grid grid-cols-3 gap-2 text-center lg:hidden">
+                    <div className="rounded-2xl bg-[#262626] px-2 py-3">
+                      <dt className="text-xs text-white/50">Package</dt>
+                      <dd className="mt-1 font-headline text-lg font-medium text-white">{estimate.pkg.name}</dd>
+                    </div>
+                    <div className="rounded-2xl bg-[#262626] px-2 py-3">
+                      <dt className="text-xs text-white/50">Build</dt>
+                      <dd className="mt-1 font-headline text-lg font-medium text-white tabular-nums">
+                        {formatGBP(estimate.build)}
+                      </dd>
+                    </div>
+                    <div className="rounded-2xl bg-white px-2 py-3 text-[#1f1f1f]">
+                      <dt className="text-xs text-black/55">To start</dt>
+                      <dd className="mt-1 font-headline text-lg font-medium tabular-nums">
+                        {formatGBP(estimate.deposit)}
+                      </dd>
+                    </div>
+                  </dl>
+                  <div className="flex flex-col gap-2 sm:flex-row">
+                    <Button type="submit" className="w-full sm:w-auto" disabled={sending}>
+                      {sending ? "Sending…" : "Place order"}
+                    </Button>
+                    <ButtonLink to="/book" variant="secondary" className="w-full sm:w-auto">
+                      Book a free call first
+                    </ButtonLink>
+                  </div>
+                  {sendError ? (
+                    <p className="mt-3 max-w-md text-sm text-amber-300" role="alert">
+                      {sendError}
+                    </p>
+                  ) : null}
+                  <p className="mt-4 max-w-lg text-sm leading-relaxed text-white/55">
+                    Placing the order sends me the brief. You aren’t charged until you pay the deposit. If the
+                    budget needs to change, say so and we’ll sort it before anything is invoiced.
                   </p>
-                  <button
-                    type="button"
-                    className="grid size-11 place-items-center rounded-md text-ink hover:bg-paper disabled:text-muted"
-                    aria-label="Next month"
-                    disabled={
-                      cursor.getFullYear() === latest.getFullYear() &&
-                      cursor.getMonth() === latest.getMonth()
-                    }
-                    onClick={() =>
-                      setCursor(new Date(cursor.getFullYear(), cursor.getMonth() + 1, 1))
-                    }
-                  >
-                    ›
-                  </button>
                 </div>
-                <div className="mt-3 grid grid-cols-7 gap-1 text-center text-xs text-muted">
-                  {WEEKDAYS.map((label) => (
-                    <span key={label} className="py-1">
-                      {label}
-                    </span>
-                  ))}
-                </div>
-                <div className="grid grid-cols-7 gap-1">
-                  {monthCells(cursor.getFullYear(), cursor.getMonth()).map((date, index) => {
-                    if (!date) return <span key={`empty-${index}`} />;
-                    const closed = date < earliest || date > latest;
-                    const selected = startDay ? sameDay(date, startDay) : false;
-                    return (
-                      <button
-                        key={`${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`}
-                        type="button"
-                        disabled={closed}
-                        aria-pressed={selected}
-                        onClick={() => {
-                          setStartDay(date);
-                          setErrors((current) => ({ ...current, timeline: undefined }));
-                        }}
-                        className={cn(
-                          "grid h-11 place-items-center rounded-md text-sm",
-                          selected && "bg-white font-medium text-[#2f3131]",
-                          !selected && !closed && "text-ink hover:bg-paper",
-                          closed && "text-muted/40",
-                        )}
-                      >
-                                                {date.getDate()}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-              {startDay ? <p className="mt-3 text-sm text-ink">{formatStart(startDay)}</p> : null}
-              {errors.timeline ? (
-                <p className="mt-1.5 text-sm text-signal">{errors.timeline}</p>
-              ) : null}
-            </div>
-          </fieldset>
+              </form>
 
-          <div>
-            <dl className="mb-5 grid grid-cols-3 divide-x divide-line overflow-hidden rounded-xl border border-line bg-card text-center lg:hidden">
-              <div className="px-2 py-3">
-                <dt className="text-[10px] tracking-widest text-muted uppercase">Package</dt>
-                <dd className="mt-1 font-display text-lg text-ink">{estimate.pkg.name}</dd>
-              </div>
-              <div className="px-2 py-3">
-                <dt className="text-[10px] tracking-widest text-muted uppercase">Build</dt>
-                <dd className="mt-1 font-display text-lg text-ink tabular-nums">
-                  {formatGBP(estimate.build)}
-                </dd>
-              </div>
-              <div className="px-2 py-3">
-                <dt className="text-[10px] tracking-widest text-signal uppercase">To start</dt>
-                <dd className="mt-1 font-display text-lg text-ink tabular-nums">
-                  {formatGBP(estimate.deposit)}
-                </dd>
-              </div>
-            </dl>
-            <div className="flex flex-col gap-3 sm:flex-row">
-              <Button type="submit" className="w-full sm:w-auto" disabled={sending}>
-                {sending ? "Sending…" : "Place order"}
-              </Button>
-              <ButtonLink to="/book" variant="secondary" className="w-full sm:w-auto">
-                Book a free chat
+              <aside className="rounded-[26px] bg-[#1f1f22] p-6 sm:p-7 lg:sticky lg:top-24">
+                <h2 className="text-sm text-white/60">Your order</h2>
+                <p className="mt-2 font-headline text-4xl font-medium tracking-tight text-white">{estimate.pkg.name}</p>
+                <p className="mt-1 text-sm text-white/50">{estimate.pkg.time}</p>
+                <dl className="mt-6 space-y-2.5 text-sm">
+                  <Row label={estimate.pkg.name} value={formatGBP(estimate.pkg.price)} />
+                  {estimate.chosen
+                    .filter((item) => !item.monthly)
+                    .map((item) => (
+                      <Row key={item.id} label={item.name} value={formatGBP(item.price)} />
+                    ))}
+                  <div className="flex items-baseline justify-between gap-4 border-t border-white/10 pt-3">
+                    <dt className="text-white">Build</dt>
+                    <dd className="font-medium text-white tabular-nums">{formatGBP(estimate.build)}</dd>
+                  </div>
+                  <Row label="On launch" value={formatGBP(estimate.balance)} />
+                  {estimate.retainer ? (
+                    <Row
+                      label="Partner, after launch"
+                      value={`${formatGBP(estimate.retainer.monthly)}/mo × ${estimate.retainer.months}`}
+                    />
+                  ) : null}
+                </dl>
+                <div className="mt-6 rounded-[20px] bg-white p-5 text-[#1f1f1f]">
+                  <p className="text-sm text-black/60">To start, 25%</p>
+                  <p className="mt-1 font-headline text-5xl font-medium tracking-tight tabular-nums">
+                    {formatGBP(estimate.deposit)}
+                  </p>
+                </div>
+                <PayDeposit
+                  packageId={packageId}
+                  amount={estimate.deposit}
+                  email={email}
+                  extras={estimate.chosen.map((item) => item.id)}
+                  className="mt-3"
+                />
+                <p id={formId} className="mt-4 text-xs leading-relaxed text-white/50">
+                  25% now, the rest when it goes live. Pay the deposit here, or place the order and I’ll invoice
+                  you.
+                  {estimate.retainer ? " Partner is billed monthly after launch and isn’t part of the build." : ""}
+                </p>
+              </aside>
+            </div>
+
+            <Earlier orders={past} onOpen={setPlaced} />
+          </div>
+        </div>
+      </div>
+    </main>
+  );
+}
+
+const stepCard = "block min-w-0 rounded-[26px] bg-[#1f1f22] p-5 sm:p-8";
+const statusTitle = "mt-4 font-headline text-4xl font-medium tracking-tight text-white sm:text-5xl";
+const statusText = "mt-4 max-w-lg text-[17px] leading-relaxed text-white/70";
+
+function StepTitle({ n, title }: { n: number; title: string }) {
+  // The legend names the group for screen readers; the visible heading is a normal block,
+  // because a styled <legend> does not lay out like one.
+  return (
+    <>
+      <legend className="sr-only">
+        Step {n}: {title}
+      </legend>
+      <div className="flex items-center gap-3" aria-hidden>
+        <span className="grid size-8 shrink-0 place-items-center rounded-full bg-white text-sm font-semibold text-[#1f1f1f]">
+          {n}
+        </span>
+        <span className="font-headline text-2xl font-medium tracking-tight text-white">{title}</span>
+      </div>
+    </>
+  );
+}
+
+function StatusPanel({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <main className="py-6 sm:py-10">
+      <div className="mx-auto max-w-[88rem] px-2 sm:px-3">
+        <div className="rounded-[28px] bg-[#19191c] px-5 py-12 sm:rounded-[36px] sm:px-10 sm:py-20">
+          <div className="mx-auto max-w-2xl">
+            <p className="flex items-center gap-2.5 text-sm text-white/60">
+              <span className="size-2 rounded-full bg-signal" aria-hidden />
+              {label}
+            </p>
+            {children}
+            <div className="mt-8 flex flex-wrap gap-2">
+              <ButtonLink to="/" variant="secondary">
+                Back home
               </ButtonLink>
             </div>
-            {sendError ? (
-              <p className="mt-3 max-w-md text-sm text-signal" role="alert">
-                {sendError}
-              </p>
-            ) : null}
-            <p className="mt-3 max-w-md text-sm text-muted">
-              Placing the order sends me the brief. You aren’t charged until you pay the deposit in
-              the summary. If the budget needs to change, say so and we’ll sort it before anything
-              is invoiced.
-            </p>
           </div>
-        </form>
-
-        <aside className="rounded-xl border border-line bg-card p-5 lg:sticky lg:top-24">
-          <h2 className="text-xs tracking-widest text-muted uppercase">This order</h2>
-          <p className="mt-3 font-display text-3xl text-ink">{estimate.pkg.name}</p>
-          <dl className="mt-5 space-y-2 text-sm">
-            <Row label={estimate.pkg.name} value={formatGBP(estimate.pkg.price)} />
-            {estimate.chosen
-              .filter((item) => !item.monthly)
-              .map((item) => (
-                <Row key={item.id} label={item.name} value={formatGBP(item.price)} />
-              ))}
-            <div className="flex items-baseline justify-between gap-4 border-t border-line pt-3">
-              <dt className="text-ink">Build</dt>
-              <dd className="font-medium text-ink tabular-nums">{formatGBP(estimate.build)}</dd>
-            </div>
-            <Row label="Deposit to start" value={formatGBP(estimate.deposit)} strong />
-            <Row label="On launch" value={formatGBP(estimate.balance)} />
-            {estimate.retainer ? (
-              <Row
-                label="Partner, after launch"
-                value={`${formatGBP(estimate.retainer.monthly)}/mo × ${estimate.retainer.months}`}
-              />
-            ) : null}
-          </dl>
-          <p id={formId} className="mt-5 text-xs leading-relaxed text-muted">
-            25% now, the rest when it goes live. Pay the deposit below, or send the brief and I’ll
-            invoice you.
-            {estimate.retainer
-              ? " Partner is billed monthly after launch and isn’t part of the build."
-              : ""}
-          </p>
-          <PayDeposit
-            packageId={packageId}
-            amount={estimate.deposit}
-            email={email}
-            extras={estimate.chosen.map((item) => item.id)}
-            className="mt-5"
-          />
-        </aside>
+        </div>
       </div>
-
-      <Earlier orders={past} onOpen={setPlaced} />
     </main>
   );
 }
@@ -588,15 +651,18 @@ function Receipt({ order }: { order: Order }) {
   const months = order.retainerMonths;
 
   return (
-    <article className="rounded-xl border border-line bg-card p-6 sm:p-8">
-      <p className="text-xs tracking-widest text-muted uppercase">Order received</p>
-      <h1 className="mt-3 font-display text-4xl text-ink sm:text-5xl">Thanks, {first}.</h1>
-      <p className="mt-4 max-w-lg leading-relaxed text-muted">
+    <article>
+      <p className="flex items-center gap-2.5 text-sm text-white/60">
+        <span className="size-2 rounded-full bg-signal" aria-hidden />
+        Order received
+      </p>
+      <h1 className={statusTitle}>Thanks, {first}</h1>
+      <p className={statusText}>
         {order.business} is in the queue. A confirmation is on its way to {order.email}. Pay the{" "}
         {formatGBP(order.deposit)} deposit to get started, or wait and I’ll send an invoice to that
         address. We can still talk through the budget before any work begins.
       </p>
-      <dl className="mt-8 space-y-2 border-t border-line pt-6 text-sm">
+      <dl className="mt-8 space-y-2.5 rounded-[22px] bg-[#1f1f22] p-6 text-sm">
         <Row label="Reference" value={order.ref} strong />
         <Row label="Package" value={pkg?.name ?? order.packageId} />
         {(order.extraIds ?? []).flatMap((id) => {
@@ -618,7 +684,7 @@ function Receipt({ order }: { order: Order }) {
         ) : null}
         <Row label="Start" value={order.timeline} />
       </dl>
-      <p className="mt-6 text-sm leading-relaxed text-ink">“{order.about}”</p>
+      <p className="mt-6 text-[15px] leading-relaxed text-white/80">“{order.about}”</p>
       {pkg ? (
         <PayDeposit
           packageId={pkg.id}
@@ -635,9 +701,9 @@ function Receipt({ order }: { order: Order }) {
 function Earlier({ orders, onOpen }: { orders: Order[]; onOpen: (order: Order) => void }) {
   if (orders.length === 0) return null;
   return (
-    <section className="mt-14 border-t border-line pt-8">
-      <h2 className="text-xs tracking-widest text-muted uppercase">Orders on this device</h2>
-      <ul className="mt-4 divide-y divide-line border-y border-line">
+    <section className="mt-12 border-t border-white/10 pt-8">
+      <h2 className="text-sm text-white/60">Orders on this device</h2>
+      <ul className="mt-4 divide-y divide-white/10 border-y border-white/10">
         {orders.map((order) => (
           <li key={order.ref}>
             <button
@@ -649,10 +715,10 @@ function Earlier({ orders, onOpen }: { orders: Order[]; onOpen: (order: Order) =
               className="flex min-h-14 w-full items-center justify-between gap-4 text-left"
             >
               <span>
-                <span className="block text-sm font-medium text-ink">{order.business}</span>
-                <span className="block text-xs text-muted">{order.ref}</span>
+                <span className="block text-sm font-medium text-white">{order.business}</span>
+                <span className="block text-xs text-white/50">{order.ref}</span>
               </span>
-              <span className="text-sm text-ink tabular-nums">{formatGBP(order.build)}</span>
+              <span className="text-sm text-white tabular-nums">{formatGBP(order.build)}</span>
             </button>
           </li>
         ))}
@@ -664,8 +730,8 @@ function Earlier({ orders, onOpen }: { orders: Order[]; onOpen: (order: Order) =
 function Row({ label, value, strong = false }: { label: string; value: string; strong?: boolean }) {
   return (
     <div className="flex items-baseline justify-between gap-4">
-      <dt className={strong ? "text-ink" : "text-muted"}>{label}</dt>
-      <dd className={cn("text-right tabular-nums", strong ? "font-medium text-ink" : "text-ink")}>
+      <dt className={strong ? "text-white" : "text-white/55"}>{label}</dt>
+      <dd className={cn("text-right tabular-nums", strong ? "font-medium text-white" : "text-white")}>
         {value}
       </dd>
     </div>
@@ -685,12 +751,12 @@ function Field({
 }) {
   return (
     <div>
-      <label htmlFor={id} className="text-sm font-medium text-ink">
+      <label htmlFor={id} className="text-sm text-white/75">
         {label}
       </label>
-      <div className="mt-2">{children}</div>
+      <div className="mt-1.5">{children}</div>
       {error ? (
-        <p id={`${id}-error`} className="mt-1.5 text-sm text-signal">
+        <p id={`${id}-error`} className="mt-1.5 text-sm text-amber-300">
           {error}
         </p>
       ) : null}
@@ -700,7 +766,7 @@ function Field({
 
 function inputClass(invalid: boolean) {
   return cn(
-    "w-full min-h-11 rounded-md border bg-card px-3 text-base text-ink outline-none transition-colors duration-200 placeholder:text-muted focus:border-ink",
-    invalid ? "border-signal" : "border-line",
+    "h-12 w-full rounded-2xl bg-[#262626] px-4 text-base text-white outline-none ring-1 transition placeholder:text-white/35 focus:ring-signal",
+    invalid ? "ring-amber-300" : "ring-transparent",
   );
 }
