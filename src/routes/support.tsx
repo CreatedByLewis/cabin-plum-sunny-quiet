@@ -12,7 +12,7 @@ import {
   type SupportAttachment,
 } from "@/lib/support";
 import { cn } from "@/lib/utils";
-import { GlassFill } from "@/components/ui/glass-fill";
+import { GlassButton } from "@/components/liquid-glass";
 
 const DOCS_URL = "/portion/docs";
 
@@ -142,13 +142,12 @@ function SupportPage() {
           I've emailed you a copy, and I'll reply within two working days, usually much sooner.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
-          <a
-            href={DOCS_URL}
-            className="inline-flex min-h-11 items-center rounded-full glass-btn px-5 text-sm font-medium"
-          >
-            <GlassFill />
+          <GlassButton asChild size="lg" material="tinted" className="border border-white/15 bg-[#2a2a31] text-ink font-medium">
+            <a
+            href={DOCS_URL}>
             Read the documentation
           </a>
+          </GlassButton>
           <Link
             to="/"
             className="inline-flex min-h-11 items-center px-2 text-sm text-muted hover:text-ink"

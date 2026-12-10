@@ -5,7 +5,7 @@ import { ButtonAnchor, ButtonLink } from "@/components/ui/button";
 import { Stars, TrustpilotMark } from "@/components/testimonials";
 import { BUSINESS_ID, SITE_URL, breadcrumbs, seo, webPage } from "@/lib/seo";
 import { TRUSTPILOT_URL, testimonials } from "@/lib/testimonials";
-import { GlassFill } from "@/components/ui/glass-fill";
+import { GlassButton } from "@/components/liquid-glass";
 
 const PATH = "/technical-seo";
 
@@ -471,26 +471,24 @@ function ServiceSlider() {
             </h2>
           </div>
           <div className="flex gap-2">
-            <button
+            <GlassButton asChild size="lg" material="tinted" className="border border-white/15 bg-[#2a2a31] text-ink font-medium w-12 !px-0">
+              <button
               type="button"
               onClick={() => move(-1)}
               disabled={edge.start}
-              aria-label="Previous"
-              className="glass-btn grid size-12 place-items-center rounded-full"
-            >
-              <GlassFill />
-              <ChevronLeft className="size-5" aria-hidden />
+              aria-label="Previous">
+              <ChevronLeft aria-hidden />
             </button>
-            <button
+            </GlassButton>
+            <GlassButton asChild size="lg" material="tinted" className="border border-white/15 bg-[#2a2a31] text-ink font-medium w-12 !px-0">
+              <button
               type="button"
               onClick={() => move(1)}
               disabled={edge.end}
-              aria-label="Next"
-              className="glass-btn grid size-12 place-items-center rounded-full"
-            >
-              <GlassFill />
-              <ChevronRight className="size-5" aria-hidden />
+              aria-label="Next">
+              <ChevronRight aria-hidden />
             </button>
+            </GlassButton>
           </div>
         </div>
       </div>

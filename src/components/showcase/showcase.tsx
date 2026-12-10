@@ -1,4 +1,3 @@
-import { Glass } from "glisse";
 import { Link } from "@tanstack/react-router";
 import {
   ArrowUpRight,
@@ -25,7 +24,7 @@ import { TRUSTPILOT_URL, testimonials } from "@/lib/testimonials";
 import { cn } from "@/lib/utils";
 import { showcase, type ShowcaseEntry } from "./data";
 import { Demo } from "./demos";
-import { GlassFill } from "@/components/ui/glass-fill";
+import { GlassButton, GlassLens } from "@/components/liquid-glass";
 
 const AUTOPLAY_MS = 9000;
 
@@ -125,12 +124,14 @@ export function Showcase() {
           aria-label="Projects"
           onKeyDown={onTabKey}
           ref={tabRow}
-          className="relative -mx-5 -my-7 flex flex-1 gap-1.5 overflow-x-auto px-5 py-7 [scrollbar-width:none] sm:mx-0 sm:px-0 [&::-webkit-scrollbar]:hidden"
+          data-glass-host
+          className="relative isolate -mx-5 -my-7 flex flex-1 gap-1.5 overflow-x-auto px-5 py-7 [scrollbar-width:none] sm:mx-0 sm:px-0 [&::-webkit-scrollbar]:hidden"
           style={{
             maskImage: `linear-gradient(90deg, ${edges.left ? "transparent" : "#000"}, #000 ${edges.left ? "3rem" : "0"}, #000 calc(100% - ${edges.right ? "3rem" : "0px"}), ${edges.right ? "transparent" : "#000"})`,
             WebkitMaskImage: `linear-gradient(90deg, ${edges.left ? "transparent" : "#000"}, #000 ${edges.left ? "3rem" : "0"}, #000 calc(100% - ${edges.right ? "3rem" : "0px"}), ${edges.right ? "transparent" : "#000"})`,
           }}
         >
+          <GlassLens value={index} />
           {projects.map((p, i) => {
             const on = i === index;
             return (
@@ -144,24 +145,20 @@ export function Showcase() {
                 tabIndex={on ? 0 : -1}
                 onClick={() => select(i)}
                 className={cn(
-                  "group relative isolate min-h-12 shrink-0 overflow-hidden rounded-full border px-3.5 text-left transition-all duration-300 sm:px-4",
+                  "group relative min-h-12 shrink-0 rounded-full border px-3.5 text-left transition-[border-color,box-shadow] duration-300 sm:px-4",
                   on
                     ? "border-[var(--accent)]/80 text-ink shadow-[0_0_22px_-4px_var(--accent)]"
                     : "border-white/15 text-muted hover:border-ink/30 hover:text-ink",
                 )}
               >
-                <Glass
-                  aria-hidden
-                  interactive
-                  tint={
-                    on
-                      ? "color-mix(in srgb, var(--accent) 20%, rgb(255 255 255 / 0.05))"
-                      : "rgb(255 255 255 / 0.05)"
-                  }
-                  className="glass-pill pointer-events-none rounded-full"
-                  style={{ position: "absolute", inset: 0, zIndex: -1 }}
-                />
-                <span className="relative z-10 flex items-center gap-2 text-sm">
+                {on ? (
+                  <span
+                    data-glass-highlight
+                    aria-hidden
+                    className="absolute inset-0 rounded-full bg-[color-mix(in_srgb,var(--accent)_26%,#1c1c22)] [[data-glass-moving]_&]:opacity-0"
+                  />
+                ) : null}
+                <span className="relative z-20 flex items-center gap-2 text-sm">
                   <span
                     className={cn(
                       "font-display text-xs tabular-nums",
@@ -359,27 +356,25 @@ export function Showcase() {
           ) : null}
 
           <div className="mt-7 flex flex-wrap items-center gap-3">
-            <Link
+            <GlassButton asChild size="lg" material="tinted" className="bg-white text-[#2f3131] font-medium">
+              <Link
               to="/work/$slug"
-              params={{ slug: project.slug }}
-              className="inline-flex min-h-11 items-center gap-2 rounded-full glass-btn-filled px-5 text-sm font-medium"
-            >
-              <GlassFill filled />
+              params={{ slug: project.slug }}>
               {project.status === "in-progress"
                 ? `Read about ${project.name}`
                 : "View the case study"}
             </Link>
+            </GlassButton>
             {project.status === "in-progress" ? null : (
-              <a
+              <GlassButton asChild size="lg" material="tinted" className="border border-white/15 bg-[#2a2a31] text-ink font-medium">
+                <a
                 href={project.url}
                 target="_blank"
-                rel="noreferrer"
-                className="inline-flex min-h-11 items-center gap-1.5 rounded-full glass-btn px-5 text-sm"
-              >
-                <GlassFill />
+                rel="noreferrer">
                 Visit {project.urlLabel}
                 <ArrowUpRight className="size-4" aria-hidden />
               </a>
+              </GlassButton>
             )}
           </div>
         </div>
@@ -433,15 +428,14 @@ function IconButton({
   children: React.ReactNode;
 }) {
   return (
-    <button
+    <GlassButton asChild size="lg" material="tinted" className="border border-white/15 bg-[#2a2a31] text-ink font-medium w-12 !px-0">
+      <button
       type="button"
       onClick={onClick}
-      aria-label={label}
-      className="inline-flex size-11 items-center justify-center rounded-full glass-btn"
-    >
-      <GlassFill />
+      aria-label={label}>
       {children}
     </button>
+    </GlassButton>
   );
 }
 

@@ -2,7 +2,6 @@ import { seo, webPage, breadcrumbs, SITE_URL } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { projects } from "@/lib/content";
-import { GlassFill } from "@/components/ui/glass-fill";
 
 export const Route = createFileRoute("/work/")({
   head: () =>
@@ -171,8 +170,7 @@ function Work() {
                     loading="lazy"
                     className="relative w-full transition-transform duration-700 ease-[cubic-bezier(.2,.8,.2,1)] group-hover:scale-[1.035]"
                   />
-                  <span className="absolute right-4 bottom-4 inline-flex translate-y-2 items-center gap-1.5 rounded-full glass-btn px-3.5 py-2 text-xs font-medium opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
-                    <GlassFill />
+                  <span className="absolute right-4 bottom-4 inline-flex translate-y-2 items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3.5 py-2 text-xs font-medium text-white backdrop-blur-xl opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
                     Open the case study <ArrowUpRight className="size-3.5" aria-hidden />
                   </span>
                 </Link>

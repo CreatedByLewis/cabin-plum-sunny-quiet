@@ -17,7 +17,6 @@ import { confirmCheckout } from "@/lib/checkout";
 import { sendEnquiry } from "@/lib/enquire";
 import { loadOrders, makeRef, saveOrder, type Order } from "@/lib/orders";
 import { cn } from "@/lib/utils";
-import { GlassFill } from "@/components/ui/glass-fill";
 
 type StartSearch = { package?: PackageId; paid?: string; session_id?: string };
 
@@ -480,13 +479,12 @@ function StartPage() {
                         }}
                         className={cn(
                           "grid h-11 place-items-center rounded-md text-sm",
-                          selected && "glass-btn-filled",
+                          selected && "bg-white font-medium text-[#2f3131]",
                           !selected && !closed && "text-ink hover:bg-paper",
                           closed && "text-muted/40",
                         )}
                       >
-                        {selected ? <GlassFill filled /> : null}
-                        {date.getDate()}
+                                                {date.getDate()}
                       </button>
                     );
                   })}

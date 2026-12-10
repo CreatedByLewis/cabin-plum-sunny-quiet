@@ -3,8 +3,8 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight, Check, ChevronDown, Clock3, Wallet } from "lucide-react";
 import { formatGBP, packages } from "@/lib/content";
 import { DEPOSIT_RATE } from "@/components/package-card";
-import { GlassFill } from "@/components/ui/glass-fill";
 import { cn } from "@/lib/utils";
+import { GlassButton } from "@/components/liquid-glass";
 
 /** Homepage packages: slim rows that open one at a time, starting on the most popular. */
 export function PackageAccordion() {
@@ -119,21 +119,17 @@ export function PackageAccordion() {
                         </li>
                       ))}
                     </ul>
-                    <Link
-                      to="/packages/$id"
-                      params={{ id: pkg.id }}
-                      className={cn(
-                        "group mt-6 inline-flex min-h-11 items-center justify-center gap-2 self-start rounded-full px-5 text-sm font-medium max-sm:w-full",
-                        featured ? "glass-btn-filled" : "glass-btn",
-                      )}
+                    <GlassButton
+                      asChild
+                      size="lg"
+                      material="tinted"
+                      className={cn(featured ? "bg-white text-[#2f3131] font-medium" : "border border-white/15 bg-[#2a2a31] text-ink font-medium", "mt-6 self-start max-sm:w-full")}
                     >
-                      <GlassFill filled={featured} />
-                      See what’s in {pkg.name}
-                      <ArrowRight
-                        className="size-4 transition-transform duration-200 group-hover:translate-x-0.5"
-                        aria-hidden
-                      />
-                    </Link>
+                      <Link to="/packages/$id" params={{ id: pkg.id }} className="group">
+                        See what’s in {pkg.name}
+                        <ArrowRight className="transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden />
+                      </Link>
+                    </GlassButton>
                   </div>
                 </div>
               </div>

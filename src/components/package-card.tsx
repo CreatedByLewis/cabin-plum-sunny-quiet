@@ -3,7 +3,7 @@ import { ArrowRight, Check, Clock3, Wallet } from "lucide-react";
 import { ButtonAnchor, ButtonLink } from "@/components/ui/button";
 import { formatGBP, type Package } from "@/lib/content";
 import { cn } from "@/lib/utils";
-import { GlassFill } from "@/components/ui/glass-fill";
+import { GlassButton } from "@/components/liquid-glass";
 
 export const DEPOSIT_RATE = 0.25;
 
@@ -93,21 +93,17 @@ export function PackageCard({ pkg, detailed = false }: { pkg: Package; detailed?
             </ButtonLink>
           </>
         ) : (
-          <Link
-            to="/packages/$id"
-            params={{ id: pkg.id }}
-            className={cn(
-              "group inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full px-5 text-sm font-medium transition-[background-color,color,scale,border-color] duration-200 ease-out active:scale-[0.96]",
-              featured ? "glass-btn-filled" : "glass-btn",
-            )}
+          <GlassButton
+            asChild
+            size="lg"
+            material="tinted"
+            className={cn(featured ? "bg-white text-[#2f3131] font-medium" : "border border-white/15 bg-[#2a2a31] text-ink font-medium", "w-full")}
           >
-            <GlassFill filled={featured} />
-            See what’s in {pkg.name}
-            <ArrowRight
-              className="size-4 transition-transform duration-200 group-hover:translate-x-0.5"
-              aria-hidden
-            />
-          </Link>
+            <Link to="/packages/$id" params={{ id: pkg.id }} className="group">
+              See what’s in {pkg.name}
+              <ArrowRight className="transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden />
+            </Link>
+          </GlassButton>
         )}
       </div>
     </article>

@@ -3,7 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
 import { useState } from "react";
 import { listEnquiries, type EnquiryRecord } from "@/lib/enquiries";
-import { GlassFill } from "@/components/ui/glass-fill";
+import { GlassButton } from "@/components/liquid-glass";
 
 const KEY = "cbl-bookings";
 
@@ -52,10 +52,11 @@ function EnquiriesPage() {
           placeholder="Key"
           autoComplete="current-password"
         />
-        <button type="submit" className="glass-btn-filled min-h-11 rounded-full px-5 text-sm">
-          <GlassFill filled />
+        <GlassButton asChild size="lg" material="tinted" className="bg-white text-[#2f3131] font-medium">
+          <button type="submit">
           Open
         </button>
+        </GlassButton>
       </form>
       {error ? <p className="mt-3 text-sm text-muted">{error}</p> : null}
       {rows ? (

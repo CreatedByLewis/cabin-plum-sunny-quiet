@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { TRUSTPILOT_URL, testimonials, type Testimonial } from "@/lib/testimonials";
-import { GlassFill } from "@/components/ui/glass-fill";
+import { GlassButton, GlassButtonGroup, GlassButtonGroupItem, GlassButtonGroupSeparator } from "@/components/liquid-glass";
 
 const TP_GREEN = "#00b67a";
 
@@ -137,13 +137,12 @@ export function Testimonials() {
             <p className="eyebrow">From clients</p>
             <h2 className="mt-3 font-display text-4xl text-ink sm:text-5xl">In Their Words</h2>
           </div>
-          <a
+          <GlassButton asChild size="lg" material="tinted" className="border border-white/15 bg-[#2a2a31] text-ink font-medium">
+            <a
             href={TRUSTPILOT_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex min-h-11 items-center gap-3 rounded-full glass-btn px-5 py-2.5 text-sm"
-          >
-            <GlassFill />
+            className="group gap-3 py-2.5">
             <TrustpilotMark />
             <span className="h-4 w-px bg-line" aria-hidden />
             <span className="text-muted">
@@ -157,6 +156,7 @@ export function Testimonials() {
               ↗
             </span>
           </a>
+          </GlassButton>
         </div>
 
         <ReviewCarousel />
@@ -268,28 +268,23 @@ function ReviewCarousel() {
             </button>
           ))}
         </div>
-        <div className="flex gap-2">
-          <button
-            type="button"
+        <GlassButtonGroup size="lg" aria-label="Move through the reviews" className="border border-white/15 bg-[#232329] text-ink">
+          <GlassButtonGroupItem
             aria-label="Previous review"
             disabled={edges.start}
             onClick={() => goTo(Math.max(0, active - 1))}
-            className="glass-btn inline-flex size-11 items-center justify-center rounded-full"
           >
-            <GlassFill />
-            <ArrowLeft className="size-4" aria-hidden />
-          </button>
-          <button
-            type="button"
+            <ArrowLeft aria-hidden />
+          </GlassButtonGroupItem>
+          <GlassButtonGroupSeparator />
+          <GlassButtonGroupItem
             aria-label="Next review"
             disabled={edges.end}
             onClick={() => goTo(Math.min(testimonials.length - 1, active + 1))}
-            className="glass-btn inline-flex size-11 items-center justify-center rounded-full"
           >
-            <GlassFill />
-            <ArrowRight className="size-4" aria-hidden />
-          </button>
-        </div>
+            <ArrowRight aria-hidden />
+          </GlassButtonGroupItem>
+        </GlassButtonGroup>
       </div>
     </div>
   );

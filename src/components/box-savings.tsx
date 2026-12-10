@@ -1,5 +1,6 @@
 import { useId, useState } from "react";
 import { Check } from "lucide-react";
+import { RangeSlider } from "@/components/liquid-glass/controls/RangeSlider";
 
 const MIN = 50;
 const MAX = 300;
@@ -12,7 +13,6 @@ const gbp = (n: number) =>
 export function BoxSavings() {
   const [fee, setFee] = useState(DEFAULT);
   const id = useId();
-  const pct = ((fee - MIN) / (MAX - MIN)) * 100;
   const years = [1, 2, 3];
 
   return (
@@ -45,25 +45,26 @@ export function BoxSavings() {
               aria-hidden
               className="pointer-events-none absolute -top-24 -right-20 size-72 rounded-full bg-signal/15 blur-3xl"
             />
-            <label htmlFor={id} className="relative flex items-baseline justify-between gap-4">
-              <span className="text-sm text-muted">Your app costs</span>
+            <div id={id} className="relative flex items-baseline justify-end gap-4" aria-live="polite">
               <span className="font-display text-3xl text-ink tabular-nums">
                 {gbp(fee)}
                 <span className="font-sans text-base text-muted"> a month</span>
               </span>
-            </label>
-            <input
-              id={id}
-              type="range"
-              min={MIN}
-              max={MAX}
-              step={5}
-              value={fee}
-              onChange={(e) => setFee(Number(e.target.value))}
-              aria-valuetext={`${gbp(fee)} a month`}
-              className="savings-range relative mt-5 w-full"
-              style={{ "--fill": `${pct}%` } as React.CSSProperties}
-            />
+            </div>
+            <div className="relative mt-5">
+              <RangeSlider
+                label="Your app’s monthly fee"
+                showValue={false}
+                value={fee}
+                onChange={setFee}
+                min={MIN}
+                max={MAX}
+                step={5}
+                size="lg"
+                color="#8b7cf7"
+                theme="dark"
+              />
+            </div>
             <div className="relative mt-2 flex justify-between text-xs text-muted tabular-nums">
               <span>{gbp(MIN)}</span>
               <span>{gbp(MAX)}</span>
