@@ -662,3 +662,11 @@ html[data-menu-open] body { overflow: hidden; overscroll-behavior: none; }
 .review-in { animation: review-in 380ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 @keyframes review-in { from { opacity: 0; transform: translateY(10px); } }
 @media (prefers-reduced-motion: reduce) { .review-in { animation: none; } }
+
+/* Home page, hero in view: the page background is the hero's violet so iPhone Safari tints the
+   notch area to match. #content and the footer paint the normal dark page colour themselves. */
+html[data-hero-top],
+html[data-hero-top] body {
+  background-color: #4a4180;
+}
+.page-surface { background-color: var(--color-paper); }

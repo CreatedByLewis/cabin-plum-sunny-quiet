@@ -31,9 +31,13 @@ export function Shell({ children }: { children: ReactNode }) {
         Skip to content
       </a>
       <Header />
-      <div id="content">{children}</div>
-      <ClosingCta />
-      <Footer />
+      <div id="content" className="page-surface">
+        {children}
+      </div>
+      <div className="page-surface">
+        <ClosingCta />
+        <Footer />
+      </div>
       <MobileActionBar />
     </>
   );

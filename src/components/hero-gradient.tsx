@@ -11,19 +11,23 @@ export function HeroGradient() {
   const [ready, setReady] = useState(false);
   const [animate, setAnimate] = useState(true);
   const layer = useRef<HTMLDivElement>(null);
-  const [atTop, setAtTop] = useState(true);
 
-  // iPhone: Safari colours the strip around the notch from a fixed element at the top edge of the
-  // page (it ignores theme-color). While the hero is in view that strip should be the hero's violet,
-  // not the page's near-black, so the background runs right up to the notch.
+  // iPhone: Safari colours the area around the notch from the page's own background colour
+  // (it ignores theme-color, and a fixed strip at the top did not change it). So while the hero
+  // is in view the page background itself is the hero's violet; everything below the hero paints
+  // its own dark background, so nothing else on the page changes colour.
   useEffect(() => {
+    const root = document.documentElement;
     const onScroll = () => {
       const height = layer.current?.offsetHeight ?? 600;
-      setAtTop(window.scrollY < height * 0.45);
+      root.toggleAttribute("data-hero-top", window.scrollY < height * 0.45);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      root.removeAttribute("data-hero-top");
+    };
   }, []);
 
   useEffect(() => {
@@ -33,13 +37,6 @@ export function HeroGradient() {
 
   return (
     <>
-      {atTop ? (
-        <div
-          aria-hidden
-          className="pointer-events-none fixed inset-x-0 top-0 z-40 bg-[#4a4180]"
-          style={{ height: "calc(env(safe-area-inset-top, 0px) + 3px)" }}
-        />
-      ) : null}
     <div ref={layer} aria-hidden className="hero-gradient pointer-events-none absolute inset-x-0 -top-24 bottom-0 overflow-hidden">
       <div className="absolute inset-0 bg-[radial-gradient(120%_90%_at_30%_20%,#7a45c9_0%,#4b2c86_45%,#231a3c_85%)]" />
       {ready ? (
