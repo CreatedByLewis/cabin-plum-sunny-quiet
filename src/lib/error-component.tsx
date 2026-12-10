@@ -9,7 +9,29 @@ function errorMessage(error: unknown): string {
   return FALLBACK_MESSAGE;
 }
 
+/**
+ * After a new version of the site goes out, a tab opened on the old one asks for page files
+ * that no longer exist ("Failed to fetch dynamically imported module"). A reload gets the
+ * new version, so do that once instead of showing an error.
+ */
+const STALE = /dynamically imported module|Importing a module script failed|error loading dynamically imported module/i;
+const RELOAD_KEY = "cbl-stale-reload";
+
+function reloadIfStale(error: unknown): boolean {
+  if (typeof window === "undefined" || !STALE.test(errorMessage(error))) return false;
+  try {
+    const last = Number(sessionStorage.getItem(RELOAD_KEY) ?? 0);
+    if (Date.now() - last < 30_000) return false; // already tried: show the message
+    sessionStorage.setItem(RELOAD_KEY, String(Date.now()));
+  } catch {
+    return false;
+  }
+  window.location.reload();
+  return true;
+}
+
 export function AppErrorComponent({ error }: ErrorComponentProps) {
+  if (reloadIfStale(error)) return null;
   return (
     <main
       className={
