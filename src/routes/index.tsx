@@ -104,7 +104,6 @@ function Home() {
           <PlatformExpertise />
         </div>
         </div>
-        <ClientStrip />
       </section>
 
       <section id="work" className="relative z-10 scroll-mt-20 pb-6 sm:pb-10">
@@ -292,51 +291,6 @@ const steps = [
   },
 ];
 
-function ClientStrip() {
-  const clients = projects.filter((p) => clientLogos[p.slug]);
-  // enough copies to fill a wide screen, then doubled so the loop has no seam
-  const row = [...clients, ...clients];
-  return (
-    <div className="relative z-10 pt-4 pb-14 sm:pb-20">
-      <p className="text-center text-sm text-muted">
-        Built for {clients.length} brands, each one live and taking orders
-      </p>
-      <div className="marquee-mask group/marquee relative mt-6 overflow-hidden">
-        <ul
-          className="marquee flex w-max items-stretch group-hover/marquee:[animation-play-state:paused] group-focus-within/marquee:[animation-play-state:paused]"
-          style={{ animationDuration: `${clients.length * 2 * 5.5}s` }}
-          aria-label="Clients"
-        >
-          {[...row, ...row].map((project, i) => {
-            const logo = clientLogos[project.slug];
-            const hidden = i >= clients.length;
-            return (
-              <li key={`${project.slug}-${i}`} aria-hidden={hidden} className="pr-3 sm:pr-4">
-                <Link
-                  to="/work/$slug"
-                  params={{ slug: project.slug }}
-                  tabIndex={hidden ? -1 : undefined}
-                  aria-label={`${project.name} case study`}
-                  className="group/logo flex h-[104px] w-[188px] flex-col items-center justify-center gap-3 rounded-[22px] bg-[#1c1c1f] px-5 text-white/70 transition-colors duration-200 hover:bg-[#262626] hover:text-white focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-signal sm:h-[120px] sm:w-[232px]"
-                >
-                  <span className="flex h-11 items-center justify-center">
-                    <span
-                      className={`block [&>svg]:h-full [&>svg]:w-auto [&>svg]:max-w-[150px] sm:[&>svg]:max-w-[180px] ${logo.height}`}
-                      dangerouslySetInnerHTML={{ __html: logo.svg }}
-                    />
-                  </span>
-                  <span className="text-center text-[11px] leading-tight text-white/45 transition-colors duration-200 group-hover/logo:text-white/70">
-                    {project.focus}
-                  </span>
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-      </div>
-    </div>
-  );
-}
 function PracticeList() {
   const [open, setOpen] = useState(0);
   return (
