@@ -27,6 +27,10 @@ const BUILT_FOR = [
   "Florists",
   "Butchers",
   "Bakers",
+  "Plumbers",
+  "Electricians",
+  "Painters",
+  "Heating Engineers",
 ] as const;
 
 export const Route = createFileRoute("/")({
