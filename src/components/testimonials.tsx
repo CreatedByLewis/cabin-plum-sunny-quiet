@@ -1,7 +1,10 @@
-import { useCallback, useEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { Link } from "@tanstack/react-router";
+import { ArrowUpRight, ChevronDown } from "lucide-react";
+import { useId, useRef, useState } from "react";
 import { TRUSTPILOT_URL, testimonials, type Testimonial } from "@/lib/testimonials";
-import { Pill } from "@/components/ui/pill";
+import { pillClass } from "@/components/ui/pill";
+import { projects } from "@/lib/content";
+import { cn } from "@/lib/utils";
 
 const TP_GREEN = "#00b67a";
 
@@ -44,251 +47,222 @@ export function TrustpilotMark({ className = "" }: { className?: string }) {
   );
 }
 
-/** Reviews longer than this are shown cut short, with a fade and a button to read the rest. */
-const CLAMP_CHARS = 300;
-
-function Review({ item, firstLineBold }: { item: Testimonial; firstLineBold: boolean }) {
-  const long = item.body.join(" ").length > CLAMP_CHARS;
-  const [open, setOpen] = useState(false);
-  const clamped = long && !open;
-  const initials = item.name
-    .split(" ")
-    .map((w) => w[0])
-    .join("")
-    .slice(0, 2);
-  const id = `review-${item.date}-${initials}`;
-
-  return (
-    <figure className="lift relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-card p-7 sm:p-9">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -right-24 -bottom-24 size-72 rounded-full bg-signal/10 blur-3xl"
-      />
-
-      <div className="relative flex flex-wrap items-center justify-between gap-3">
-        <Stars rating={item.rating} />
-        <time dateTime={item.date} className="text-xs text-muted">
-          {item.dateLabel}
-        </time>
-      </div>
-
-      <h3 className="relative mt-6 font-display text-2xl leading-tight text-ink sm:text-[1.75rem]">
-        {item.title}
-      </h3>
-
-      <blockquote
-        id={id}
-        className={
-          "review-body relative mt-4 space-y-4 overflow-hidden text-[15px] leading-relaxed text-muted " +
-          (long ? (clamped ? "h-[11.5rem] [mask-image:linear-gradient(180deg,#000_55%,transparent)]" : "h-auto") : "")
-        }
-      >
-        {item.body.map((para, i) =>
-          // The first line of James's review repeats his title in bold, as he wrote it.
-          i === 0 && firstLineBold ? (
-            <p key={i} className="font-medium text-ink">
-              {para}
-            </p>
-          ) : (
-            <p key={i}>{para}</p>
-          ),
-        )}
-      </blockquote>
-
-      {long ? (
-        <button
-          type="button"
-          aria-expanded={open}
-          aria-controls={id}
-          onClick={() => setOpen((v) => !v)}
-          className="relative mt-3 inline-flex min-h-11 items-center gap-2 self-start text-sm font-medium text-ink underline decoration-signal decoration-2 underline-offset-4 transition-colors hover:text-signal"
-        >
-          {open ? "Show less" : "Read the full review"}
-        </button>
-      ) : null}
-
-      <div className="min-h-6 flex-1" aria-hidden />
-      <figcaption className="relative flex items-center gap-3 border-t border-line pt-5 text-sm">
-        <span
-          aria-hidden
-          className="grid size-10 shrink-0 place-items-center rounded-full bg-signal/15 font-medium text-ink"
-        >
-          {initials}
-        </span>
-        <span className="min-w-0">
-          <span className="block font-medium text-ink">{item.name}</span>
-          <span className="block text-muted">
-            {item.business ? `${item.business} · ` : ""}Review on Trustpilot
-          </span>
-        </span>
-      </figcaption>
-    </figure>
-  );
-}
-
+/**
+ * Reviews. One review is read at a time, at a size worth reading: a line lifted from it as the
+ * headline, then the review exactly as written. The reviewers sit alongside as a list to pick
+ * from, under the Trustpilot score, so the proof (who, how many, how many stars) is always in view.
+ */
 export function Testimonials() {
+  const [index, setIndex] = useState(0);
+  const [full, setFull] = useState(false);
+  const tabs = useRef<(HTMLButtonElement | null)[]>([]);
+  const base = useId();
   if (testimonials.length === 0) return null;
-  const allFive = testimonials.every((t) => t.rating === 5);
+
+  const count = testimonials.length;
+  const average = testimonials.reduce((sum, t) => sum + t.rating, 0) / count;
+  const item = testimonials[index];
+  const project = item.project ? projects.find((p) => p.slug === item.project) : undefined;
+  // The headline is a sentence from the review; the body is everything, word for word.
+  const headline = item.excerpt ?? item.body[0];
+  const long = item.body.join(" ").length > 420;
+  // A one-paragraph review with no separate excerpt is already shown whole as the headline.
+  const repeats = !item.excerpt && item.body.length === 1;
+
+  const pick = (i: number) => {
+    const next = (i + count) % count;
+    setIndex(next);
+    setFull(false);
+    tabs.current[next]?.focus();
+  };
+  const onKey = (event: React.KeyboardEvent) => {
+    if (event.key === "ArrowDown" || event.key === "ArrowRight") {
+      event.preventDefault();
+      pick(index + 1);
+    } else if (event.key === "ArrowUp" || event.key === "ArrowLeft") {
+      event.preventDefault();
+      pick(index - 1);
+    }
+  };
+
   return (
-    <section className="border-t border-line">
-      <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <div>
-            <p className="eyebrow">From clients</p>
-            <h2 className="mt-3 font-display text-4xl text-ink sm:text-5xl">In Their Words</h2>
+    <section className="py-6 sm:py-10">
+      <div className="mx-auto max-w-[88rem] px-2 sm:px-3">
+        <div className="rounded-[28px] bg-[#19191c] px-5 py-12 sm:rounded-[36px] sm:px-10 sm:py-20 lg:px-16">
+          <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[19rem_minmax(0,1fr)] lg:gap-20">
+            {/* Score and the list of reviewers */}
+            <div className="min-w-0">
+              <p className="flex items-center gap-2.5 text-sm text-white/60">
+                <span className="size-2 rounded-full bg-[#00b67a]" aria-hidden />
+                Client reviews
+              </p>
+              <div className="mt-5 flex items-end gap-4">
+                <p className="font-headline text-7xl leading-none font-medium tracking-tight text-white tabular-nums">
+                  {average.toFixed(1)}
+                </p>
+                <div className="pb-1.5">
+                  <Stars rating={Math.round(average)} size={22} />
+                  <p className="mt-2 text-sm text-white/60">
+                    {count} {count === 1 ? "review" : "reviews"} on{" "}
+                    <TrustpilotMark className="text-sm !text-white" />
+                  </p>
+                </div>
+              </div>
+
+              <div
+                role="tablist"
+                aria-label="Choose a review"
+                aria-orientation="vertical"
+                onKeyDown={onKey}
+                className="-mx-5 mt-8 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none] lg:mx-0 lg:flex-col lg:gap-1 lg:overflow-visible lg:px-0 [&::-webkit-scrollbar]:hidden"
+              >
+                {testimonials.map((t, i) => {
+                  const on = i === index;
+                  return (
+                    <button
+                      key={t.name + t.date}
+                      ref={(el) => {
+                        tabs.current[i] = el;
+                      }}
+                      type="button"
+                      role="tab"
+                      id={`${base}-tab-${i}`}
+                      aria-selected={on}
+                      aria-controls={`${base}-panel`}
+                      tabIndex={on ? 0 : -1}
+                      onClick={() => pick(i)}
+                      className={cn(
+                        "flex shrink-0 items-center gap-3 rounded-2xl px-4 py-3 text-left transition-colors duration-150 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-signal lg:w-full",
+                        on ? "bg-white text-[#1f1f1f]" : "bg-[#262626] text-white hover:bg-[#303030] lg:bg-transparent",
+                      )}
+                    >
+                      <span
+                        aria-hidden
+                        className={cn(
+                          "grid size-9 shrink-0 place-items-center rounded-full text-xs font-semibold",
+                          on ? "bg-[#1f1f1f] text-white" : "bg-white/10 text-white",
+                        )}
+                      >
+                        {initials(t.name)}
+                      </span>
+                      <span className="min-w-0">
+                        <span className="block text-[15px] font-medium whitespace-nowrap">{t.name}</span>
+                        <span className={cn("block text-xs whitespace-nowrap", on ? "text-black/55" : "text-white/50")}>
+                          {t.business && t.business !== t.name ? t.business : t.dateLabel}
+                        </span>
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <a
+                href={TRUSTPILOT_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={cn(pillClass("dark"), "group mt-8 hidden lg:inline-flex")}
+              >
+                See them on Trustpilot
+                <ArrowUpRight className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />
+              </a>
+            </div>
+
+            {/* The review being read */}
+            <figure
+              key={index}
+              id={`${base}-panel`}
+              role="tabpanel"
+              aria-labelledby={`${base}-tab-${index}`}
+              className="review-in min-w-0"
+            >
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                <Stars rating={item.rating} size={24} />
+                <p className="text-sm text-white/50">
+                  <time dateTime={item.date}>{item.dateLabel}</time>
+                </p>
+              </div>
+              <blockquote>
+                <p className="mt-6 font-headline text-[1.7rem] leading-[1.18] font-medium tracking-tight text-balance text-white sm:text-[2.5rem]">
+                  “{headline}”
+                </p>
+                <div className="mt-8 border-t border-white/10 pt-7">
+                  <p className="text-[15px] font-medium text-white">{item.title}</p>
+                  {repeats ? null : (
+                  <div
+                    id={`${base}-body`}
+                    className={cn("relative mt-3 max-w-2xl space-y-3.5 text-[15px] leading-relaxed text-white/70", long && !full && "max-h-40 overflow-hidden")}
+                  >
+                    {item.body.map((paragraph) => (
+                      <p key={paragraph}>{paragraph}</p>
+                    ))}
+                    {long && !full ? (
+                      <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#19191c] to-transparent" />
+                    ) : null}
+                  </div>
+                  )}
+                  {long ? (
+                    <button
+                      type="button"
+                      aria-expanded={full}
+                      aria-controls={`${base}-body`}
+                      onClick={() => setFull((v) => !v)}
+                      className="mt-3 inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
+                    >
+                      {full ? "Show less" : "Read the full review"}
+                      <ChevronDown className={cn("size-4 transition-transform duration-200", full && "rotate-180")} aria-hidden />
+                    </button>
+                  ) : null}
+                </div>
+              </blockquote>
+              <figcaption className="mt-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-4 border-t border-white/10 pt-6">
+                <span className="flex items-center gap-3">
+                  <span aria-hidden className="grid size-11 place-items-center rounded-full bg-white/10 text-sm font-semibold text-white">
+                    {initials(item.name)}
+                  </span>
+                  <span>
+                    <span className="block font-medium text-white">{item.name}</span>
+                    <span className="block text-sm text-white/55">
+                      {item.business && item.business !== item.name ? `${item.business} · ` : ""}Review on Trustpilot
+                    </span>
+                  </span>
+                </span>
+                {project ? (
+                  <Link
+                    to="/work/$slug"
+                    params={{ slug: project.slug }}
+                    className={cn(pillClass("dark"), "group")}
+                  >
+                    See the {project.name.replace(/^The /, "")} site
+                    <ArrowUpRight className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />
+                  </Link>
+                ) : null}
+              </figcaption>
+            </figure>
           </div>
-          <Pill asChild tone="dark">
-            <a
+
+          <a
             href={TRUSTPILOT_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="group gap-3 py-2.5">
-            <TrustpilotMark />
-            <span className="h-4 w-px bg-line" aria-hidden />
-            <span className="text-muted">
-              {testimonials.length} {testimonials.length === 1 ? "review" : "reviews"}
-              {allFive ? ", all 5 stars" : ""}
-            </span>
-            <span
-              aria-hidden
-              className="text-muted transition-transform group-hover:translate-x-0.5"
-            >
-              ↗
+            className="group mx-auto mt-12 flex max-w-6xl flex-col gap-3 border-t border-white/10 pt-7 text-white/60 transition-colors hover:text-white sm:mt-16 sm:flex-row sm:items-center sm:justify-between"
+          >
+            <span>Worked with me? I’d love to hear how it went.</span>
+            <span className="inline-flex items-center gap-1.5 text-sm font-medium text-white">
+              Read or leave a review on Trustpilot
+              <ArrowUpRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />
             </span>
           </a>
-          </Pill>
         </div>
-
-        <ReviewCarousel />
-
-        <a
-          href={TRUSTPILOT_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="group mt-4 flex flex-col gap-4 rounded-2xl border border-dashed border-line p-7 transition-colors hover:border-ink/40 sm:flex-row sm:items-center sm:justify-between sm:px-9 sm:py-7"
-        >
-          <span className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
-            <TrustpilotMark className="text-lg" />
-            <span className="font-display text-xl leading-snug text-ink sm:text-2xl">
-              Worked with me? I’d love to hear how it went.
-            </span>
-          </span>
-          <span className="inline-flex shrink-0 items-center gap-2 text-sm font-medium text-ink">
-            Read or leave a review
-            <span aria-hidden className="transition-transform group-hover:translate-x-0.5">
-              ↗
-            </span>
-          </span>
-        </a>
       </div>
     </section>
   );
 }
 
-function ReviewCarousel() {
-  const track = useRef<HTMLUListElement>(null);
-  const [active, setActive] = useState(0);
-  const [edges, setEdges] = useState({ start: true, end: false });
-
-  const update = useCallback(() => {
-    const el = track.current;
-    if (!el) return;
-    const items = Array.from(el.children) as HTMLElement[];
-    const left = el.scrollLeft;
-    let best = 0;
-    items.forEach((item, i) => {
-      if (Math.abs(item.offsetLeft - el.offsetLeft - left) < Math.abs(items[best].offsetLeft - el.offsetLeft - left)) best = i;
-    });
-    setActive(best);
-    setEdges({ start: left < 8, end: left + el.clientWidth >= el.scrollWidth - 8 });
-  }, []);
-
-  useEffect(() => {
-    update();
-    window.addEventListener("resize", update);
-    // Scroll snap events: move the dots while the swipe is still in progress
-    const el = track.current;
-    const onSnapping = (event: Event) => {
-      const target = (event as Event & { snapTargetInline?: Element | null }).snapTargetInline;
-      if (!el || !target) return;
-      const i = Array.from(el.children).indexOf(target);
-      if (i >= 0) setActive(i);
-    };
-    el?.addEventListener("scrollsnapchanging", onSnapping);
-    return () => {
-      window.removeEventListener("resize", update);
-      el?.removeEventListener("scrollsnapchanging", onSnapping);
-    };
-  }, [update]);
-
-  const goTo = (i: number) => {
-    const el = track.current;
-    const item = el?.children[i] as HTMLElement | undefined;
-    if (!el || !item) return;
-    el.scrollTo({ left: item.offsetLeft - el.offsetLeft, behavior: "smooth" });
-  };
-
-  return (
-    <div className="mt-10" role="region" aria-roledescription="carousel" aria-label="Client reviews">
-      <ul
-        ref={track}
-        onScroll={update}
-        className="-mx-5 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:-mx-8 sm:scroll-px-8 sm:px-8 [&::-webkit-scrollbar]:hidden"
-      >
-        {testimonials.map((item, i) => (
-          <li
-            key={`${item.name}-${item.date}`}
-            aria-roledescription="slide"
-            aria-label={`${i + 1} of ${testimonials.length}`}
-            className="review-slide w-[86%] shrink-0 snap-start sm:w-[70%] md:w-[calc(50%-0.5rem)]"
-          >
-            <Review item={item} firstLineBold={i === 0} />
-          </li>
-        ))}
-      </ul>
-
-      <div className="mt-5 flex items-center justify-between gap-4">
-        <div className="flex items-center gap-2" role="tablist" aria-label="Choose a review">
-          {testimonials.map((item, i) => (
-            <button
-              key={item.name + item.date}
-              type="button"
-              role="tab"
-              aria-selected={i === active}
-              aria-label={`Review ${i + 1}, ${item.name}`}
-              onClick={() => goTo(i)}
-              className="grid h-11 min-w-6 place-items-center"
-            >
-              <span
-                className={
-                  "block h-2 rounded-full transition-all duration-300 " +
-                  (i === active ? "w-6 bg-signal" : "w-2 bg-ink/25 hover:bg-ink/50")
-                }
-              />
-            </button>
-          ))}
-        </div>
-        <div className="flex gap-2" role="group" aria-label="Move through the reviews">
-          <Pill
-            tone="dark"
-            icon
-            aria-label="Previous review"
-            disabled={edges.start}
-            onClick={() => goTo(Math.max(0, active - 1))}
-          >
-            <ArrowLeft aria-hidden />
-          </Pill>
-          <Pill
-            tone="dark"
-            icon
-            aria-label="Next review"
-            disabled={edges.end}
-            onClick={() => goTo(Math.min(testimonials.length - 1, active + 1))}
-          >
-            <ArrowRight aria-hidden />
-          </Pill>
-        </div>
-      </div>
-    </div>
-  );
+function initials(name: string) {
+  return name
+    .split(" ")
+    .map((w) => w[0])
+    .join("")
+    .slice(0, 2)
+    .toUpperCase();
 }

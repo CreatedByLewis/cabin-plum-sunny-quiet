@@ -10,8 +10,8 @@ import { cn } from "@/lib/utils";
 /**
  * Home-page work section: one dark panel, two staggered columns of large tiles.
  * A tile rests on a brand cover (logo, with the site's hero and phone view under it).
- * Opened (hover with a mouse, or mid-screen on a phone) the cover blurs away and a
- * camera drifts across a board of that site's real pages and phone screens.
+ * Opened (hover with a mouse, or mid-screen on a phone) the cover blurs away at once and
+ * a camera starts on the whole board, dives into one page, then whips from page to page.
  */
 
 /** How many page sections and phone screens each site has in /public/work/sections. */
@@ -23,6 +23,11 @@ const BOARD: Record<string, { pages: number; phones: number }> = {
   "real-food-delivered": { pages: 6, phones: 2 },
   "the-farmers-box": { pages: 6, phones: 1 },
 };
+/** The sites shown on the home page, in order. The rest live on the Work page. */
+const FEATURED = ["zanapoli", "tayu", "the-macro-kitchen", "the-farmers-box"];
+const featured = FEATURED.map((slug) => projects.find((p) => p.slug === slug)).filter(
+  (p): p is Project => Boolean(p),
+);
 const shot = (slug: string, name: string | number) => `/work/sections/${slug}-${name}.jpg`;
 
 export function WorkGrid() {
@@ -39,7 +44,7 @@ export function WorkGrid() {
           </h2>
 
           <ul className="mt-12 grid gap-x-10 gap-y-14 sm:mt-16 md:grid-cols-2 md:gap-y-20 lg:gap-x-24">
-            {projects.map((project, i) => (
+            {featured.map((project, i) => (
               <li key={project.slug} className={cn(i % 2 === 1 && "md:translate-y-28")}>
                 <WorkTile project={project} />
               </li>
@@ -130,7 +135,7 @@ function WorkTile({ project }: { project: Project }) {
       >
         {/* The board: real pages and phone screens, with a camera drifting across them */}
         {seen && board ? (
-          <div aria-hidden className="work-board absolute top-0 left-0 flex w-[250%] items-start gap-[1.2%] p-[1.6%]">
+          <div aria-hidden className="work-board absolute top-0 left-0 flex w-[250%] origin-top-left items-start gap-[1.2%] p-[1.6%]">
             <div className="flex w-[41%] flex-col gap-[3%]">
               {pages
                 .filter((i) => i % 2 === 0)
