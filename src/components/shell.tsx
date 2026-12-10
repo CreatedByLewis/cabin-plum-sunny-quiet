@@ -68,14 +68,15 @@ function Header() {
       <header
         data-vt="site-header"
         className={cn(
-          "sticky top-0 z-30 border-b md:bg-paper",
+          "sticky top-0 z-30 border-b",
           "border-transparent bg-transparent",
         )}
       >
         <div
           className={cn(
-            "relative mx-3 mt-2 flex items-center justify-between gap-4 rounded-full pr-1 pl-2 md:mx-auto md:mt-0 md:max-w-6xl md:rounded-none md:px-8",
-            "h-14 md:h-16",
+            "relative mx-3 mt-2 flex h-14 items-center justify-between gap-4 rounded-full pr-1 pl-2",
+            // Desktop: the same floating pill as the phone, with everything on one flat surface
+            "md:mx-auto md:mt-3 md:w-fit md:gap-5 md:bg-[#262626] md:pr-2 md:pl-3.5 md:shadow-[0_10px_40px_rgb(0_0_0/0.35)] lg:gap-8",
           )}
         >
           <Link
@@ -87,7 +88,7 @@ function Header() {
           </Link>
 
           <nav className="hidden md:block" aria-label="Primary">
-            <ul className="flex h-12 items-center gap-1 rounded-full bg-[#262626] px-1.5">
+            <ul className="flex items-center gap-0.5">
               {links.map((link) => {
                 const active = isActive(link.to);
                 return (
@@ -96,7 +97,7 @@ function Header() {
                       to={link.to}
                       aria-current={active ? "page" : undefined}
                       className={cn(
-                        "flex h-9 items-center rounded-full px-4 text-sm font-medium transition-colors duration-150",
+                        "flex h-10 items-center rounded-full px-3.5 text-sm font-medium transition-colors duration-150 lg:px-4",
                         active ? "bg-white/10 text-white" : "text-white/65 hover:text-white",
                       )}
                     >
@@ -108,18 +109,18 @@ function Header() {
             </ul>
           </nav>
 
-          <div className="hidden items-center gap-2.5 md:flex">
+          <div className="hidden items-center gap-2 md:flex">
             <Link
               to="/book"
               aria-current={isActive("/book") ? "page" : undefined}
-              className="flex h-12 items-center gap-2 rounded-full bg-[#262626] px-5 text-sm font-medium text-white transition-colors duration-150 hover:bg-[#303030]"
+              className="hidden h-10 items-center gap-2 rounded-full bg-white/10 px-4 text-sm whitespace-nowrap lg:flex font-medium text-white transition-colors duration-150 hover:bg-white/15"
             >
               <span className="size-2 rounded-full bg-emerald-400" aria-hidden />
               Book a call
             </Link>
             <Link
               to="/start"
-              className="group flex h-12 items-center gap-2 rounded-full bg-white px-5 text-sm font-medium text-[#1f1f1f] transition-colors duration-150 hover:bg-white/90"
+              className="group flex h-10 items-center gap-2 rounded-full bg-white px-4 text-sm whitespace-nowrap font-medium text-[#1f1f1f] transition-colors duration-150 hover:bg-white/90"
             >
               Start a project
               <ArrowRight
