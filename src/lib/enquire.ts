@@ -123,11 +123,12 @@ export const takenSlots = createServerFn({ method: "GET" }).handler(async () => 
     const { londonNow } = await import("@/lib/booking");
     const sql = await getSql();
     const rows = await sql<{ starts_at: string }>`
-      select starts_at from bookings where starts_at >= ${londonNow().slice(0, 10)}
+      select starts_at from call_bookings where starts_at >= ${londonNow().slice(0, 10)}
     `;
-    return { taken: rows.map((r) => r.starts_at) };
+    return { taken: rows.map((r) => r.starts_at), ready: true };
   } catch {
-    return { taken: [] as string[] };
+    // `ready: false` means the calendar could not read its table
+    return { taken: [] as string[], ready: false };
   }
 });
 
@@ -155,7 +156,7 @@ export const bookCall = createServerFn({ method: "POST" })
       const { getSql } = await import("@/lib/db");
       const sql = await getSql();
       const rows = await sql<{ id: number }>`
-        insert into bookings (starts_at, ref, name, email, phone, business, about)
+        insert into call_bookings (starts_at, ref, name, email, phone, business, about)
         values (${startsAt}, ${ref}, ${name}, ${email}, ${phone}, ${business}, ${about})
         on conflict (starts_at) do nothing
         returning id
