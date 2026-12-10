@@ -107,6 +107,145 @@ export const sendConsultation = createServerFn({ method: "POST" })
     });
   });
 
+export type BookingInput = {
+  startsAt: string;
+  name: string;
+  email: string;
+  phone: string;
+  business: string;
+  about: string;
+};
+
+/** Times already taken, from today on, for the booking calendar. */
+export const takenSlots = createServerFn({ method: "GET" }).handler(async () => {
+  try {
+    const { getSql } = await import("@/lib/db");
+    const { londonNow } = await import("@/lib/booking");
+    const sql = await getSql();
+    const rows = await sql<{ starts_at: string }>`
+      select starts_at from bookings where starts_at >= ${londonNow().slice(0, 10)}
+    `;
+    return { taken: rows.map((r) => r.starts_at) };
+  } catch {
+    return { taken: [] as string[] };
+  }
+});
+
+/** Book a call. The database's unique index decides who gets a time if two people ask at once. */
+export const bookCall = createServerFn({ method: "POST" })
+  .inputValidator((input: BookingInput) => input)
+  .handler(async ({ data }) => {
+    const { isOpenSlot, dayLabel, clockLabel, SLOT_MINUTES } = await import("@/lib/booking");
+    const startsAt = clip(data.startsAt, 16);
+    const name = clip(data.name, 120);
+    const email = clip(data.email, 200);
+    const phone = clip(data.phone, 40);
+    const business = clip(data.business, 160);
+    const about = clip(data.about, 2000);
+
+    if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || phone.replace(/\D/g, "").length < 9) {
+      return { ok: false as const, reason: "details" as const, message: "Check your name, email and phone number." };
+    }
+    if (!isOpenSlot(startsAt)) {
+      return { ok: false as const, reason: "closed" as const, message: "That time is no longer available. Pick another." };
+    }
+
+    const ref = `CALL-${startsAt.replace(/\D/g, "").slice(2)}`;
+    try {
+      const { getSql } = await import("@/lib/db");
+      const sql = await getSql();
+      const rows = await sql<{ id: number }>`
+        insert into bookings (starts_at, ref, name, email, phone, business, about)
+        values (${startsAt}, ${ref}, ${name}, ${email}, ${phone}, ${business}, ${about})
+        on conflict (starts_at) do nothing
+        returning id
+      `;
+      if (rows.length === 0) {
+        return { ok: false as const, reason: "taken" as const, message: "Someone has just taken that time. Pick another." };
+      }
+    } catch {
+      return { ok: false as const, reason: "error" as const, message: `That didn’t save. Try again, or ring ${PHONE}.` };
+    }
+
+    const [date, time] = startsAt.split("T");
+    const when = `${dayLabel(date)} at ${clockLabel(time)}`;
+    const { consultationCalendar, sendThemedMail } = await import("@/lib/mail.server");
+    const calendar = consultationCalendar({
+      startsAt,
+      meeting: "A 30-minute phone call",
+      email,
+      name,
+      business: business || "New enquiry",
+      phone,
+      ref,
+      minutes: SLOT_MINUTES,
+      byPhone: true,
+    });
+    const appointment = calendar
+      ? {
+          weekday: calendar.weekday,
+          date: calendar.date,
+          time: calendar.time,
+          detail: calendar.detail,
+          googleUrl: calendar.googleUrl,
+          outlookUrl: calendar.outlookUrl,
+        }
+      : undefined;
+    const message = [
+      `Ref: ${ref}`,
+      "Type: Phone call, 30 minutes",
+      `When: ${when} (UK time)`,
+      `Name: ${name}`,
+      `Phone: ${phone}`,
+      `Email: ${email}`,
+      business ? `Business: ${business}` : "",
+      "",
+      about,
+    ]
+      .filter(Boolean)
+      .join("\n");
+
+    const { saveEnquiry } = await import("@/lib/enquiries");
+    await saveEnquiry({ kind: "call", name, email, phone, business, subject: `Call booked: ${when}`, message });
+
+    // The booking is saved either way, so tell both people separately: one failing must not stop the other.
+    const [customer] = await Promise.all([
+      sendThemedMail({
+        to: email,
+        subject: "Your call is booked",
+        heading: "Your call is booked.",
+        paragraphs: [
+          `${when}, UK time. I’ll ring you on ${phone}.`,
+          "It’s a 30-minute chat about your business and whether a new site would help. Nothing to pay.",
+          `If you need to change it, call ${PHONE} or reply to this email.`,
+          "Lewis",
+        ],
+        replyTo: INBOX,
+        text: `Your call is booked: ${when}, UK time. I’ll ring you on ${phone}. If you need to change it, call ${PHONE}.`,
+        appointment,
+        ics: calendar?.ics,
+      }),
+      sendThemedMail({
+        to: INBOX,
+        subject: `Call booked: ${when}, ${name}`,
+        heading: `Call booked: ${when}`,
+        paragraphs: message.split("\n").filter(Boolean),
+        replyTo: email,
+        text: message,
+        appointment,
+        ics: calendar?.ics,
+      }),
+    ]);
+
+    return {
+      ok: true as const,
+      when,
+      emailed: customer.ok,
+      googleUrl: calendar?.googleUrl ?? "",
+      outlookUrl: calendar?.outlookUrl ?? "",
+    };
+  });
+
 export const sendEnquiry = createServerFn({ method: "POST" })
   .inputValidator((input: EnquiryInput) => input)
   .handler(async ({ data }) => {

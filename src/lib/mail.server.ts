@@ -221,6 +221,10 @@ export function consultationCalendar(input: {
   business: string;
   phone: string;
   ref: string;
+  /** Length of the call. Defaults to an hour. */
+  minutes?: number;
+  /** A phone call: no video room, Lewis rings the number given. */
+  byPhone?: boolean;
 }) {
   const match = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})$/.exec(input.startsAt);
   if (!match) return null;
@@ -239,25 +243,31 @@ export function consultationCalendar(input: {
   }).format(wall);
   const time = `${String(hour).padStart(2, "0")}:${String(minute).padStart(2, "0")}`;
   const startUtc = londonWallToUtc(year, month, day, hour, minute);
-  const endUtc = new Date(startUtc.getTime() + 60 * 60 * 1000);
+  const minutes = input.minutes ?? 60;
+  const endUtc = new Date(startUtc.getTime() + minutes * 60 * 1000);
   const stamp = (value: Date) => value.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z");
   const localStamp = `${match[1]}${match[2]}${match[3]}T${match[4]}${match[5]}00`;
-  const endHour = hour + 1;
-  const endStamp = `${match[1]}${match[2]}${match[3]}T${String(endHour).padStart(2, "0")}${match[5]}00`;
-  const joinUrl = `https://meet.jit.si/CreatedByLewis-${input.ref.replace(/[^a-z0-9]/gi, "")}`;
+  const endTotal = hour * 60 + minute + minutes;
+  const endHour = Math.floor(endTotal / 60);
+  const endMinute = endTotal % 60;
+  const endClock = `${String(endHour).padStart(2, "0")}:${String(endMinute).padStart(2, "0")}`;
+  const endStamp = `${match[1]}${match[2]}${match[3]}T${endClock.replace(":", "")}00`;
+  const joinUrl = input.byPhone
+    ? `Phone call. Lewis will ring ${input.phone}`
+    : `https://meet.jit.si/CreatedByLewis-${input.ref.replace(/[^a-z0-9]/gi, "")}`;
   const title = `Consultation: ${input.name}, ${input.business}`;
   const detail = [
     `With ${input.name} (${input.email})`,
     input.phone ? `Phone: ${input.phone}` : "",
     `Business: ${input.business}`,
     input.meeting,
-    `Video: ${joinUrl}`,
+    input.byPhone ? joinUrl : `Video: ${joinUrl}`,
     "Nothing to pay. Call 07484 686442 if you need to change it.",
   ]
     .filter(Boolean)
     .join("\n");
   const googleUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&dates=${stamp(startUtc)}/${stamp(endUtc)}&details=${encodeURIComponent(detail)}&location=${encodeURIComponent(joinUrl)}&add=${encodeURIComponent(input.email)}&ctz=Europe/London`;
-  const outlookUrl = `https://outlook.office.com/calendar/0/deeplink/compose?subject=${encodeURIComponent(title)}&startdt=${match[1]}-${match[2]}-${match[3]}T${time}:00&enddt=${match[1]}-${match[2]}-${match[3]}T${String(endHour).padStart(2, "0")}:${match[5]}:00&body=${encodeURIComponent(detail)}&location=${encodeURIComponent(joinUrl)}&to=${encodeURIComponent(input.email)}`;
+  const outlookUrl = `https://outlook.office.com/calendar/0/deeplink/compose?subject=${encodeURIComponent(title)}&startdt=${match[1]}-${match[2]}-${match[3]}T${time}:00&enddt=${match[1]}-${match[2]}-${match[3]}T${endClock}:00&body=${encodeURIComponent(detail)}&location=${encodeURIComponent(joinUrl)}&to=${encodeURIComponent(input.email)}`;
   const ics = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
