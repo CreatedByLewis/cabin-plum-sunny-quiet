@@ -1803,7 +1803,7 @@ export const posts: Post[] = [
         type: "list",
         items: [
           "**Shop, from £1,000, about 2 weeks.** A bespoke homepage and a store, designed around what you sell, laid out for desktop and mobile and launched on your domain.",
-          "**Box, from £1,500, about 3 weeks.** Everything in Shop, plus a postcode check, a custom hero image and a build-a-box your customers use themselves.",
+          "**Box, from £1,500, about 3 weeks.** Everything in Shop, plus a postcode check and a build-a-box your customers use themselves.",
           "**Stay, from £2,000, about 4 weeks.** Everything in Box, plus weekly or monthly subscriptions, search-ready copy and a refresh of your branding.",
         ],
       },

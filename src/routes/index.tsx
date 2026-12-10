@@ -1,4 +1,7 @@
 import { seo, webPage, SITE_URL } from "@/lib/seo";
+import { cn } from "@/lib/utils";
+import { PackageTiers } from "@/components/package-tiers";
+import { pillClass } from "@/components/ui/pill";
 import { WorkGrid } from "@/components/work-grid";
 import { HeroGradient } from "@/components/hero-gradient";
 import { WordRoll } from "@/components/word-roll";
@@ -112,32 +115,29 @@ function Home() {
 
       <Testimonials />
 
-      <section id="packages" className="scroll-mt-20 border-t border-line">
-        <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
-          <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
-            <div>
-              <p className="eyebrow">Packages</p>
-              <h2 className="mt-3 font-display text-4xl text-ink sm:text-5xl">
-                Three Packages, <span className="text-signal">One Standard</span>
-              </h2>
-              <p className="mt-4 max-w-xl leading-relaxed text-muted">
-                Each one is shaped around your business in discovery, never dropped into a template. Pay 25% to start and the
-                rest when the site goes live, or spread the cost.
+      <section id="packages" className="scroll-mt-20 py-6 sm:py-10">
+        <div className="mx-auto max-w-[88rem] px-2 sm:px-3">
+          <div className="rounded-[28px] bg-[#19191c] px-5 py-12 sm:rounded-[36px] sm:px-10 sm:py-20 lg:px-16">
+            <div className="mx-auto max-w-6xl">
+              <p className="flex items-center gap-2.5 text-sm text-white/60">
+                <span className="size-2 rounded-full bg-signal" aria-hidden />
+                Packages
+              </p>
+              <div className="mt-4 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+                <h2 className="font-headline text-[2rem] leading-[1.08] font-medium tracking-tight text-white sm:text-[2.75rem]">
+                  Three Packages, <span className="text-signal">One Standard</span>
+                </h2>
+                <Link to="/packages" className={cn(pillClass("dark"), "group shrink-0 self-start sm:self-auto")}>
+                  Compare everything
+                  <ArrowRight className="transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden />
+                </Link>
+              </div>
+              <PackageTiers />
+              <p className="mt-8 max-w-2xl text-sm leading-relaxed text-white/55">
+                Each one is shaped around your business in discovery. Pay 25% to start and the rest when the site
+                goes live, or spread the cost. Prices are a starting point.
               </p>
             </div>
-            <Link
-              to="/packages"
-              className="group inline-flex min-h-11 shrink-0 items-center gap-2 text-sm font-medium text-ink"
-            >
-              Compare everything
-              <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden />
-            </Link>
-          </div>
-
-          <PackageAccordion />
-
-          <div className="mt-4 rounded-2xl border border-line bg-card/40 p-6 sm:p-8">
-            <PricesNote bare />
           </div>
         </div>
       </section>

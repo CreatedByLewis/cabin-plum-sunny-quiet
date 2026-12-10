@@ -1,10 +1,10 @@
 import { seo, webPage, breadcrumbs } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { PackageCard } from "@/components/package-card";
+import { PackageCompare } from "@/components/package-tiers";
 import { PricesNote } from "@/components/prices-note";
 import { BoxSavings } from "@/components/box-savings";
 import { ButtonLink } from "@/components/ui/button";
-import { extras, faqs, formatGBP, packages, practice } from "@/lib/content";
+import { extras, faqs, formatGBP, practice } from "@/lib/content";
 
 export const Route = createFileRoute("/packages/")({
   head: () => seo({
@@ -31,7 +31,7 @@ function PackagesPage() {
         <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">
           Every site is shaped around what you sell and built so people can finish an order on a desktop or
           a phone.{" "}
-          <span className="max-sm:hidden">Shop is the homepage and the store. Box adds a postcode check, a custom hero and a
+          <span className="max-sm:hidden">Shop is the homepage and the store. Box adds a postcode check and a
           build-a-box you own. Stay includes everything in Shop and Box, plus weekly or monthly
           subscriptions to keep customers coming back, and a refresh of your branding. Partner is a
           monthly add-on after launch, and it isn’t hidden inside the build price.</span>
@@ -45,11 +45,7 @@ function PackagesPage() {
       </section>
 
       <section className="mx-auto max-w-6xl px-5 pb-16 sm:px-8">
-        <div className="grid gap-4 lg:grid-cols-3">
-          {packages.map((pkg) => (
-            <PackageCard key={pkg.id} pkg={pkg} detailed />
-          ))}
-        </div>
+        <PackageCompare />
         <div id="extras" className="mt-14 scroll-mt-24">
           <h2 className="font-display text-4xl text-ink">Partner</h2>
           <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted">

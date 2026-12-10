@@ -185,7 +185,7 @@ export const sendPrices = createServerFn({ method: "POST" })
 
     const summaries: Record<string, string> = {
       order: "A homepage and a store.",
-      box: "A postcode check, a custom hero, and a build-a-box you own.",
+      box: "A postcode check and a build-a-box you own.",
       complete: "The box, subscriptions, search and a refresh of your branding.",
     };
     const priceRows = packages.map((pkg) => ({

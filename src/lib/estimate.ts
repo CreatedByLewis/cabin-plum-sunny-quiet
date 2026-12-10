@@ -46,6 +46,6 @@ export function recommend(answers: EstimateAnswers): PackageId | null {
 
 export function why(id: PackageId) {
   if (id === "order") return "Shop. A homepage and a store, so people can buy what you sell.";
-  if (id === "box") return "Box. A postcode check, a custom hero, and a build-a-box you own.";
+  if (id === "box") return "Box. A postcode check and a build-a-box you own.";
   return "Stay. Everything in Shop and Box, plus weekly or monthly subscriptions to keep customers coming back, and a refresh of your branding.";
 }

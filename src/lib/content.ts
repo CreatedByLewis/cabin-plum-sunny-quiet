@@ -362,8 +362,11 @@ export const packages: Package[] = [
       "Bespoke UI/UX design, built around the products you sell",
       "A responsive homepage, laid out for desktop and mobile",
       "A store customers can buy from, with a secure payment gateway",
+      "A custom hero image, made for your offer",
+      "Copywriting, content and media for your pages",
       "Tested across browsers and real devices, so people stay and come back",
       "A walkthrough, then SSL and launch on your domain",
+      "A bug-fix window after launch",
     ],
     highlights: ["A homepage and a store", "Laid out for desktop and mobile", "Live on your domain"],
     retainer: null,
@@ -375,11 +378,11 @@ export const packages: Package[] = [
     depositUrl: "https://buy.stripe.com/fZucMYaSo2wG5ZegsTawo03",
     time: "About 3 weeks",
     blurb:
-      "Everything in Shop, plus a postcode check, a custom hero image and a build-a-box your customers use themselves. No monthly fee to another company for the box.",
+      "Everything in Shop, plus a postcode check and a build-a-box your customers use themselves. No monthly fee to another company for the box.",
     fit: "Customers build the order themselves, within your limits and your cutoff.",
     story: [
       "The same starting point as Shop: a bespoke homepage, laid out for desktop and mobile, and shaped around what you sell.",
-      "Box adds the practical pieces: a postcode check, so people know you deliver to them before they start, and a hero image made for this offer rather than a stock photo.",
+      "Box adds the practical pieces, starting with a postcode check, so people know you deliver to them before they start.",
       "The build-a-box is custom. Customers put their own order together, and it belongs to you, so you’re not paying an outside company every month to use theirs.",
     ],
     includes: [
@@ -390,9 +393,10 @@ export const packages: Package[] = [
       "A custom build-a-box, so customers can put their own order together",
       "The box is yours. No monthly fee to an outside builder",
       "Built to be clear and easy to use, so a half-finished order is still easy to complete",
-      "Launched on your domain",
+      "Copywriting, content and media for your pages",
+      "Launched on your domain, with a bug-fix window after launch",
     ],
-    highlights: ["Everything in Shop", "Postcode check and custom hero", "Your own build-a-box, no monthly fee"],
+    highlights: ["Everything in Shop", "Postcode delivery check", "Your own build-a-box, no monthly fee"],
     retainer: null,
   },
   {
