@@ -103,7 +103,7 @@ function Home() {
           <WordRoll
             lead="Websites Built For"
             words={BUILT_FOR}
-            className="mx-auto mt-8 w-fit text-[min(40px,8.4vw)]"
+            className="mx-auto mt-7 w-fit text-[26px] sm:mt-8 sm:text-[36px] lg:text-[40px]"
           />
           <div className="rise mt-9 flex flex-wrap items-center justify-center gap-3" style={{ animationDelay: "820ms" }}>
             <ButtonLink to="/book" className="group shadow-[0_10px_40px_-10px_color-mix(in_srgb,var(--color-signal)_70%,transparent)]">

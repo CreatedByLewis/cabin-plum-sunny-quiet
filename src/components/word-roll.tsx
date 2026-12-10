@@ -188,7 +188,7 @@ export function WordRoll({
         className,
       )}
     >
-      <span aria-hidden className="text-muted">
+      <span aria-hidden className="text-[#c6c6ce]">
         {lead}
       </span>
       <span
