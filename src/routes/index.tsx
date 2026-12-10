@@ -1,4 +1,5 @@
 import { seo, webPage, SITE_URL } from "@/lib/seo";
+import { HeroGradient } from "@/components/hero-gradient";
 import { WordRoll } from "@/components/word-roll";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Clock3, Code2, Store, Wallet } from "lucide-react";
@@ -65,9 +66,10 @@ function Sheen() {
 function Home() {
   return (
     <main>
-      <section className="relative overflow-hidden">
-        <HeroOrbs />
-        <div className="relative z-10 mx-auto max-w-4xl lg:max-w-5xl px-5 pt-12 pb-12 text-center sm:pt-20 sm:pb-16">
+      <section className="relative">
+        <div className="relative">
+        <HeroGradient />
+        <div className="relative z-10 mx-auto max-w-4xl lg:max-w-5xl px-5 pt-12 pb-20 text-center sm:pt-20 sm:pb-28">
           <a
             href={TRUSTPILOT_URL}
             target="_blank"
@@ -97,13 +99,13 @@ function Home() {
               </span>
             ))}
             <span className="word-rise" style={{ animationDelay: "500ms" }}>
-              <span className="text-shimmer pr-[0.06em] font-display italic">Order</span>.
+              <span className="pr-[0.06em] font-display italic text-white">Order</span>.
             </span>
           </h1>
           <WordRoll
             lead="Websites Built For"
             words={BUILT_FOR}
-            className="mx-auto mt-7 w-fit text-[26px] sm:mt-8 sm:text-[30px]"
+            className="mx-auto mt-6 w-fit text-[19px] sm:mt-7 sm:text-[24px]"
           />
           <div className="rise mt-9 flex flex-wrap items-center justify-center gap-3" style={{ animationDelay: "820ms" }}>
             <ButtonLink to="/book" className="group shadow-[0_10px_40px_-10px_color-mix(in_srgb,var(--color-signal)_70%,transparent)]">
@@ -115,6 +117,7 @@ function Home() {
             </ButtonLink>
           </div>
           <PlatformExpertise />
+        </div>
         </div>
         <ClientStrip />
       </section>

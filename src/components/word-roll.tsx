@@ -183,12 +183,12 @@ export function WordRoll({
       aria-label={`${lead} ${words[0] ?? ""}`}
       style={{ lineHeight: 1.25, fontFamily: "var(--font-headline)", fontWeight: 500 }}
       className={cn(
-        "flex cursor-pointer flex-col items-center gap-x-[0.26em] tracking-[-0.02em] whitespace-nowrap select-none sm:flex-row sm:justify-center",
+        "flex cursor-pointer flex-row items-center justify-center gap-x-[0.26em] tracking-[-0.02em] whitespace-nowrap select-none",
         "rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-signal",
         className,
       )}
     >
-      <span aria-hidden className="text-[#c6c6ce]">
+      <span aria-hidden className="text-ink">
         {lead}
       </span>
       <span
