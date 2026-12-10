@@ -147,11 +147,11 @@ function Header() {
 function Wordmark() {
   return (
     <span className="flex items-center gap-1.5 text-ink">
-      <span className="grid size-8 place-items-center rounded-[9px] bg-signal font-display text-base italic leading-none text-on-signal">
+      <span className="grid size-8 place-items-center rounded-[9px] bg-signal font-brand text-base italic leading-none text-on-signal">
         L
       </span>
       <span className="text-[15px] font-medium tracking-tight whitespace-nowrap sm:text-base">
-        CreatedBy<span className="font-display italic">Lewis</span>
+        CreatedBy<span className="font-brand italic">Lewis</span>
       </span>
     </span>
   );

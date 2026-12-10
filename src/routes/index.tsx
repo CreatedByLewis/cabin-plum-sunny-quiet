@@ -1,4 +1,5 @@
 import { seo, webPage, SITE_URL } from "@/lib/seo";
+import { WorkGrid } from "@/components/work-grid";
 import { HeroGradient } from "@/components/hero-gradient";
 import { WordRoll } from "@/components/word-roll";
 import { createFileRoute, Link } from "@tanstack/react-router";
@@ -69,24 +70,8 @@ function Home() {
       <section className="relative">
         <div className="relative">
         <HeroGradient />
-        <div className="relative z-10 mx-auto max-w-4xl lg:max-w-5xl px-5 pt-12 pb-20 text-center sm:pt-20 sm:pb-28">
-          <a
-            href={TRUSTPILOT_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`Rated 5 stars on Trustpilot from ${testimonials.length} reviews. Opens Trustpilot.`}
-            className="step-in group inline-flex min-h-9 items-center gap-2.5 rounded-full border border-line bg-card/60 px-3.5 py-1.5 text-xs text-muted backdrop-blur transition-colors hover:border-ink/40"
-          >
-            <TrustpilotMark className="text-[13px]" />
-            <Stars rating={5} size={14} />
-            <span>
-              {testimonials.length} {testimonials.length === 1 ? "review" : "reviews"}
-            </span>
-            <span aria-hidden className="transition-transform group-hover:translate-x-0.5">
-              ↗
-            </span>
-          </a>
-          <h1 className="mt-7 font-headline text-5xl leading-[1.02] font-medium tracking-tight text-ink sm:text-7xl lg:text-8xl">
+        <div className="relative z-10 mx-auto max-w-4xl lg:max-w-5xl px-5 pt-14 pb-20 text-center sm:pt-24 sm:pb-28">
+          <h1 className="font-headline text-5xl leading-[1.02] font-medium tracking-tight text-ink sm:text-7xl lg:text-8xl">
             {["Creative", "Sites,"].map((word, i) => (
               <span key={word + i} className="word-rise" style={{ animationDelay: `${80 + i * 70}ms` }}>
                 {word}&nbsp;
@@ -99,7 +84,7 @@ function Home() {
               </span>
             ))}
             <span className="word-rise" style={{ animationDelay: "500ms" }}>
-              <span className="pr-[0.06em] font-display italic text-white">Order</span>.
+              <span className="pr-[0.06em] font-brand italic text-white">Order</span>.
             </span>
           </h1>
           <WordRoll
@@ -122,16 +107,8 @@ function Home() {
         <ClientStrip />
       </section>
 
-      <section id="work" className="relative z-10 scroll-mt-20">
-        <div className="mx-auto max-w-7xl px-5 pt-12 pb-16 sm:px-8 sm:pt-16 sm:pb-24">
-          <div className="flex items-end justify-between gap-6">
-            <h2 className="font-display text-4xl text-ink sm:text-5xl">Selected Work</h2>
-            <p className="hidden text-sm text-muted sm:block">Six sites, all live and taking orders.</p>
-          </div>
-          <div className="mt-8 sm:mt-10">
-            <Showcase />
-          </div>
-        </div>
+      <section id="work" className="relative z-10 scroll-mt-20 pb-6 sm:pb-10">
+        <WorkGrid />
       </section>
 
       <Testimonials />
