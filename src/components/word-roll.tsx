@@ -181,9 +181,9 @@ export function WordRoll({
       role="button"
       tabIndex={0}
       aria-label={`${lead} ${words[0] ?? ""}`}
-      style={{ lineHeight: 1.25 }}
+      style={{ lineHeight: 1.25, fontFamily: "var(--font-headline)", fontWeight: 500 }}
       className={cn(
-        "flex cursor-pointer flex-col items-center gap-x-[0.26em] font-sans leading-[1.25] font-bold tracking-[-0.035em] whitespace-nowrap select-none sm:flex-row sm:justify-center",
+        "flex cursor-pointer flex-col items-center gap-x-[0.26em] tracking-[-0.02em] whitespace-nowrap select-none sm:flex-row sm:justify-center",
         "rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-signal",
         className,
       )}
