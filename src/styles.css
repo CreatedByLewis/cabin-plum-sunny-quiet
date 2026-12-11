@@ -616,49 +616,41 @@ html[data-menu-open] { overflow: hidden; overscroll-behavior: none; }
 .hero-gradient-in { animation: hero-gradient-in 900ms ease-out both; }
 @keyframes hero-gradient-in { from { opacity: 0; } }
 
-/* Work tiles: the brand cover blurs away and a camera moves over the site's pages */
+/* Work tiles: the brand cover blurs away and the site's pages slide past in three columns */
 .work-tile { container-type: size; }
 .work-tile-cover { transition: opacity 280ms ease, filter 280ms ease, scale 500ms ease; }
 .work-tile[data-open] .work-tile-cover { opacity: 0; filter: blur(16px); scale: 1.08; pointer-events: none; }
-.work-card { border-radius: 1.6cqw; object-fit: cover; object-position: top; box-shadow: 0 10px 30px rgb(0 0 0 / 0.45); }
-.work-card-phone { border-radius: 3cqw; }
-/* At rest the board shows the whole collage (0.4 = tile width / board width) */
-.work-board {
-  will-change: translate, scale, filter;
-  scale: 0.4;
-  translate: 0 calc((100cqh - 100% * 0.4) * 0.5);
+.work-card { border-radius: 1.8cqw; object-fit: cover; object-position: top; box-shadow: 0 10px 30px rgb(0 0 0 / 0.45); }
+/* The tilted plane, larger than the tile so its edges never show */
+.work-board-plane {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3cqw;
+  width: 150cqw;
+  height: 175cqh;
+  transform: translate(-50%, -50%) rotate(-18deg);
 }
-.work-tile[data-open] .work-board {
-  animation:
-    work-camera 11s infinite,
-    work-whip 11s infinite;
+.work-col {
+  display: flex;
+  flex-direction: column;
+  gap: 3cqw;
+  padding-bottom: 3cqw; /* so half the column is exactly one copy plus a gap */
+  animation: work-col var(--dur) linear var(--delay) infinite;
+  animation-play-state: paused;
+  will-change: transform;
 }
-/*
- * The camera. It opens on the whole board and is already diving into the first page as the
- * cover clears, so something moves the instant you hover. Then short holds and fast whips
- * between pages, one close-up on the phone screens, and back out to the whole board.
- * x and y are fractions of the board's overhang at that zoom, so every board uses its full size.
- */
-@keyframes work-camera {
-  0% { scale: 0.4; translate: 0 calc((100cqh - 100% * 0.4) * 0.5); animation-timing-function: cubic-bezier(0.83, 0, 0.17, 1); }
-  6%, 19% { scale: 1; translate: 0 0; animation-timing-function: cubic-bezier(0.83, 0, 0.17, 1); }
-  25%, 38% { scale: 1; translate: calc((100cqw - 100%) * 1) calc((100cqh - 100%) * 0.12); animation-timing-function: cubic-bezier(0.83, 0, 0.17, 1); }
-  44%, 57% { scale: 1.3; translate: calc((100cqw - 100% * 1.3) * 0.52) calc((100cqh - 100% * 1.3) * 0.22); animation-timing-function: cubic-bezier(0.83, 0, 0.17, 1); }
-  63%, 76% { scale: 1; translate: calc((100cqw - 100%) * 0.02) calc((100cqh - 100%) * 0.95); animation-timing-function: cubic-bezier(0.83, 0, 0.17, 1); }
-  82%, 92% { scale: 0.62; translate: calc((100cqw - 100% * 0.62) * 0.85) calc((100cqh - 100% * 0.62) * 0.7); animation-timing-function: cubic-bezier(0.83, 0, 0.17, 1); }
-  100% { scale: 0.4; translate: 0 calc((100cqh - 100% * 0.4) * 0.5); }
-}
-/* A touch of blur while the camera is travelling, sharp when it lands */
-@keyframes work-whip {
-  0%, 6%, 19%, 25%, 38%, 44%, 57%, 63%, 76%, 82%, 92%, 100% { filter: blur(0); }
-  3%, 22%, 41%, 60%, 79%, 96% { filter: blur(3px); }
-}
+.work-col[data-dir="down"] { animation-direction: reverse; }
+.work-tile[data-open] .work-col { animation-play-state: running; }
+@keyframes work-col { to { transform: translate3d(0, -50%, 0); } }
 .work-tile-dot { opacity: 0; scale: 0.4; transition: opacity 200ms ease, scale 250ms ease; }
 @media (hover: hover) {
   .work-tile[data-open] .work-tile-dot { opacity: 1; scale: 1; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .work-tile[data-open] .work-board { animation: none; }
+  .work-col { animation: none; }
 }
 
 /* Reviews: the chosen review settles in */

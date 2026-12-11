@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { clientLogos } from "@/components/client-logos";
 import { showcase } from "@/components/showcase/data";
 import { pillClass } from "@/components/ui/pill";
@@ -10,8 +10,8 @@ import { cn } from "@/lib/utils";
 /**
  * Home-page work section: one dark panel, two staggered columns of large tiles.
  * A tile rests on a brand cover (logo, with the site's hero and phone view under it).
- * Opened (hover with a mouse, or mid-screen on a phone) the cover blurs away at once and
- * a camera starts on the whole board, dives into one page, then whips from page to page.
+ * Opened (hover with a mouse, or mid-screen on a phone) the cover blurs away and the site's
+ * own pages show on a tilted plane in three columns, sliding up, down and up.
  */
 
 /** How many page sections and phone screens each site has in /public/work/sections. */
@@ -29,6 +29,10 @@ const featured = FEATURED.map((slug) => projects.find((p) => p.slug === slug)).f
   (p): p is Project => Boolean(p),
 );
 const shot = (slug: string, name: string | number) => `/work/sections/${slug}-${name}.webp`;
+
+/** Six pages per column, each column starting at a different page, so the three never line up. */
+const columns = (slug: string, pages: number) =>
+  [0, 1, 2].map((c) => Array.from({ length: 6 }, (_, k) => shot(slug, (c * 2 + k) % pages)));
 
 export function WorkGrid() {
   return (
@@ -113,8 +117,6 @@ function WorkTile({ project }: { project: Project }) {
   const built = project.specs.find((s) => s.label === "Built on")?.value;
   const tags = [project.role, built].filter(Boolean) as string[];
   const cover = entry?.colours[0] ?? "#1f1f22";
-  const pages = board ? Array.from({ length: board.pages }, (_, i) => i) : [];
-  const phones = board ? Array.from({ length: board.phones }, (_, i) => i) : [];
 
   return (
     <Link
@@ -133,33 +135,23 @@ function WorkTile({ project }: { project: Project }) {
         onPointerLeave={(e) => e.pointerType === "mouse" && setOpen(false)}
         className="work-tile relative aspect-[1/1] overflow-hidden rounded-[22px] bg-[#0d0d0f]"
       >
-        {/* The board: real pages and phone screens, with a camera drifting across them */}
+        {/* The board: the site's own pages on a tilted plane, three columns sliding up, down, up */}
         {seen && board ? (
-          <div aria-hidden className="work-board absolute top-0 left-0 flex w-[250%] origin-top-left items-start gap-[1.2%] p-[1.6%]">
-            <div className="flex w-[41%] flex-col gap-[3%]">
-              {pages
-                .filter((i) => i % 2 === 0)
-                .map((i) => (
-                  <img key={i} src={shot(slug, i)} alt="" loading="lazy" className="work-card aspect-[16/10] w-full" />
-                ))}
-            </div>
-            <div className="mt-[6%] flex w-[15%] flex-col gap-[6%]">
-              {phones.map((i) => (
-                <img
-                  key={i}
-                  src={shot(slug, `p${i}`)}
-                  alt=""
-                  loading="lazy"
-                  className="work-card work-card-phone aspect-[360/779] w-full"
-                />
+          <div aria-hidden className="work-board absolute inset-0 overflow-hidden">
+            <div className="work-board-plane">
+              {columns(slug, board.pages).map((col, c) => (
+                <div
+                  key={c}
+                  className="work-col"
+                  data-dir={c === 1 ? "down" : undefined}
+                  style={{ "--dur": `${17 + c * 3}s`, "--delay": `${-c * 4}s` } as CSSProperties}
+                >
+                  {/* each column twice over, so it can slide half its height and start again unseen */}
+                  {[...col, ...col].map((src, i) => (
+                    <img key={i} src={src} alt="" loading="lazy" decoding="async" className="work-card aspect-[16/10] w-full" />
+                  ))}
+                </div>
               ))}
-            </div>
-            <div className="mt-[10%] flex w-[41%] flex-col gap-[3%]">
-              {pages
-                .filter((i) => i % 2 === 1)
-                .map((i) => (
-                  <img key={i} src={shot(slug, i)} alt="" loading="lazy" className="work-card aspect-[16/10] w-full" />
-                ))}
             </div>
           </div>
         ) : null}
