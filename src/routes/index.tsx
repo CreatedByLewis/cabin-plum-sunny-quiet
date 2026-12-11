@@ -460,7 +460,7 @@ const platforms: { name: string; note: string; icon?: typeof Code2; logo?: strin
 function PlatformExpertise() {
   return (
     <div className="rise mt-10" style={{ animationDelay: "900ms" }}>
-      <p className="text-xs tracking-[0.18em] text-muted uppercase">Built on the platform that suits you</p>
+      <p className="text-[13px] font-medium text-muted">Built on the platform that suits you</p>
       <ul className="mx-auto mt-4 grid max-w-sm grid-cols-2 gap-2 sm:flex sm:max-w-none sm:flex-wrap sm:justify-center sm:gap-2.5">
         {platforms.map(({ name, note, icon: Icon, logo, logoHeight }) => (
           <li key={name} className="relative isolate min-h-[4.5rem] sm:min-h-0">

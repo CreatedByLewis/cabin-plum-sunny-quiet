@@ -14,7 +14,7 @@ export function AppPreview({ screens, liveUrl }: { screens: Screen[]; liveUrl?: 
             />
           </div>
         </div>
-        <p className="mt-3 text-center text-xs tracking-widest text-muted uppercase">Live preview</p>
+        <p className="mt-3 text-center text-[13px] font-medium text-muted">Live preview</p>
       </div>
     );
   }
@@ -28,7 +28,7 @@ export function AppPreview({ screens, liveUrl }: { screens: Screen[]; liveUrl?: 
               <img src={screen.src} alt={screen.alt} className="aspect-[9/16] w-full object-cover object-top" />
             </div>
           </div>
-          <figcaption className="mt-3 text-center text-xs tracking-widest text-muted uppercase">{screen.label}</figcaption>
+          <figcaption className="mt-3 text-center text-[13px] font-medium text-muted">{screen.label}</figcaption>
         </figure>
       ))}
     </div>

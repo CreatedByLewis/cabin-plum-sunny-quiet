@@ -90,9 +90,9 @@ function NewcastlePage() {
   return (
     <main>
       <section className="mx-auto max-w-6xl px-5 pt-14 pb-12 sm:px-8 sm:pt-20">
-        <p className="text-xs tracking-widest text-muted uppercase">Newcastle upon Tyne · North East</p>
+        <p className="eyebrow">Newcastle upon Tyne · North East</p>
         <h1 className="mt-4 max-w-3xl font-display text-5xl leading-display font-medium text-ink sm:text-6xl">
-          Web Designer in <span className="italic text-signal">Newcastle.</span>
+          Web Designer in <span className="text-signal">Newcastle.</span>
         </h1>
         <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted">
           I’m Lewis, a web designer in the North East. I design and build websites for Newcastle businesses that
@@ -105,15 +105,15 @@ function NewcastlePage() {
             See packages and prices
           </ButtonLink>
         </div>
-        <dl className="mt-12 grid max-w-3xl grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-4">
+        <dl className="mt-12 grid max-w-3xl grid-cols-2 gap-2 sm:grid-cols-4">
           {[
             ["Based", "North East"],
             ["Meet", "In person or video"],
             ["From", formatGBP(packages[0].price)],
             ["Sites live", String(live.length)],
           ].map(([k, v]) => (
-            <div key={k} className="bg-card px-4 py-4">
-              <dt className="text-[10px] tracking-widest text-muted uppercase">{k}</dt>
+            <div key={k} className="rounded-2xl bg-card px-4 py-4">
+              <dt className="text-xs text-muted">{k}</dt>
               <dd className="mt-1 font-display text-xl text-ink">{v}</dd>
             </div>
           ))}
@@ -124,7 +124,7 @@ function NewcastlePage() {
         <section className="border-t border-line">
           <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:px-8 sm:py-20 lg:grid-cols-[1.1fr_1fr] lg:items-center">
             <div>
-              <p className="text-xs tracking-widest text-muted uppercase">Built in the North East</p>
+              <p className="eyebrow">Built in the North East</p>
               <h2 className="mt-3 font-display text-4xl text-ink sm:text-5xl">The Macro Kitchen</h2>
               <p className="mt-4 max-w-xl leading-relaxed text-muted">{mk.lede}</p>
               {review ? (
@@ -154,7 +154,7 @@ function NewcastlePage() {
                 , chef-cooked meal prep with local drops on Sunday and Wednesday and a nationwide box on Tuesday.
               </p>
             </div>
-            <Link to="/work/$slug" params={{ slug: mk.slug }} className="lift block overflow-hidden rounded-2xl border border-line">
+            <Link to="/work/$slug" params={{ slug: mk.slug }} className="lift block overflow-hidden rounded-2xl">
               <img src={mk.image} alt={mk.imageAlt} className="block h-auto w-full" loading="lazy" width={1440} height={900} />
             </Link>
           </div>

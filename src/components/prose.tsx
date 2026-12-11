@@ -74,8 +74,8 @@ export function Prose({ blocks }: { blocks: Block[] }) {
             );
           case "callout":
             return (
-              <aside key={i} className="rounded-2xl border border-line bg-card p-5 sm:p-6">
-                <p className="text-xs tracking-widest text-signal uppercase">{block.title}</p>
+              <aside key={i} className="rounded-2xl bg-card p-5 sm:p-6">
+                <p className="text-[13px] font-medium text-signal">{block.title}</p>
                 <p className="mt-2 text-base leading-relaxed text-ink">
                   <Inline text={block.text} />
                 </p>

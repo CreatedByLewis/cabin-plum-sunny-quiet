@@ -9,9 +9,6 @@ import { Pill } from "@/components/ui/pill";
 
 const PATH = "/technical-seo";
 
-const GRADIENT =
-  "bg-gradient-to-r from-[#8b7cf7] via-[#d46a9a] to-[#5ec4d8] bg-clip-text text-transparent";
-
 const reasons = [
   {
     title: "The fix goes in the code",
@@ -208,7 +205,7 @@ function TechnicalSeoPage() {
             <nav aria-label="Breadcrumb" className="rise flex items-center gap-2 text-xs">
               <Link
                 to="/"
-                className="rounded-full border border-line px-3 py-1.5 text-muted transition-colors hover:text-ink"
+                className="rounded-full bg-card px-3 py-1.5 text-muted transition-colors hover:text-ink"
               >
                 Home
               </Link>
@@ -224,7 +221,7 @@ function TechnicalSeoPage() {
               className="rise mt-8 font-display text-5xl leading-display font-medium text-ink sm:text-6xl xl:text-7xl"
               style={{ animationDelay: "120ms" }}
             >
-              Get your site found with <span className={`italic ${GRADIENT}`}>technical SEO.</span>
+              Get your site found with <span className="text-signal">technical SEO.</span>
             </h1>
             <p
               className="rise mt-6 max-w-xl text-lg leading-relaxed text-muted"
@@ -252,20 +249,20 @@ function TechnicalSeoPage() {
             <div>
               <p className="eyebrow">Under the bonnet</p>
               <h2 className="mt-3 font-display text-4xl leading-tight text-ink sm:text-5xl">
-                Faster, Clearer, <span className="italic text-signal">Easier to Find.</span>
+                Faster, Clearer, <span className="text-signal">Easier to Find.</span>
               </h2>
               <p className="mt-5 max-w-md leading-relaxed text-muted">
                 Most of what decides whether a page ranks is invisible to the people using it. I
                 look after all of it, so you can get on with running the business.
               </p>
             </div>
-            <ol className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2">
+            <ol className="grid gap-2 sm:grid-cols-2">
               {reasons.map((r, i) => (
                 <li
                   key={r.title}
-                  className="group bg-paper p-6 transition-colors duration-300 hover:bg-card sm:p-7"
+                  className="rounded-2xl bg-card p-6 sm:p-7"
                 >
-                  <p className={`font-display text-3xl ${GRADIENT}`}>
+                  <p className="font-display text-3xl text-signal">
                     {String(i + 1).padStart(2, "0")}
                   </p>
                   <h3 className="mt-4 font-medium text-ink">{r.title}</h3>
@@ -287,7 +284,7 @@ function TechnicalSeoPage() {
               href={TRUSTPILOT_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="lift inline-flex flex-col gap-3 self-start rounded-2xl border border-line bg-card px-7 py-6"
+              className="lift inline-flex flex-col gap-3 self-start rounded-2xl bg-card px-7 py-6"
             >
               <TrustpilotMark className="text-lg" />
               <Stars rating={5} size={22} />
@@ -311,7 +308,7 @@ function TechnicalSeoPage() {
 
       {/* Band */}
       <section className="px-5 sm:px-8">
-        <div className="relative mx-auto max-w-6xl overflow-hidden rounded-3xl border border-line bg-card px-6 py-14 sm:px-14 sm:py-20">
+        <div className="relative mx-auto max-w-6xl overflow-hidden rounded-3xl bg-card px-6 py-14 sm:px-14 sm:py-20">
           <div
             aria-hidden
             className="pointer-events-none absolute -right-32 -bottom-40 size-[30rem] rounded-full bg-[radial-gradient(closest-side,rgba(212,106,154,0.28),transparent)] blur-2xl"
@@ -324,7 +321,7 @@ function TechnicalSeoPage() {
             <h2 className="font-display text-5xl leading-[0.98] text-ink sm:text-7xl">
               From hidden
               <br />
-              to <span className={`italic ${GRADIENT}`}>found.</span>
+              to <span className="text-signal">found.</span>
             </h2>
             <div>
               <p className="max-w-md leading-relaxed text-muted">
@@ -344,11 +341,11 @@ function TechnicalSeoPage() {
         <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
           <p className="eyebrow">Why work with me</p>
           <h2 className="mt-3 max-w-2xl font-display text-4xl leading-tight text-ink sm:text-5xl">
-            Built Properly, <span className="italic text-signal">Not Just Ticked Off.</span>
+            Built Properly, <span className="text-signal">Not Just Ticked Off.</span>
           </h2>
           <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {why.map((w) => (
-              <li key={w.title} className="lift rounded-2xl border border-line bg-card p-6">
+              <li key={w.title} className="lift rounded-2xl bg-card p-6">
                 <span className="grid size-10 place-items-center rounded-full bg-signal/15 text-signal">
                   <Check className="size-5" aria-hidden />
                 </span>
@@ -357,7 +354,7 @@ function TechnicalSeoPage() {
               </li>
             ))}
           </ul>
-          <div className="mt-10 flex flex-col gap-4 rounded-2xl border border-line p-6 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+          <div className="mt-10 flex flex-col gap-4 rounded-2xl bg-card p-6 sm:flex-row sm:items-center sm:justify-between sm:px-8">
             <p className="font-display text-2xl text-ink">
               Better rankings start with a quick look.
             </p>
@@ -399,7 +396,7 @@ function TechnicalSeoPage() {
         <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
           <h2 className="font-display text-3xl text-ink sm:text-4xl">More Ways to Grow</h2>
           <div className="mt-8 grid gap-4 md:grid-cols-2">
-            <Link to="/packages" className="lift group rounded-2xl border border-line bg-card p-7">
+            <Link to="/packages" className="lift group rounded-2xl bg-card p-7">
               <p className="flex items-center justify-between font-display text-2xl text-ink">
                 A New Website
                 <ArrowUpRight
@@ -412,7 +409,7 @@ function TechnicalSeoPage() {
                 or a custom build.
               </p>
             </Link>
-            <Link to="/blog" className="lift group rounded-2xl border border-line bg-card p-7">
+            <Link to="/blog" className="lift group rounded-2xl bg-card p-7">
               <p className="flex items-center justify-between font-display text-2xl text-ink">
                 The Blog
                 <ArrowUpRight
@@ -467,7 +464,7 @@ function ServiceSlider() {
           <div>
             <p className="eyebrow">What I check</p>
             <h2 className="mt-3 font-display text-4xl leading-tight text-ink sm:text-5xl">
-              The Groundwork <span className="italic text-signal">Behind Every Ranking.</span>
+              The Groundwork <span className="text-signal">Behind Every Ranking.</span>
             </h2>
           </div>
           <div className="flex gap-2">
@@ -500,7 +497,7 @@ function ServiceSlider() {
         {services.map((s, i) => (
           <li
             key={s.title}
-            className="group relative flex w-[85vw] max-w-[24rem] shrink-0 snap-start flex-col overflow-hidden rounded-2xl border border-line bg-card p-7 transition-colors duration-300 hover:border-signal/50"
+            className="group relative flex w-[85vw] max-w-[24rem] shrink-0 snap-start flex-col overflow-hidden rounded-2xl bg-card p-7"
           >
             <span
               aria-hidden
@@ -544,7 +541,7 @@ function HeroVisual() {
         style={{ animationDelay: "150ms" }}
       >
         <img
-          src="/work/macro-kitchen.jpg"
+          src="/work/macro-kitchen.webp"
           alt=""
           className="size-full object-cover object-[30%_0%]"
         />

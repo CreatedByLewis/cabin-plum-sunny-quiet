@@ -68,7 +68,7 @@ function Article() {
         </div>
         {post.sources.length > 0 && (
           <section className="mt-14 border-t border-line pt-6">
-            <h2 className="text-xs tracking-widest text-muted uppercase">Sources</h2>
+            <h2 className="text-[13px] font-medium text-muted">Sources</h2>
             <ul className="mt-3 space-y-2 text-sm">
               {post.sources.map((source) => (
                 <li key={source.url}>

@@ -116,7 +116,7 @@ const rights: Block[] = [
 function PrivacyPage() {
   return (
     <main className="mx-auto max-w-2xl px-5 py-12 sm:px-8 sm:py-16">
-      <p className="text-xs tracking-widest text-muted uppercase">Privacy</p>
+      <p className="eyebrow">Privacy</p>
       <h1 className="mt-4 font-display text-5xl leading-display font-medium text-ink sm:text-6xl">
         Privacy and cookies
       </h1>

@@ -127,7 +127,7 @@ function JKitchenDemo({ accent }: { accent: string }) {
             <p className="font-display text-2xl leading-none text-ink tabular-nums">
               {units ? String(unit.v).padStart(2, "0") : "––"}
             </p>
-            <p className="mt-1 text-[10px] tracking-widest text-muted uppercase">{unit.l}</p>
+            <p className="mt-1 text-xs text-muted">{unit.l}</p>
           </div>
         ))}
       </div>

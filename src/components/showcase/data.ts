@@ -36,7 +36,7 @@ export const showcase: Record<string, ShowcaseEntry> = {
       { feature: 3, x: 50, y: 65.8 },
       { feature: 4, x: 88, y: 7 },
     ],
-    phone: [{ src: "/work/jkitchen-mobile.jpg", label: "Home", alt: "JKitchen Cooks on a phone, with Order Here and the delivery days." }],
+    phone: [{ src: "/work/jkitchen-mobile.webp", label: "Home", alt: "JKitchen Cooks on a phone, with Order Here and the delivery days." }],
   },
   "the-farmers-box": {
     accent: "#9cbf7a",
@@ -48,7 +48,7 @@ export const showcase: Record<string, ShowcaseEntry> = {
       { feature: 3, x: 39, y: 3.4 },
       { feature: 4, x: 63, y: 87.6 },
     ],
-    phone: [{ src: "/work/farmers-box-mobile.jpg", label: "Farm shop", alt: "The Farmers Box farm shop on a phone: check your delivery day, then pick from the organic boxes." }],
+    phone: [{ src: "/work/farmers-box-mobile.webp", label: "Farm shop", alt: "The Farmers Box farm shop on a phone: check your delivery day, then pick from the organic boxes." }],
     phoneScrolls: true,
   },
   "real-food-delivered": {
@@ -62,8 +62,8 @@ export const showcase: Record<string, ShowcaseEntry> = {
     ],
     phoneFeature: 4,
     phone: [
-      { src: "/work/real-food-mobile.jpg", label: "Home", alt: "Real Food Delivered on a phone: Real food. To your door., with Build Your Box and Set Calorie Plan above a strip of this week’s dishes." },
-      { src: "/work/real-food-ways-mobile.jpg", label: "Two ways to order", alt: "Real Food Delivered on a phone: Two ways to eat. Same kitchen., with the Build Your Box card and a sticky Build Your Box and Calorie Plan bar." },
+      { src: "/work/real-food-mobile.webp", label: "Home", alt: "Real Food Delivered on a phone: Real food. To your door., with Build Your Box and Set Calorie Plan above a strip of this week’s dishes." },
+      { src: "/work/real-food-ways-mobile.webp", label: "Two ways to order", alt: "Real Food Delivered on a phone: Two ways to eat. Same kitchen., with the Build Your Box card and a sticky Build Your Box and Calorie Plan bar." },
     ],
   },
   "the-macro-kitchen": {
@@ -78,10 +78,10 @@ export const showcase: Record<string, ShowcaseEntry> = {
     phoneFeature: 3,
     phoneFeatureScreen: 3,
     phone: [
-      { src: "/work/macro-kitchen-mobile.jpg", label: "Home", alt: "The Macro Kitchen on a phone: The Week, Already Cooked, with Build Your Plan and Browse The Menu." },
-      { src: "/work/macro-kitchen-plan-mobile.jpg", label: "Build your plan", alt: "The Macro Kitchen Build Your Plan page on a phone, with the countdown to Wednesday’s delivery and who’s eating." },
-      { src: "/work/macro-kitchen-menu-mobile.jpg", label: "Menu", alt: "The Macro Kitchen menu on a phone: ten mains and five breakfasts, with a 30g+ protein filter." },
-      { src: "/work/macro-kitchen-week-mobile.jpg", label: "Meals per week", alt: "The Macro Kitchen plan builder on a phone: 5, 7, 10 or 14 meals a week, from £40." },
+      { src: "/work/macro-kitchen-mobile.webp", label: "Home", alt: "The Macro Kitchen on a phone: The Week, Already Cooked, with Build Your Plan and Browse The Menu." },
+      { src: "/work/macro-kitchen-plan-mobile.webp", label: "Build your plan", alt: "The Macro Kitchen Build Your Plan page on a phone, with the countdown to Wednesday’s delivery and who’s eating." },
+      { src: "/work/macro-kitchen-menu-mobile.webp", label: "Menu", alt: "The Macro Kitchen menu on a phone: ten mains and five breakfasts, with a 30g+ protein filter." },
+      { src: "/work/macro-kitchen-week-mobile.webp", label: "Meals per week", alt: "The Macro Kitchen plan builder on a phone: 5, 7, 10 or 14 meals a week, from £40." },
     ],
   },
   zanapoli: {
@@ -94,11 +94,11 @@ export const showcase: Record<string, ShowcaseEntry> = {
     ],
     phoneFeature: 1,
     phone: [
-      { src: "/work/zanapoli-mobile.jpg", label: "Home", alt: "ZaNapoli on a phone: Wood-fired Napoletana, properly., with Book a table, Order collection and See the menu." },
-      { src: "/work/zanapoli-story-mobile.jpg", label: "Story", alt: "ZaNapoli’s story on a phone: Dough that’s had time. A fire that doesn’t wait." },
-      { src: "/work/zanapoli-menu-mobile.jpg", label: "Menu", alt: "The ZaNapoli menu on a phone: Fire, flour and patience, with red base pizzas and their prices." },
-      { src: "/work/zanapoli-reviews-mobile.jpg", label: "Reviews", alt: "ZaNapoli reviews on a phone: Words from the table, with Google reviews." },
-      { src: "/work/zanapoli-visit-mobile.jpg", label: "Visit", alt: "Visiting ZaNapoli on a phone: Two ovens. One recipe., with Low Fell open now and a sticky Book, Call, Directions bar." },
+      { src: "/work/zanapoli-mobile.webp", label: "Home", alt: "ZaNapoli on a phone: Wood-fired Napoletana, properly., with Book a table, Order collection and See the menu." },
+      { src: "/work/zanapoli-story-mobile.webp", label: "Story", alt: "ZaNapoli’s story on a phone: Dough that’s had time. A fire that doesn’t wait." },
+      { src: "/work/zanapoli-menu-mobile.webp", label: "Menu", alt: "The ZaNapoli menu on a phone: Fire, flour and patience, with red base pizzas and their prices." },
+      { src: "/work/zanapoli-reviews-mobile.webp", label: "Reviews", alt: "ZaNapoli reviews on a phone: Words from the table, with Google reviews." },
+      { src: "/work/zanapoli-visit-mobile.webp", label: "Visit", alt: "Visiting ZaNapoli on a phone: Two ovens. One recipe., with Low Fell open now and a sticky Book, Call, Directions bar." },
     ],
   },
   tayu: {
@@ -111,11 +111,11 @@ export const showcase: Record<string, ShowcaseEntry> = {
       { feature: 3, x: 53.6, y: 8.1 },
     ],
     phone: [
-      { src: "/work/tayu-mobile.jpg", label: "Home", alt: "Tayu on a phone: Come for the food. Stay for the whole thing., with Order and Book a table pinned to the bottom." },
-      { src: "/work/tayu-ways-mobile.jpg", label: "Four ways", alt: "Four ways to Tayu on a phone: Book a table, Order collection, Delivery and Gift cards." },
-      { src: "/work/tayu-offers-mobile.jpg", label: "Offers", alt: "Tayu offers on a phone: Happi Awa, starter, main and drink for £19." },
-      { src: "/work/tayu-menu-mobile.jpg", label: "Menu", alt: "The Tayu menu on a phone: Pick your plates, with spicy, peanut and nut dishes marked." },
-      { src: "/work/tayu-reviews-mobile.jpg", label: "Reviews", alt: "Tayu reviews on a phone: 4.8 on Google, 4.4 on Tripadvisor and 4.7 from DishCult diners." },
+      { src: "/work/tayu-mobile.webp", label: "Home", alt: "Tayu on a phone: Come for the food. Stay for the whole thing., with Order and Book a table pinned to the bottom." },
+      { src: "/work/tayu-ways-mobile.webp", label: "Four ways", alt: "Four ways to Tayu on a phone: Book a table, Order collection, Delivery and Gift cards." },
+      { src: "/work/tayu-offers-mobile.webp", label: "Offers", alt: "Tayu offers on a phone: Happi Awa, starter, main and drink for £19." },
+      { src: "/work/tayu-menu-mobile.webp", label: "Menu", alt: "The Tayu menu on a phone: Pick your plates, with spicy, peanut and nut dishes marked." },
+      { src: "/work/tayu-reviews-mobile.webp", label: "Reviews", alt: "Tayu reviews on a phone: 4.8 on Google, 4.4 on Tripadvisor and 4.7 from DishCult diners." },
     ],
   },
 

@@ -21,7 +21,7 @@ export function BoxSavings() {
           <div>
             <p className="eyebrow">Build-a-box</p>
             <h2 className="mt-3 font-display text-4xl text-ink sm:text-5xl">
-              Keep the <span className="italic text-signal">App Fee.</span>
+              Keep the <span className="text-signal">App Fee.</span>
             </h2>
             <p className="mt-4 max-w-md leading-relaxed text-muted">
               Most meal prep stores run their build-a-box through a Shopify app with a monthly bill. Mine is built
@@ -39,7 +39,7 @@ export function BoxSavings() {
             </ul>
           </div>
 
-          <div className="relative overflow-hidden rounded-3xl border border-line bg-card p-6 sm:p-9">
+          <div className="relative overflow-hidden rounded-3xl bg-card p-6 sm:p-9">
             <div
               aria-hidden
               className="pointer-events-none absolute -top-24 -right-20 size-72 rounded-full bg-signal/15 blur-3xl"

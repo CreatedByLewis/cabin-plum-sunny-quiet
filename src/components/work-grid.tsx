@@ -28,7 +28,7 @@ const FEATURED = ["zanapoli", "tayu", "the-macro-kitchen", "the-farmers-box"];
 const featured = FEATURED.map((slug) => projects.find((p) => p.slug === slug)).filter(
   (p): p is Project => Boolean(p),
 );
-const shot = (slug: string, name: string | number) => `/work/sections/${slug}-${name}.jpg`;
+const shot = (slug: string, name: string | number) => `/work/sections/${slug}-${name}.webp`;
 
 export function WorkGrid() {
   return (

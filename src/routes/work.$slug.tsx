@@ -19,7 +19,8 @@ function caseStudySchema(project: Project) {
       name: `${project.name} website`,
       headline: project.lede,
       abstract: project.summary,
-      image: `${SITE_URL}${project.image}`,
+      // Social cards stay JPG: not every app that shows a link preview reads WebP
+      image: `${SITE_URL}${project.image.replace(/\.webp$/, ".jpg")}`,
       creator: { "@id": BUSINESS_ID },
       dateCreated: project.year,
       genre: "Website design and build",
@@ -66,15 +67,15 @@ function CaseStudy() {
         </h1>
         <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted">{project.lede}</p>
 
-        <dl className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-4">
+        <dl className="mt-10 grid grid-cols-2 gap-2 sm:grid-cols-4">
           {[
             ["Role", project.role],
             ["Year", project.year],
             ["Focus", project.focus],
             ["Live", project.status === "in-progress" ? project.soonLabel ?? "In the works" : project.urlLabel],
           ].map(([label, value]) => (
-            <div key={label} className="bg-paper px-4 py-4 sm:px-5">
-              <dt className="text-xs tracking-widest text-muted uppercase">{label}</dt>
+            <div key={label} className="rounded-2xl bg-card px-4 py-4 sm:px-5">
+              <dt className="text-[13px] font-medium text-muted">{label}</dt>
               <dd className="mt-1 text-sm text-ink">{value}</dd>
             </div>
           ))}
@@ -91,18 +92,18 @@ function CaseStudy() {
           ) : null}
         </div>
 
-        <blockquote className="mt-12 max-w-3xl font-display text-3xl leading-snug text-ink italic sm:text-4xl">
+        <blockquote className="mt-12 max-w-3xl font-display text-3xl leading-snug text-ink sm:text-4xl">
           “{project.quote}”
         </blockquote>
 
         <div className="mt-12 max-w-2xl">
-          <h2 className="text-xs tracking-widest text-muted uppercase">What Changed</h2>
+          <h2 className="text-[13px] font-medium text-muted">What Changed</h2>
           <p className="mt-4 text-lg leading-relaxed text-ink">{project.result}</p>
         </div>
 
         <div className={`mt-12 grid gap-12 ${showcase[project.slug] ? "" : "lg:grid-cols-2"}`}>
           <div className={showcase[project.slug] ? "max-w-2xl" : undefined}>
-            <h2 className="text-xs tracking-widest text-muted uppercase">The Problem</h2>
+            <h2 className="text-[13px] font-medium text-muted">The Problem</h2>
             <div className="mt-4 space-y-4">
               {project.brief.map((paragraph) => (
                 <p key={paragraph} className="leading-relaxed text-ink">
@@ -112,7 +113,7 @@ function CaseStudy() {
             </div>
           </div>
           <div className={showcase[project.slug] ? "hidden" : undefined}>
-            <h2 className="text-xs tracking-widest text-muted uppercase">What I Built</h2>
+            <h2 className="text-[13px] font-medium text-muted">What I Built</h2>
             <ul className="mt-4 divide-y divide-line border-y border-line">
               {project.built.map((item) => (
                 <li key={item.title} className="py-4">
@@ -127,7 +128,7 @@ function CaseStudy() {
         <dl className="mt-12 grid grid-cols-2 gap-6 border-t border-line pt-8 sm:grid-cols-4">
           {project.specs.map((spec) => (
             <div key={spec.label}>
-              <dt className="text-xs tracking-widest text-muted uppercase">{spec.label}</dt>
+              <dt className="text-[13px] font-medium text-muted">{spec.label}</dt>
               <dd className="mt-2 text-sm text-ink">{spec.value}</dd>
             </div>
           ))}
@@ -155,7 +156,7 @@ function CaseStudy() {
       >
         <div className="group mx-auto flex max-w-6xl items-center justify-between gap-6 px-5 py-10 sm:px-8">
           <div>
-            <p className="text-xs tracking-widest text-muted uppercase">Next case study</p>
+            <p className="text-[13px] font-medium text-muted">Next case study</p>
             <p className="mt-2 flex items-center gap-3 font-display text-3xl text-ink sm:text-5xl">
               {next.name}
               <ArrowUpRight className="size-6 text-muted transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-ink" aria-hidden />

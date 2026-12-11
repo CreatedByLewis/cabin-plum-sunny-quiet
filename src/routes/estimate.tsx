@@ -130,8 +130,8 @@ function EstimatePage() {
     const first = placed.name.split(" ")[0];
     return (
       <main className="mx-auto max-w-3xl px-5 py-14 sm:px-8 sm:py-20">
-        <article className="rounded-xl border border-line bg-card p-6 sm:p-8">
-          <p className="text-xs tracking-widest text-muted uppercase">Estimate received</p>
+        <article className="rounded-2xl bg-card p-6 sm:p-8">
+          <p className="text-[13px] font-medium text-muted">Estimate received</p>
           <h1 className="mt-3 font-display text-4xl text-ink sm:text-5xl">Thanks, {first}.</h1>
           <p className="mt-4 max-w-lg leading-relaxed text-muted">
             {placed.business} looks like a fit for {estimate.pkg.name}, from {formatGBP(placed.build)}. A
@@ -172,7 +172,7 @@ function EstimatePage() {
 
   return (
     <main className="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16">
-      <p className="text-xs tracking-widest text-muted uppercase">Estimate</p>
+      <p className="eyebrow">Estimate</p>
       <h1 className="mt-3 max-w-2xl font-display text-5xl leading-display font-medium text-ink sm:text-6xl">
         What would it cost?
       </h1>
@@ -214,8 +214,8 @@ function EstimatePage() {
       </div>
 
       {estimate ? (
-        <div className="mt-6 rounded-xl border border-line bg-card px-4 py-3 lg:hidden" aria-live="polite">
-          <p className="text-xs tracking-widest text-muted uppercase">Matched</p>
+        <div className="mt-6 rounded-2xl bg-card px-4 py-3 lg:hidden" aria-live="polite">
+          <p className="text-[13px] font-medium text-muted">Matched</p>
           <p className="mt-1 flex items-baseline justify-between gap-4">
             <span className="font-display text-2xl text-ink">{estimate.pkg.name}</span>
             <span className="font-display text-2xl text-ink tabular-nums">{formatGBP(estimate.build)}</span>
@@ -445,8 +445,8 @@ function EstimatePage() {
           ) : null}
         </div>
 
-        <aside className="hidden rounded-xl border border-line bg-card p-5 lg:sticky lg:top-24 lg:block" aria-live="polite">
-          <h2 className="text-xs tracking-widest text-muted uppercase">Matched package</h2>
+        <aside className="hidden rounded-2xl bg-card p-5 lg:sticky lg:top-24 lg:block" aria-live="polite">
+          <h2 className="text-[13px] font-medium text-muted">Matched package</h2>
           {estimate ? (
             <>
               <p className="mt-3 font-display text-3xl text-ink">{estimate.pkg.name}</p>
@@ -492,7 +492,7 @@ function Question({
 }) {
   return (
     <section>
-      <p className="text-xs tracking-widest text-muted uppercase">{kicker}</p>
+      <p className="text-[13px] font-medium text-muted">{kicker}</p>
       <h2 className="mt-3 font-display text-4xl text-ink sm:text-5xl">{title}</h2>
       <p className="mt-3 max-w-lg text-muted">{hint}</p>
       <div className="mt-8">{children}</div>

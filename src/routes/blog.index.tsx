@@ -52,7 +52,7 @@ function Blog() {
                 className="group grid gap-4 py-8 sm:grid-cols-[1fr_auto] sm:items-end sm:gap-10 sm:py-10"
               >
                 <div>
-                  <p className="text-xs tracking-widest text-muted uppercase">
+                  <p className="text-[13px] font-medium text-muted">
                     {formatPostDate(post.published)} · {post.readingMinutes} min read
                   </p>
                   <h2 className="mt-3 max-w-3xl font-display text-3xl leading-display font-medium text-ink transition-colors group-hover:text-signal sm:text-4xl">

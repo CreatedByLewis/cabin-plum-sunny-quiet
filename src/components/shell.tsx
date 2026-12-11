@@ -171,29 +171,18 @@ function ClosingCta() {
   )
     return null;
   return (
-    <section className="border-t border-line">
-      <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
-        <div className="relative overflow-hidden rounded-3xl border border-line bg-card px-6 py-12 text-center sm:px-12 sm:py-16">
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-0"
-            style={{
-              background:
-                "radial-gradient(50% 80% at 20% 0%, color-mix(in srgb, var(--color-signal) 28%, transparent), transparent 70%), radial-gradient(40% 70% at 85% 100%, rgb(212 106 154 / 0.16), transparent 70%)",
-            }}
-          />
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-0 opacity-[0.15] [background-image:linear-gradient(var(--color-line)_1px,transparent_1px),linear-gradient(90deg,var(--color-line)_1px,transparent_1px)] [background-size:44px_44px] [mask-image:radial-gradient(60%_60%_at_50%_50%,#000,transparent)]"
-          />
-          <p className="eyebrow relative">Got something to sell?</p>
-          <h2 className="relative mx-auto mt-4 max-w-2xl font-display text-4xl leading-[1.05] text-ink sm:text-6xl">
-            Let’s build the site that takes the <span className="italic text-signal">order</span>.
+    <section>
+      {/* One flat violet panel, the hero's colour, in the same frame as the home page panels */}
+      <div className="mx-auto max-w-[88rem] px-2 py-10 sm:px-3 sm:py-14">
+        <div className="rounded-[28px] bg-[#3a3272] px-6 py-14 text-center sm:rounded-[36px] sm:px-12 sm:py-20">
+          <p className="text-[13px] font-medium text-white/70">Got something to sell?</p>
+          <h2 className="mx-auto mt-4 max-w-2xl font-display text-4xl leading-[1.05] text-white sm:text-6xl">
+            Let’s build the site that takes the order.
           </h2>
-          <p className="relative mx-auto mt-5 max-w-md text-muted">
+          <p className="mx-auto mt-5 max-w-md text-white/75">
             A free call, in person or on video. Nothing to pay, and no deposit until you’re sure.
           </p>
-          <div className="relative mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Pill asChild tone="light">
               <Link to="/book">Book a call</Link>
             </Pill>
@@ -291,13 +280,13 @@ function Footer() {
         </div>
         {footerGroups.map((group) => (
           <nav key={group.title} aria-label={group.title}>
-            <p className="text-xs tracking-widest text-muted uppercase">{group.title}</p>
+            <p className="text-[13px] font-medium text-muted">{group.title}</p>
             <ul className="mt-4 grid gap-1">
               {group.links.map((link) => (
                 <li key={link.to}>
                   <Link
                     to={link.to}
-                    className="inline-flex min-h-9 items-center text-sm text-ink/85 transition-colors hover:text-signal"
+                    className="inline-flex min-h-11 items-center text-sm text-ink/85 transition-colors hover:text-signal"
                   >
                     {link.label}
                   </Link>
@@ -307,7 +296,7 @@ function Footer() {
           </nav>
         ))}
         <div className="col-span-2 md:col-span-1">
-          <p className="text-xs tracking-widest text-muted uppercase">Contact</p>
+          <p className="text-[13px] font-medium text-muted">Contact</p>
           <ul className="mt-4 grid gap-1 text-sm">
             <li>
               <a
@@ -359,7 +348,7 @@ function Footer() {
       <div className="border-t border-line">
         <div className="mx-auto flex max-w-6xl flex-col gap-8 px-5 py-8 sm:px-8 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="text-xs tracking-widest text-muted uppercase">Pay with</p>
+            <p className="text-[13px] font-medium text-muted">Pay with</p>
             <ul
               className="mt-4 flex flex-nowrap items-center gap-x-4 sm:gap-x-6"
               aria-label="Payment methods"
@@ -397,7 +386,7 @@ function TrustpilotBadge() {
   const allFive = testimonials.every((t) => t.rating === 5);
   return (
     <div>
-      <p className="text-xs tracking-widest text-muted uppercase">Reviewed on</p>
+      <p className="text-[13px] font-medium text-muted">Reviewed on</p>
       <a
         href={TRUSTPILOT_URL}
         target="_blank"

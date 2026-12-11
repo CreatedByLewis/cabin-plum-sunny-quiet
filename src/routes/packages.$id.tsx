@@ -55,7 +55,7 @@ function PackagePage() {
         <Link to="/packages" className="inline-flex min-h-11 items-center text-sm text-muted hover:text-ink">
           All packages
         </Link>
-        <p className="mt-6 text-xs tracking-widest text-muted uppercase">{pkg.time}</p>
+        <p className="mt-6 text-[13px] font-medium text-muted">{pkg.time}</p>
         <h1 className="mt-3 max-w-4xl font-display text-5xl leading-display font-medium text-ink sm:text-6xl">
           {pkg.name}
         </h1>
@@ -79,7 +79,7 @@ function PackagePage() {
           ))}
         </div>
 
-        <h2 className="mt-12 text-xs tracking-widest text-muted uppercase">What’s Included</h2>
+        <h2 className="mt-12 text-[13px] font-medium text-muted">What’s Included</h2>
         <ul className="mt-4 max-w-2xl divide-y divide-line border-y border-line">
           {pkg.includes.map((item) => (
             <li key={item} className="flex gap-3 py-4 text-base leading-snug text-ink">
@@ -101,7 +101,7 @@ function PackagePage() {
 
       <section className="border-t border-line">
         <div className="mx-auto max-w-6xl px-5 py-10 sm:px-8">
-          <p className="text-xs tracking-widest text-muted uppercase">The other packages</p>
+          <p className="text-[13px] font-medium text-muted">The other packages</p>
           <ul className="mt-4 divide-y divide-line border-y border-line">
             {others.map((item) => (
               <li key={item.id}>

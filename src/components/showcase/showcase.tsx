@@ -263,7 +263,7 @@ export function Showcase() {
           </button>
 
           <div id="work-more" className={cn(!more && "max-sm:hidden")}>
-          <p className="mt-7 flex items-center gap-2 text-xs tracking-widest text-muted uppercase">
+          <p className="mt-7 flex items-center gap-2 text-[13px] font-medium text-muted">
             <MousePointerClick className="size-3.5" aria-hidden /> What’s built in
           </p>
           <ol className="mt-3 divide-y divide-line border-y border-line">
@@ -407,12 +407,12 @@ export function Showcase() {
       >
         {project.specs.map((spec) => (
           <div key={spec.label} className="bg-paper px-5 py-4">
-            <p className="text-[10px] tracking-widest text-muted uppercase">{spec.label}</p>
+            <p className="text-xs text-muted">{spec.label}</p>
             <p className="mt-1.5 text-sm font-medium text-ink">{spec.value}</p>
           </div>
         ))}
         <div className="col-span-2 bg-paper px-5 py-4 lg:col-span-1">
-          <p className="text-[10px] tracking-widest text-muted uppercase">Palette</p>
+          <p className="text-xs text-muted">Palette</p>
           <ul className="mt-2 flex gap-1.5" aria-label={`${project.name} colours`}>
             {entry.colours.map((colour) => (
               <li
@@ -1013,7 +1013,7 @@ function DesktopPicker({
                 )}
               >
                 <img
-                  src={`/work/thumbs/${p.slug}.jpg`}
+                  src={`/work/thumbs/${p.slug}.webp`}
                   alt=""
                   loading="lazy"
                   className={cn(

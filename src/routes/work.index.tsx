@@ -33,7 +33,7 @@ const decks: Record<
   { stack: string; headline: string; points: string[]; colours: string[] }
 > = {
   "real-food-delivered": {
-    stack: "/work/rfd-stack.jpg",
+    stack: "/work/rfd-stack.webp",
     headline: "Two ways to order from the same kitchen.",
     points: [
       "Build a box, or pick a calorie plan",
@@ -43,7 +43,7 @@ const decks: Record<
     colours: ["#1b1b1b", "#f4efe6", "#c45c26", "#f7f3ec"],
   },
   "jkitchen-cooks": {
-    stack: "/work/jk-stack.jpg",
+    stack: "/work/jk-stack.webp",
     headline: "A Sunday menu, ordered before Friday at five.",
     points: [
       "This week’s plates, with calories",
@@ -53,7 +53,7 @@ const decks: Record<
     colours: ["#2a241c", "#efe6d6", "#8a6a3b", "#f7f1e6"],
   },
   "the-farmers-box": {
-    stack: "/work/fb-stack.jpg",
+    stack: "/work/fb-stack.webp",
     headline: "A farm box, ordered on the site.",
     points: [
       "Four sizes, contents follow the harvest",
@@ -63,13 +63,13 @@ const decks: Record<
     colours: ["#1f3a2a", "#f3efe4", "#6b8f4e", "#e7d7a8"],
   },
   "the-macro-kitchen": {
-    stack: "/work/mk-stack.jpg",
+    stack: "/work/mk-stack.webp",
     headline: "The whole week, ordered in one go.",
     points: ["A new menu every week", "Macros on every dish", "Wednesday and Saturday drops"],
     colours: ["#24301c", "#5a6840", "#f4efe6", "#d8bf86"],
   },
   zanapoli: {
-    stack: "/work/zn-stack.jpg",
+    stack: "/work/zn-stack.webp",
     headline: "Two pizza restaurants, one page.",
     points: [
       "Low Fell, with Monkseaton opening soon",
@@ -79,7 +79,7 @@ const decks: Record<
     colours: ["#11212d", "#1e3a5c", "#eef0f0", "#c4623a"],
   },
   tayu: {
-    stack: "/work/tayu-stack.jpg",
+    stack: "/work/tayu-stack.webp",
     headline: "Four ways in, one tap each.",
     points: [
       "Book, collect, delivery or a gift card",
@@ -109,7 +109,7 @@ function Work() {
           <section key={project.slug} className="border-t border-line">
             <div className="mx-auto grid max-w-6xl items-center gap-8 px-5 py-12 sm:px-8 sm:py-16 lg:grid-cols-[0.9fr_1.2fr]">
               <div>
-                <p className="flex items-center gap-3 text-xs tracking-widest text-signal uppercase">
+                <p className="flex items-center gap-3 text-[13px] font-medium text-signal">
                   <span className="font-display text-muted">{project.index}</span>
                   {project.name}
                 </p>
@@ -178,7 +178,7 @@ function Work() {
                   {deck.colours.map((colour) => (
                     <li
                       key={colour}
-                      className="inline-flex items-center gap-2 rounded-full border border-line bg-card py-1 pr-1 pl-1 text-[11px] sm:pr-3 text-muted uppercase tabular-nums"
+                      className="inline-flex items-center gap-2 rounded-full bg-card py-1 pr-1 pl-1 text-xs sm:pr-3 text-muted uppercase tabular-nums"
                     >
                       <span
                         className="size-5 rounded-full border border-line"

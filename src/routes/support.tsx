@@ -128,7 +128,7 @@ function SupportPage() {
   if (sentRef !== null) {
     return (
       <main className="mx-auto max-w-2xl px-5 py-12 sm:px-8 sm:py-16">
-        <p className="text-xs tracking-widest text-muted uppercase">Theme support</p>
+        <p className="eyebrow">Theme support</p>
         <h1 className="mt-4 font-display text-5xl leading-display font-medium text-ink sm:text-6xl">
           Request received.
         </h1>
@@ -161,7 +161,7 @@ function SupportPage() {
 
   return (
     <main className="mx-auto max-w-2xl px-5 py-12 sm:px-8 sm:py-16">
-      <p className="text-xs tracking-widest text-muted uppercase">Theme support</p>
+      <p className="eyebrow">Theme support</p>
       <h1 className="mt-4 font-display text-5xl leading-display font-medium text-ink sm:text-6xl">
         How Can I Help?
       </h1>

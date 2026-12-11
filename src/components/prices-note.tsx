@@ -37,7 +37,7 @@ export function PricesNote({ bare = false }: { bare?: boolean }) {
     <form
       onSubmit={onSubmit}
       noValidate
-      className={cn("relative", bare ? "" : "mt-4 rounded-xl border border-line bg-card p-5 sm:p-6")}
+      className={cn("relative", bare ? "" : "mt-4 rounded-xl bg-card p-5 sm:p-6")}
     >
       <p className="font-medium text-ink">Not ready to book?</p>
       <p className="mt-1 max-w-lg text-sm leading-relaxed text-muted">
