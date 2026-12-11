@@ -41,7 +41,11 @@ export function HeroGradient() {
       <div className="absolute inset-0 bg-[radial-gradient(120%_90%_at_30%_20%,#7a45c9_0%,#4b2c86_45%,#231a3c_85%)]" />
       {ready ? (
         <Suspense fallback={null}>
-          <div className="hero-gradient-in absolute inset-0">
+          {/* A phone is tall and narrow, so the camera would only see a thin slice of the gradient
+                and it reads as one flat colour. There the gradient is drawn two and a half screens wide (the
+                same framing as a desktop) and squeezed back to the screen's width, so its light and
+                dark bands are all in view. */}
+          <div className="hero-gradient-in absolute inset-y-0 left-0 w-full max-md:w-[250%] max-md:origin-left max-md:scale-x-[0.4]">
             <Canvas animate={animate} />
           </div>
         </Suspense>
