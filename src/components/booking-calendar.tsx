@@ -115,7 +115,7 @@ export function BookingCalendar() {
         <span className="grid size-12 place-items-center rounded-full bg-signal text-white">
           <Check className="size-6" aria-hidden />
         </span>
-        <h2 className="mt-6 font-headline text-3xl font-medium tracking-tight text-white sm:text-4xl">Your call is booked</h2>
+        <h2 className="mt-6 font-headline text-3xl font-medium tracking-tight text-white sm:text-4xl">Your Call Is Booked</h2>
         <p className="mt-3 font-headline text-xl text-white">{done.when}, UK time</p>
         <p className="mt-4 max-w-md text-[15px] leading-relaxed text-white/65">
           I’ll ring you on {form.phone}.{" "}
@@ -205,7 +205,7 @@ export function BookingCalendar() {
           </div>
 
           <div>
-            <h3 className="font-headline text-lg font-medium text-white">{day ? dayLabel(day) : "Pick a day"}</h3>
+            <h3 className="font-headline text-lg font-medium text-white">{day ? dayLabel(day) : "Pick a Day"}</h3>
             {!loaded ? (
               <p className="mt-3 text-sm text-white/50">Checking what’s free…</p>
             ) : day && times.length === 0 ? (

@@ -36,7 +36,7 @@ function Blog() {
     <main>
       <section className="mx-auto max-w-6xl px-5 pt-12 pb-6 sm:px-8 sm:pt-16">
         <p className="eyebrow">Blog</p>
-        <h1 className="mt-4 max-w-3xl font-display text-5xl text-ink sm:text-6xl">Straight answers on websites that sell.</h1>
+        <h1 className="mt-4 max-w-3xl font-display text-5xl text-ink sm:text-6xl">Straight Answers on Websites That Sell.</h1>
         <p className="mt-4 max-w-xl text-muted">
           Practical advice for business owners: choosing a platform, what things really cost, and what makes people
           order.
@@ -58,7 +58,7 @@ function Blog() {
                   <h2 className="mt-3 max-w-3xl font-display text-3xl leading-display font-medium text-ink transition-colors group-hover:text-signal sm:text-4xl">
                     {post.title}
                   </h2>
-                  <p className="mt-3 max-w-2xl text-muted">{post.description}</p>
+                  <p className="mt-3 max-w-2xl text-muted">{listSummary(post.title, post.description)}</p>
                 </div>
                 <span className="inline-flex items-center gap-1.5 text-sm text-ink">
                   Read the article
@@ -71,4 +71,20 @@ function Blog() {
       </section>
     </main>
   );
+}
+
+/**
+ * The descriptions are written for search results, so most open by repeating the title.
+ * In the list the title is right above, so that opening clause is dropped.
+ */
+function listSummary(title: string, description: string) {
+  const lead = description.match(/^(.{12,90}?)(: |\? )/);
+  if (!lead) return description;
+  const words = (text: string) => text.toLowerCase().replace(/[^a-z0-9 ]/g, "").split(" ").filter((w) => w.length > 3);
+  const titleWords = new Set(words(title));
+  const leadWords = words(lead[1]);
+  const shared = leadWords.filter((w) => titleWords.has(w)).length;
+  if (!leadWords.length || shared / leadWords.length < 0.6) return description;
+  const rest = description.slice(lead[0].length);
+  return rest.charAt(0).toUpperCase() + rest.slice(1);
 }

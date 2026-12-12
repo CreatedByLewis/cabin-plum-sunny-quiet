@@ -81,62 +81,6 @@
     animation: step-in 220ms ease-out;
   }
 
-  @keyframes orb-drift-a {
-    0%,
-    100% {
-      transform: translate(0, 0);
-    }
-    50% {
-      transform: translate(22px, -16px);
-    }
-  }
-
-  @keyframes orb-drift-b {
-    0%,
-    100% {
-      transform: translate(0, 0);
-    }
-    50% {
-      transform: translate(-20px, 14px);
-    }
-  }
-
-  @keyframes orb-drift-c {
-    0%,
-    100% {
-      transform: translate(0, 0);
-    }
-    50% {
-      transform: translate(14px, 18px);
-    }
-  }
-
-  .orb-drift-a {
-    animation: orb-drift-a 11s ease-in-out infinite;
-  }
-
-  .orb-drift-b {
-    animation: orb-drift-b 14s ease-in-out infinite;
-  }
-
-  .orb-drift-c {
-    animation: orb-drift-c 12s ease-in-out infinite;
-  }
-
-  .calendly-shell,
-  .calendly-inline-widget,
-  .calendly-inline-widget iframe {
-    background: transparent !important;
-    border: 0 !important;
-    outline: none !important;
-    box-shadow: none !important;
-  }
-
-  .calendly-inline-widget iframe {
-    width: 100% !important;
-    min-width: 100% !important;
-  }
-
   @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
@@ -259,16 +203,6 @@
 
 /* Scroll reveal: sections rise into place as they enter the viewport.
    Pure CSS, so browsers without scroll timelines just show the content. */
-@keyframes reveal-rise {
-  from {
-    opacity: 0;
-    transform: translateY(36px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
 
 /* Hero headline: words rise in on load. */
 @keyframes word-rise {
@@ -290,19 +224,6 @@
   display: inline-block;
 }
 
-.text-shimmer {
-  background: linear-gradient(100deg, var(--color-ink) 20%, color-mix(in srgb, var(--color-signal) 70%, white) 45%, var(--color-ink) 70%);
-  background-size: 220% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: shimmer 6s ease-in-out infinite;
-}
-@keyframes shimmer {
-  0%, 100% { background-position: 100% 0; }
-  50% { background-position: 0% 0; }
-}
-
 /* Cards that lift a little and catch the light. */
 .lift {
   transition: transform 400ms cubic-bezier(0.2, 0.8, 0.2, 1), border-color 300ms, box-shadow 400ms;
@@ -316,91 +237,17 @@
 }
 
 /* A moving gradient ring for the featured package and the photo. */
-.ring-glow {
-  position: relative;
-  isolation: isolate;
-}
-.ring-glow::before {
-  content: "";
-  position: absolute;
-  inset: -1px;
-  z-index: -1;
-  border-radius: inherit;
-  padding: 1px;
-  background: conic-gradient(from var(--ring-angle, 0deg), #8b7cf7, #d46a9a, #5ec4d8, #8b7cf7);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  animation: ring-spin 8s linear infinite;
-}
 @property --ring-angle {
   syntax: "<angle>";
   initial-value: 0deg;
   inherits: false;
 }
-@keyframes ring-spin {
-  to { --ring-angle: 360deg; }
-}
 
 /* The portrait: a thicker spinning ring with a soft glow that breathes. */
-.ring-halo {
-  position: relative;
-  isolation: isolate;
-}
-.ring-halo::before,
-.ring-halo::after {
-  content: "";
-  position: absolute;
-  border-radius: inherit;
-  background: conic-gradient(from var(--ring-angle, 0deg), #8b7cf7, #d46a9a, #5ec4d8, #8b7cf7);
-  animation: ring-spin 7s linear infinite;
-}
 /* the crisp ring */
-.ring-halo::before {
-  inset: -3px;
-  z-index: -1;
-  padding: 3px;
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-}
 /* the glow behind it */
-.ring-halo::after {
-  inset: -10px;
-  z-index: -2;
-  filter: blur(22px);
-  opacity: 0.55;
-  animation:
-    ring-spin 7s linear infinite,
-    halo-breathe 4.5s ease-in-out infinite;
-}
-@keyframes halo-breathe {
-  0%, 100% { opacity: 0.4; transform: scale(0.98); }
-  50% { opacity: 0.75; transform: scale(1.04); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .ring-halo::before,
-  .ring-halo::after {
-    animation: none;
-  }
-}
-
-@keyframes menu-in {
-  from { opacity: 0; transform: translateY(-6px); }
-  to { opacity: 1; transform: none; }
-}
 
 /* Marquee for the client strip. */
-@keyframes marquee {
-  to { transform: translateX(-50%); }
-}
-.marquee {
-  animation: marquee 32s linear infinite;
-}
-.marquee-mask {
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
-  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
-}
 
 /* Section label: a small violet dot and plain text, the same on every page */
 .eyebrow {
@@ -423,96 +270,19 @@
 /* Technical SEO hero picture */
 @keyframes seo-in { from { opacity: 0; transform: translateY(18px) scale(0.98); } to { opacity: 1; transform: none; } }
 @keyframes seo-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -8px; } }
-@keyframes seo-cursor { 0%, 100% { translate: 0 0; } 40% { translate: 14px -10px; } 70% { translate: 6px 4px; } }
-@keyframes seo-line { from { stroke-dashoffset: 320; } to { stroke-dashoffset: 0; } }
 @keyframes seo-tick { from { opacity: 0.25; } to { opacity: 1; } }
 .seo-in { opacity: 0; animation: seo-in 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) forwards; }
 .seo-float { animation: seo-in 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) forwards, seo-float 6s ease-in-out 1.2s infinite; }
-.seo-cursor { animation: seo-in 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) forwards, seo-cursor 7s ease-in-out 1.5s infinite; }
-.seo-line { stroke-dasharray: 320; stroke-dashoffset: 320; animation: seo-line 1.8s ease-out 0.9s forwards; }
 .seo-tick { opacity: 0.25; animation: seo-tick 0.5s ease-out forwards; }
 @media (prefers-reduced-motion: reduce) {
   .seo-hero * { animation: none !important; opacity: 1 !important; stroke-dashoffset: 0 !important; }
 }
 
 /* Liquid Glass: clearer body, bright rim, a sheen across the top */
-.site-tabs {
-  --lg-field-glass: rgb(255 255 255 / 0.07);
-  --lg-field-glass-active: rgb(255 255 255 / 0.12);
-  --lg-field-saturate: 2;
-  --lg-field-gain: 1.15;
-  --lg-field-shine: 0.75;
-  --lg-tab-well: rgb(255 255 255 / 0.12);
-}
-.site-tabs > .lg-tab-bar-glass.lg-glass[data-rim],
-.site-tabs > .lg-tab-bar-glass {
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.32),
-    inset 0 -1px 1px rgb(0 0 0 / 0.35),
-    inset 0 0 0 1px rgb(255 255 255 / 0.09),
-    inset 0 10px 22px -12px rgb(255 255 255 / 0.22),
-    0 12px 32px -12px rgb(0 0 0 / 0.7);
-}
-.site-tabs > .lg-tab-bar-glass::after,
-.glass-pill::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  background:
-    linear-gradient(180deg, rgb(255 255 255 / 0.16) 0%, rgb(255 255 255 / 0.04) 42%, transparent 55%),
-    radial-gradient(120% 80% at 50% 120%, rgb(255 255 255 / 0.07), transparent 60%);
-}
-.glass-capsule {
-  --lg-glass: rgb(30 30 36 / 0.42);
-}
-.glass-pill {
-  position: relative;
-  -webkit-backdrop-filter: blur(10px) saturate(1.9) brightness(1.15);
-  backdrop-filter: blur(10px) saturate(1.9) brightness(1.15);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.3),
-    inset 0 -1px 1px rgb(0 0 0 / 0.35),
-    inset 0 8px 18px -10px rgb(255 255 255 / 0.2);
-}
 
 /* Glass buttons: the element is a host, GlassFill (Glisse's own glass) draws the surface */
-.glass-btn,
-.glass-btn-filled {
-  position: relative;
-  isolation: isolate;
-  border-width: 0 !important;
-  background: transparent !important;
-  color: var(--color-ink);
-  transition: scale 0.2s ease;
-}
-.glass-btn-filled { color: #fff; }
-.glass-btn:active, .glass-btn-filled:active { scale: 0.96; }
-.glass-btn:disabled, .glass-btn-filled:disabled { opacity: 0.4; }
-.glass-fill {
-  --lg-glass: var(--lg-field-glass);
-  --lg-glass-active: var(--lg-field-glass-active);
-  --lg-saturate: var(--lg-field-saturate);
-  --lg-gain: var(--lg-field-gain);
-  --lg-rim-lit: along;
-}
-.glass-fill-filled { box-shadow: 0 10px 28px -12px rgb(139 124 247 / 0.8); }
-.glass-capsule { --lg-glass: rgb(24 24 30 / 0.66); }
-.glass-capsule.glass-pill { -webkit-backdrop-filter: blur(18px) saturate(1.8); backdrop-filter: blur(18px) saturate(1.8); }
 
 /* Phone header: one glass bar from the logo to the menu button */
-.site-bar {
-  --lg-glass: rgb(26 26 32 / 0.55);
-  --lg-saturate: 1.8;
-  box-shadow: inset 0 0.5px 0 rgb(255 255 255 / 0.18), inset 0 0 0 0.5px rgb(255 255 255 / 0.1), 0 10px 30px -12px rgb(0 0 0 / 0.6);
-}
-
-.glass-chip {
-  --lg-glass: var(--lg-field-glass);
-  --lg-saturate: var(--lg-field-saturate);
-  --lg-rim-lit: along;
-}
 
 
 /* ── Modern Web Guidance upgrades ─────────────────────────────── */
@@ -551,17 +321,10 @@ html:active-view-transition [data-vt="site-header"] { view-transition-name: site
 }
 
 /* "Read the full review" opens smoothly to its natural height */
-.review-body { transition: height 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
-@media (prefers-reduced-motion: reduce) { .review-body { transition: none; } }
 
 /* Phone menu: one rise as it opens, lights drifting behind the glass */
 @media (prefers-reduced-motion: no-preference) {
-  .menu-rise { animation: menu-rise 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
-  .menu-rise + .menu-rise { animation-delay: 90ms; }
-  @keyframes menu-rise { from { opacity: 0; translate: 0 14px; } }
   /* Slide only: the words are never hidden, so a browser that skips the animation still shows them */
-  .menu-word { display: inline-block; animation: menu-word 420ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
-  @keyframes menu-word { from { transform: translateY(0.45em); } }
 }
 
 /* While the phone menu is open the page beneath is out of sight, so the menu's glass bends only its own backdrop */

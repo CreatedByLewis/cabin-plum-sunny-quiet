@@ -300,7 +300,7 @@ function RealFoodDemo({ accent }: { accent: string }) {
   const pct = (step / (stops.length - 1)) * 100;
   return (
     <div>
-      <p className="text-xs text-muted">Two ways to order from the same kitchen.</p>
+      <p className="text-xs text-muted">Two Ways to Order From the Same Kitchen.</p>
       <div className="mt-2">
         <Segmented
           label="How to order"

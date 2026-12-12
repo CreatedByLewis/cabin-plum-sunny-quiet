@@ -40,7 +40,7 @@ export function CookieBanner() {
               to="/privacy"
               className="rounded-sm text-ink underline decoration-signal decoration-2 underline-offset-4 hover:text-signal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
             >
-              Privacy and cookies
+              Privacy and Cookies
             </Link>
           </p>
         </div>

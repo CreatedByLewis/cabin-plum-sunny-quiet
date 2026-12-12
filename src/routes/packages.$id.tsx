@@ -125,7 +125,7 @@ function PackagePage() {
 function MissingPackage() {
   return (
     <main className="mx-auto max-w-6xl px-5 py-20 sm:px-8">
-      <h1 className="font-display text-5xl text-ink">That package isn’t here.</h1>
+      <h1 className="font-display text-5xl text-ink">That Package Isn’t Here.</h1>
       <div className="mt-8">
         <ButtonLink to="/packages" variant="secondary">
           Back to the packages

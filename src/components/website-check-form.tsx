@@ -103,7 +103,7 @@ export function WebsiteCheckForm({ initialWebsite = "", teaser = false }: { init
           <Check className="size-5" aria-hidden />
         </span>
         <h2 className="mt-5 font-headline text-[1.75rem] leading-tight font-medium tracking-tight text-white">
-          Booked in, {answers.firstName.trim()}.
+          Booked In, {answers.firstName.trim()}.
         </h2>
         <p className="mt-3 text-[15px] leading-relaxed text-white/70">
           I’ll go through {displayWebsite(answers.website)} myself and email my review to {answers.email.trim()} within 48 hours. There’s a
@@ -117,7 +117,7 @@ export function WebsiteCheckForm({ initialWebsite = "", teaser = false }: { init
     return (
       <div className="rounded-[24px] bg-[#232327] p-5 sm:p-7">
         <h2 className="font-headline text-[1.5rem] leading-tight font-medium tracking-tight text-white">
-          Here’s what I’ve got
+          Here’s What I’ve Got
         </h2>
         <dl className="mt-4 divide-y divide-white/[0.07]">
           {CHECK_STEPS.map((s, i) => (
@@ -211,7 +211,7 @@ export function WebsiteCheckForm({ initialWebsite = "", teaser = false }: { init
 
       <div
         className={cn(
-          "flex items-center gap-2 rounded-full bg-[#141416] p-1.5 pl-5 ring-1 transition-shadow",
+          "flex min-w-0 items-center gap-2 rounded-full bg-[#141416] p-1.5 pl-5 ring-1 transition-shadow",
           teaser ? "" : "mt-5",
           error ? "ring-[#f59b9b]/70" : "ring-white/10 focus-within:ring-signal/70",
         )}
@@ -244,7 +244,7 @@ export function WebsiteCheckForm({ initialWebsite = "", teaser = false }: { init
           className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-white px-4 text-[15px] font-semibold text-[#141416] transition-transform active:scale-95"
           aria-label={teaser ? "Check my site" : step === CHECK_STEPS.length - 1 || editing ? "Review my answers" : "Next question"}
         >
-          {teaser ? <span>Check my site</span> : null}
+          {teaser ? <span className="max-[359px]:hidden">Check my site</span> : null}
           <ArrowRight className="size-[18px]" aria-hidden />
         </button>
       </div>

@@ -7,16 +7,11 @@ import { WebsiteCheckForm } from "@/components/website-check-form";
 import { HeroGradient } from "@/components/hero-gradient";
 import { WordRoll } from "@/components/word-roll";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Clock3, Code2, Store, Wallet } from "lucide-react";
-import { PackageAccordion } from "@/components/package-accordion";
+import { ArrowRight, Code2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { Stars, Testimonials, TrustpilotMark } from "@/components/testimonials";
-import { TRUSTPILOT_URL, testimonials } from "@/lib/testimonials";
-import { clientLogos } from "@/components/client-logos";
-import { Showcase } from "@/components/showcase/showcase";
-import { PricesNote } from "@/components/prices-note";
+import { Testimonials } from "@/components/testimonials";
 import { ButtonLink } from "@/components/ui/button";
-import { faqs, formatGBP, packages, practice, projects } from "@/lib/content";
+import { faqs, practice } from "@/lib/content";
 
 const BUILT_FOR = [
   "Restaurants",
@@ -56,21 +51,6 @@ export const Route = createFileRoute("/")({
   component: Home,
 });
 
-/** Three facts a visitor actually asks about: proof, time and what it costs to start. */
-function Sheen() {
-  return (
-    <>
-      <span
-        aria-hidden
-        className="pointer-events-none absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-signal/70 to-transparent opacity-60 transition-opacity duration-300 group-hover:opacity-100"
-      />
-      <span
-        aria-hidden
-        className="pointer-events-none absolute -top-12 -right-12 size-28 rounded-full bg-signal/0 blur-2xl transition-colors duration-500 group-hover:bg-signal/20"
-      />
-    </>
-  );
-}
 
 function Home() {
   return (
@@ -82,7 +62,7 @@ function Home() {
         <HeroGradient />
         <div className="relative z-10 mx-auto max-w-4xl lg:max-w-5xl px-5 pt-14 pb-20 text-center sm:pt-24 sm:pb-28">
           <h1 className="font-headline text-5xl leading-[1.02] font-medium tracking-tight text-ink sm:text-7xl lg:text-8xl">
-            {["Creative", "Sites,"].map((word, i) => (
+            {["Creative", "Sites"].map((word, i) => (
               <span key={word + i} className="word-rise" style={{ animationDelay: `${80 + i * 70}ms` }}>
                 {word}&nbsp;
               </span>
@@ -122,14 +102,14 @@ function Home() {
 
       <section id="website-check" className="scroll-mt-20 pb-6 sm:pb-10">
         <div className="mx-auto max-w-[88rem] px-2 sm:px-3">
-          <div className="grid items-center gap-8 rounded-[28px] bg-[linear-gradient(135deg,#2b2357_0%,#1d1a33_55%,#19191c_100%)] px-5 py-10 sm:rounded-[36px] sm:px-10 sm:py-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,28rem)] lg:gap-14 lg:px-16">
+          <div className="grid grid-cols-[minmax(0,1fr)] items-center gap-8 rounded-[28px] bg-[linear-gradient(135deg,#2b2357_0%,#1d1a33_55%,#19191c_100%)] px-5 py-10 sm:rounded-[36px] sm:px-10 sm:py-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,28rem)] lg:gap-14 lg:px-16">
             <div>
               <p className="flex items-center gap-2.5 text-sm text-white/60">
                 <span className="size-2 rounded-full bg-signal" aria-hidden />
                 Free website check
               </p>
               <h2 className="mt-4 max-w-md font-headline text-[2rem] leading-[1.08] font-medium tracking-tight text-white sm:text-[2.5rem]">
-                Find out what I’d change on your site
+                Find Out What I’d Change on Your Site
               </h2>
               <p className="mt-4 max-w-md text-[15px] leading-relaxed text-white/70">
                 I’ll review your website myself, free and with no obligation. You’ll get a full written review of its
@@ -138,7 +118,7 @@ function Home() {
             </div>
             <div className="rounded-[24px] bg-[#111114]/70 p-3 sm:p-4">
               <WebsiteCheckForm teaser />
-              <p className="mt-3 px-2 text-[13px] text-white/50">Checked by me, not a robot. Your review within 48 hours.</p>
+              <p className="mt-3 px-2 text-[13px] text-white/50">I check every site myself. Your review within 48 hours.</p>
             </div>
           </div>
         </div>
@@ -156,7 +136,7 @@ function Home() {
               </p>
               <div className="mt-4 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
                 <h2 className="font-headline text-[2rem] leading-[1.08] font-medium tracking-tight text-white sm:text-[2.75rem]">
-                  Three Packages, <span className="text-signal">One Standard</span>
+                  Three Packages, One Standard
                 </h2>
                 <Link to="/packages" className={cn(pillClass("dark"), "group shrink-0 self-start sm:self-auto")}>
                   Compare everything
@@ -165,8 +145,8 @@ function Home() {
               </div>
               <PackageTiers />
               <p className="mt-8 max-w-2xl text-sm leading-relaxed text-white/55">
-                Each one is shaped around your business in discovery. Pay 25% to start and the rest when the site
-                goes live, or spread the cost. Prices are a starting point.
+                Each one is shaped around your business. Pay 25% to start and the rest when the site goes live, or
+                spread the cost. Prices are negotiable.
               </p>
             </div>
           </div>
@@ -175,10 +155,11 @@ function Home() {
 
       <section className="border-t border-line">
         <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
-          <h2 className="max-w-2xl font-display text-4xl text-ink sm:text-5xl">Built Around How You Sell</h2>
+          <p className="eyebrow">What you get</p>
+          <h2 className="mt-3 max-w-2xl font-display text-4xl text-ink sm:text-5xl">Built Around How You Sell</h2>
           <p className="mt-4 max-w-xl text-muted">
-            The package is the starting point. What goes on the pages is worked out with you. These are the
-            pieces I build in when a business needs them, and leave out when it doesn’t.
+            What goes on the pages is worked out with you. These are the pieces I build in when a business needs
+            them, and leave out when it doesn’t.
           </p>
           <PracticeList />
         </div>
@@ -186,14 +167,15 @@ function Home() {
 
       <section className="border-t border-line [overflow-x:clip]">
         <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
-          <h2 className="font-display text-4xl text-ink sm:text-5xl">How It Goes</h2>
+          <p className="eyebrow">The process</p>
+          <h2 className="mt-3 font-display text-4xl text-ink sm:text-5xl">How It Goes</h2>
           <ProcessSteps />
         </div>
       </section>
 
       <section id="studio" className="scroll-mt-20 border-t border-line">
         <div className="mx-auto max-w-xl px-5 py-14 text-center sm:px-8 sm:py-20">
-          <div className="ring-halo mx-auto size-56 rounded-full bg-paper p-2 sm:size-64">
+          <div className="mx-auto size-56 rounded-full bg-[#232327] p-1.5 sm:size-64">
             <img
               src="/lewis.jpg"
               alt="Lewis Stratford"
@@ -203,19 +185,21 @@ function Home() {
               className="size-full rounded-full object-cover object-[center_18%]"
             />
           </div>
-          <h2 className="mt-8 font-display text-4xl text-ink sm:text-5xl">About Lewis</h2>
+          <p className="eyebrow mt-8">Who you’ll work with</p>
+          <h2 className="mt-3 font-display text-4xl text-ink sm:text-5xl">About Lewis</h2>
           <p className="mt-6 text-lg leading-relaxed text-ink">
-            I design it and I build it, from discovery and strategy through to QA and launch, so you deal with the same person the whole way. I treat
-            every site as if it were my own.
+            I design it and I build it, from the first conversation to launch day, so you deal with the same person
+            the whole way. I don’t hand a site over until I’d be happy to put my own name on it.
           </p>
           <p className="mt-4 leading-relaxed text-muted">
-            Most of my recent work is meal prep and food delivery, because those businesses live or die on the
-            order. The same approach works for a brand that’s just starting out and one that’s already selling
+            Most of my recent work is meal prep and food delivery, where a customer who can’t finish an order
+            online goes somewhere else. The same approach works for a brand that’s just starting out and one that’s already selling
             at scale, anywhere in the UK.
           </p>
           <p className="mt-4 leading-relaxed text-muted">
-            We map how you actually sell, your customers and their user journeys, before I design anything, on a video call or in person if that suits. While the site’s being built, I’m on call. Prices are a starting point, and if your budget
-            is different, the scope moves with it.
+            Before I design anything, we go through how you sell and what your customers need, on a video call or
+            in person. While the site’s being built, I’m on call. If your budget is different, the scope moves
+            with it.
           </p>
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <ButtonLink to="/book">Book a call</ButtonLink>
@@ -228,7 +212,8 @@ function Home() {
 
       <section className="border-t border-line">
         <div className="mx-auto max-w-3xl px-5 py-14 sm:px-8 sm:py-20">
-          <h2 className="font-display text-4xl text-ink sm:text-5xl">Questions</h2>
+          <p className="eyebrow">Before you book</p>
+          <h2 className="mt-3 font-display text-4xl text-ink sm:text-5xl">Questions</h2>
           <div className="mt-8 divide-y divide-line border-y border-line">
             {faqs.map((faq) => (
               <details key={faq.q} className="group py-1">
@@ -251,74 +236,26 @@ function Home() {
   );
 }
 
-function HeroOrbs() {
-  const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    const onMove = (event: PointerEvent) => {
-      const x = event.clientX / window.innerWidth - 0.5;
-      const y = event.clientY / window.innerHeight - 0.5;
-      el.style.setProperty("--mx", x.toFixed(3));
-      el.style.setProperty("--my", y.toFixed(3));
-    };
-
-    window.addEventListener("pointermove", onMove, { passive: true });
-    return () => window.removeEventListener("pointermove", onMove);
-  }, []);
-
-  return (
-    <div
-      ref={ref}
-      className="pointer-events-none absolute inset-0 overflow-hidden"
-      aria-hidden
-      style={{ ["--mx" as string]: "0", ["--my" as string]: "0" }}
-    >
-      <div
-        className="absolute top-[8%] left-[2%] size-52 opacity-20 sm:left-[8%] sm:size-72"
-        style={{ transform: "translate(calc(var(--mx) * 22px), calc(var(--my) * 12px))" }}
-      >
-        <div className="orb-drift-a size-full rounded-full bg-[radial-gradient(circle_at_32%_28%,#f3ecff_0%,#8b7cf7_48%,#241848_82%)] shadow-[0_0_18px_4px_rgba(139,124,247,0.06)]" />
-      </div>
-      <div
-        className="absolute top-[18%] left-[28%] size-56 opacity-15 sm:left-[32%] sm:size-80"
-        style={{ transform: "translate(calc(var(--mx) * -14px), calc(var(--my) * 16px))" }}
-      >
-        <div className="orb-drift-b size-full rounded-full bg-[radial-gradient(circle_at_40%_32%,#ffe9f3_0%,#d46a9a_48%,#3a1630_82%)] shadow-[0_0_18px_4px_rgba(212,106,154,0.05)]" />
-      </div>
-      <div
-        className="absolute top-[6%] right-[2%] size-48 opacity-20 sm:right-[8%] sm:size-64"
-        style={{ transform: "translate(calc(var(--mx) * 16px), calc(var(--my) * -10px))" }}
-      >
-        <div className="orb-drift-c size-full rounded-full bg-[radial-gradient(circle_at_34%_30%,#e9fbff_0%,#5ec4d8_48%,#102830_82%)] shadow-[0_0_16px_4px_rgba(94,196,216,0.05)]" />
-      </div>
-    </div>
-  );
-}
-
 const steps = [
   {
     n: "01",
     title: "Brief",
-    body: "Discovery first: what you sell, who it’s for and the user journeys the site has to support, agreed in a clear brief.",
+    body: "We start by talking: what you sell, who it’s for and what customers need to do on the site. I write that up as a clear brief.",
   },
   {
     n: "02",
     title: "Design",
-    body: "Bespoke UI/UX around your brand and conversion goals. You see it, and refine it in set revision rounds, before it’s built.",
+    body: "A design made for your brand, built to turn visitors into orders. You see it and ask for changes before anything is built.",
   },
   {
     n: "03",
     title: "Build",
-    body: "A responsive build with your integrations wired in, then cross-browser and real-device testing, including the spots where people get stuck.",
+    body: "Built to work on every screen, with your payment, booking or delivery tools connected. Then tested on real phones and computers, including the spots where people get stuck.",
   },
   {
     n: "04",
     title: "Launch",
-    body: "SSL, domain and redirects handled, technical SEO and analytics in place, and a walkthrough so your team can run it.",
+    body: "I handle your domain, security and redirects from the old site, set it up for Google, and walk your team through running it.",
   },
 ];
 
@@ -331,9 +268,8 @@ function PracticeList() {
         return (
           <li
             key={item.title}
-            className="group transition-colors duration-300 sm:grid sm:grid-cols-[3rem_14rem_1fr] sm:gap-8 sm:px-3 sm:py-7 sm:hover:bg-card/60"
+            className={cn("group relative transition-colors duration-300 before:absolute before:inset-y-0 before:left-0 before:w-0.5 before:bg-signal before:opacity-0 before:transition-opacity before:duration-300 sm:grid sm:grid-cols-[14rem_1fr] sm:gap-8 sm:px-4 sm:py-7 sm:hover:bg-card/60 sm:hover:before:opacity-100", isOpen && "max-sm:pl-4 max-sm:before:opacity-100")}
           >
-            <span className="hidden font-display text-sm text-signal tabular-nums sm:block">{String(i + 1).padStart(2, "0")}</span>
             <h3 className="text-base font-medium text-ink transition-transform duration-300 sm:group-hover:translate-x-1">
               <button
                 type="button"
@@ -341,20 +277,17 @@ function PracticeList() {
                 aria-expanded={isOpen}
                 onClick={() => setOpen(isOpen ? -1 : i)}
               >
-                <span className="flex items-baseline gap-3">
-                  <span className="font-display text-sm text-signal tabular-nums">{String(i + 1).padStart(2, "0")}</span>
-                  {item.title}
-                </span>
+                <span>{item.title}</span>
                 <span
                   aria-hidden
-                  className={"grid size-8 shrink-0 place-items-center rounded-full border border-line text-muted transition-transform duration-300 " + (isOpen ? "rotate-45 text-ink" : "")}
+                  className={"grid size-8 shrink-0 place-items-center rounded-full border border-line text-muted transition-transform duration-300 " + (isOpen ? "rotate-45 border-signal text-signal" : "")}
                 >
                   +
                 </span>
               </button>
               <span className="hidden sm:inline">{item.title}</span>
             </h3>
-            <p className={"max-w-xl text-sm leading-relaxed text-muted max-sm:pb-5 max-sm:pl-8 sm:block " + (isOpen ? "" : "max-sm:hidden")}>{item.body}</p>
+            <p className={"max-w-xl text-sm leading-relaxed text-muted max-sm:pb-5 sm:block " + (isOpen ? "" : "max-sm:hidden")}>{item.body}</p>
           </li>
         );
       })}
@@ -416,7 +349,7 @@ function ProcessSteps() {
         style={{ top: "var(--rail-top, 20px)", height: "var(--rail-h, 0px)" }}
       >
         <span
-          className="absolute inset-x-0 top-0 h-full bg-gradient-to-b from-[#8b7cf7] via-[#c77dd8] to-[#5ec4d8]"
+          className="absolute inset-x-0 top-0 h-full bg-signal"
           style={{ clipPath: "inset(0 0 calc(100% - var(--rail-fill, 0px)) 0)" }}
         />
         <span
@@ -499,9 +432,7 @@ function PlatformExpertise() {
                   {name}
                 </span>
               ) : null}
-              <span className="rounded-full bg-signal/15 px-2 py-0.5 text-[11px] font-medium whitespace-nowrap text-signal">
-                {note}
-              </span>
+              <span className="text-xs whitespace-nowrap text-white/55">{note}</span>
             </span>
           </li>
         ))}

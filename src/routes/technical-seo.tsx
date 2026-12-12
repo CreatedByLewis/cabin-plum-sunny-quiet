@@ -11,19 +11,19 @@ const PATH = "/technical-seo";
 
 const reasons = [
   {
-    title: "The fix goes in the code",
+    title: "The Fix Goes in the Code",
     body: "I build websites, so I don't hand you a report full of jargon and leave you to find a developer. I make the changes myself.",
   },
   {
-    title: "Checked against Google's own numbers",
+    title: "Checked Against Google’s Own Numbers",
     body: "Every change is measured in Search Console and PageSpeed before and after, so you can see what moved.",
   },
   {
-    title: "Your platform, not a template",
+    title: "Written for Your Platform",
     body: "Shopify, WordPress and custom builds each go wrong in their own ways. The plan is written for the site you've actually got.",
   },
   {
-    title: "One person from start to finish",
+    title: "One Person From Start to Finish",
     body: "You deal with me from the first check to the last fix. No account managers, and no handing you between teams.",
   },
 ];
@@ -107,19 +107,19 @@ const services = [
 
 const why = [
   {
-    title: "Web design and SEO together",
+    title: "Web Design and SEO Together",
     body: "Search is built into every site I make from day one, so I know where problems hide and how to fix them without breaking anything.",
   },
   {
-    title: "Measured, not guessed",
+    title: "Measured Before and After",
     body: "Decisions come from what Search Console and real speed tests show, not from a checklist copied from somewhere else.",
   },
   {
-    title: "Written for your business",
+    title: "Written for Your Business",
     body: "A kitchen with a weekly menu needs different things from a farm shop or a restaurant. You get a plan for yours.",
   },
   {
-    title: "Plain English throughout",
+    title: "Plain English Throughout",
     body: "You'll know what was wrong, what I changed and why it matters, without needing to learn the jargon.",
   },
 ];
@@ -196,24 +196,14 @@ function TechnicalSeoPage() {
     <main>
       {/* Hero */}
       <section className="relative overflow-hidden">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -top-40 left-1/2 h-[34rem] w-[60rem] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(139,124,247,0.22),transparent)] blur-2xl"
-        />
         <div className="relative mx-auto grid max-w-6xl items-center gap-14 px-5 pt-14 pb-16 sm:px-8 sm:pt-20 sm:pb-24 lg:grid-cols-[1fr_1.05fr] lg:gap-10">
           <div>
             <nav aria-label="Breadcrumb" className="rise flex items-center gap-2 text-xs">
-              <Link
-                to="/"
-                className="rounded-full bg-card px-3 py-1.5 text-muted transition-colors hover:text-ink"
-              >
+              <Link to="/" className="text-muted underline-offset-4 transition-colors hover:text-ink hover:underline">
                 Home
               </Link>
               <ChevronRight className="size-3.5 text-muted" aria-hidden />
-              <span
-                aria-current="page"
-                className="rounded-full border border-signal/40 bg-signal/15 px-3 py-1.5 text-ink"
-              >
+              <span aria-current="page" className="text-ink">
                 Technical SEO
               </span>
             </nav>
@@ -221,7 +211,7 @@ function TechnicalSeoPage() {
               className="rise mt-8 font-display text-5xl leading-display font-medium text-ink sm:text-6xl xl:text-7xl"
               style={{ animationDelay: "120ms" }}
             >
-              Get your site found with <span className="text-signal">technical SEO.</span>
+              Get Your Site Found With Technical SEO
             </h1>
             <p
               className="rise mt-6 max-w-xl text-lg leading-relaxed text-muted"
@@ -249,27 +239,24 @@ function TechnicalSeoPage() {
             <div>
               <p className="eyebrow">Under the bonnet</p>
               <h2 className="mt-3 font-display text-4xl leading-tight text-ink sm:text-5xl">
-                Faster, Clearer, <span className="text-signal">Easier to Find.</span>
+                The Work Your Visitors Never See
               </h2>
               <p className="mt-5 max-w-md leading-relaxed text-muted">
                 Most of what decides whether a page ranks is invisible to the people using it. I
                 look after all of it, so you can get on with running the business.
               </p>
             </div>
-            <ol className="grid gap-2 sm:grid-cols-2">
-              {reasons.map((r, i) => (
+            <ul className="grid gap-2 sm:grid-cols-2">
+              {reasons.map((r) => (
                 <li
                   key={r.title}
                   className="rounded-2xl bg-card p-6 sm:p-7"
                 >
-                  <p className="font-display text-3xl text-signal">
-                    {String(i + 1).padStart(2, "0")}
-                  </p>
-                  <h3 className="mt-4 font-medium text-ink">{r.title}</h3>
+                  <h3 className="font-medium text-ink">{r.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-muted">{r.body}</p>
                 </li>
               ))}
-            </ol>
+            </ul>
           </div>
         </div>
       </section>
@@ -308,23 +295,15 @@ function TechnicalSeoPage() {
 
       {/* Band */}
       <section className="px-5 sm:px-8">
-        <div className="relative mx-auto max-w-6xl overflow-hidden rounded-3xl bg-card px-6 py-14 sm:px-14 sm:py-20">
-          <div
-            aria-hidden
-            className="pointer-events-none absolute -right-32 -bottom-40 size-[30rem] rounded-full bg-[radial-gradient(closest-side,rgba(212,106,154,0.28),transparent)] blur-2xl"
-          />
-          <div
-            aria-hidden
-            className="pointer-events-none absolute -top-40 -left-24 size-[26rem] rounded-full bg-[radial-gradient(closest-side,rgba(94,196,216,0.18),transparent)] blur-2xl"
-          />
+        <div className="relative mx-auto max-w-6xl overflow-hidden rounded-3xl bg-[#3a3272] px-6 py-14 sm:px-14 sm:py-20">
           <div className="relative grid gap-8 lg:grid-cols-[1.3fr_1fr] lg:items-end">
-            <h2 className="font-display text-5xl leading-[0.98] text-ink sm:text-7xl">
-              From hidden
+            <h2 className="font-display text-5xl leading-[0.98] text-white sm:text-7xl">
+              From Hidden
               <br />
-              to <span className="text-signal">found.</span>
+              to Found
             </h2>
             <div>
-              <p className="max-w-md leading-relaxed text-muted">
+              <p className="max-w-md leading-relaxed text-white/75">
                 Speed, structure and a site Google can read from top to bottom: the groundwork that
                 lets everything else you do online pay off.
               </p>
@@ -341,7 +320,7 @@ function TechnicalSeoPage() {
         <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
           <p className="eyebrow">Why work with me</p>
           <h2 className="mt-3 max-w-2xl font-display text-4xl leading-tight text-ink sm:text-5xl">
-            Built Properly, <span className="text-signal">Not Just Ticked Off.</span>
+            Fixed by the Person Who Builds Sites
           </h2>
           <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {why.map((w) => (
@@ -464,7 +443,7 @@ function ServiceSlider() {
           <div>
             <p className="eyebrow">What I check</p>
             <h2 className="mt-3 font-display text-4xl leading-tight text-ink sm:text-5xl">
-              The Groundwork <span className="text-signal">Behind Every Ranking.</span>
+              The Groundwork Behind Every Ranking
             </h2>
           </div>
           <div className="flex gap-2">
@@ -581,19 +560,6 @@ function HeroVisual() {
         </span>
       </div>
 
-      {/* cursor tag */}
-      <div
-        className="seo-in seo-cursor absolute top-[52%] left-[22%] z-10 sm:top-[47%] sm:left-[27%]"
-        style={{ animationDelay: "650ms" }}
-      >
-        <span className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#8b7cf7] to-[#d46a9a] py-2 pr-5 pl-3 text-sm font-semibold text-white shadow-[0_18px_40px_-12px_rgba(212,106,154,0.8)] sm:text-base">
-          <svg viewBox="0 0 24 24" className="size-5 -rotate-12 fill-white" aria-hidden>
-            <path d="M4 3l16 7-7 2-2 7z" />
-          </svg>
-          Lewis
-        </span>
-      </div>
-
       {/* checklist panel */}
       <div
         className="seo-in absolute top-[34%] right-0 w-[36%] rounded-[1.4rem] sm:w-[40%] border border-white/10 bg-[#1c1c22]/95 p-3.5 shadow-[0_40px_80px_-30px_rgba(0,0,0,0.95)] backdrop-blur-md sm:p-4"
@@ -607,8 +573,8 @@ function HeroVisual() {
         <ul className="mt-3 space-y-2">
           {[
             ["Sitemap submitted", "Sitemap", "#8b7cf7"],
-            ["Core Web Vitals passed", "Web Vitals", "#d46a9a"],
-            ["Structured data valid", "Schema", "#5ec4d8"],
+            ["Core Web Vitals passed", "Web Vitals", "#8b7cf7"],
+            ["Structured data valid", "Schema", "#8b7cf7"],
             ["HTTPS on every page", "HTTPS", "#8b7cf7"],
           ].map(([label, short, colour], i) => (
             <li
@@ -627,50 +593,6 @@ function HeroVisual() {
             </li>
           ))}
         </ul>
-      </div>
-
-      {/* search graph */}
-      <div
-        className="seo-in absolute bottom-0 left-[4%] w-[52%] rounded-[1.4rem] border border-white/10 bg-[#1c1c22]/95 p-3.5 shadow-[0_40px_80px_-30px_rgba(0,0,0,0.95)] backdrop-blur-md sm:p-4"
-        style={{ animationDelay: "700ms" }}
-      >
-        <div className="flex items-center gap-3 text-[10px] text-muted sm:text-[11px]">
-          <span className="flex items-center gap-1.5">
-            <span className="size-2 rounded-full bg-[#8b7cf7]" />
-            Clicks
-          </span>
-          <span className="flex items-center gap-1.5">
-            <span className="size-2 rounded-full bg-[#5ec4d8]" />
-            Impressions
-          </span>
-        </div>
-        <svg viewBox="0 0 220 90" className="mt-2 block w-full overflow-visible" fill="none">
-          <line
-            x1="170"
-            y1="0"
-            x2="170"
-            y2="90"
-            stroke="rgba(255,255,255,0.25)"
-            strokeDasharray="3 4"
-          />
-          <path
-            className="seo-line"
-            d="M0 62 C20 60 30 40 50 38 S80 52 100 44 140 22 170 24 200 20 220 14"
-            stroke="#5ec4d8"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-          />
-          <path
-            className="seo-line"
-            style={{ animationDelay: "250ms" }}
-            d="M0 82 C25 80 35 66 55 64 S90 74 115 62 145 46 170 46 200 40 220 32"
-            stroke="#8b7cf7"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-          />
-          <circle cx="170" cy="24" r="5" fill="#111114" stroke="#5ec4d8" strokeWidth="2" />
-          <circle cx="170" cy="46" r="5" fill="#111114" stroke="#8b7cf7" strokeWidth="2" />
-        </svg>
       </div>
     </div>
   );

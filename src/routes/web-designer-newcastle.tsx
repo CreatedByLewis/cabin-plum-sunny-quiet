@@ -195,7 +195,7 @@ function NewcastlePage() {
 
       <section className="border-t border-line">
         <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
-          <h2 className="font-display text-4xl text-ink sm:text-5xl">Questions from Newcastle Businesses</h2>
+          <h2 className="font-display text-4xl text-ink sm:text-5xl">Questions From Newcastle Businesses</h2>
           <dl className="mt-8 divide-y divide-line border-y border-line">
             {localFaqs.map((item) => (
               <div key={item.q} className="grid gap-2 py-6 sm:grid-cols-[18rem_1fr] sm:gap-12">

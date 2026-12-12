@@ -8,10 +8,10 @@ const gbp = (n: number) => `£${n.toLocaleString("en-GB")}`;
 
 /** What every package gets: the "one standard". */
 export const STANDARD = [
-  "A discovery call and a clear brief",
-  "Bespoke design, never a template",
+  "A first call and a clear brief",
+  "Designed from scratch for you",
   "Built for desktop and phone",
-  "Tested on real devices",
+  "Tested on real phones",
   "Launched on your domain",
 ];
 
@@ -23,9 +23,9 @@ const ROWS: { label: string; has: [boolean, boolean, boolean] }[] = [
   { label: "Bug-fix window after launch", has: [true, true, true] },
   { label: "Postcode delivery check", has: [false, true, true] },
   { label: "Your own build-a-box, no monthly app fee", has: [false, true, true] },
-  { label: "Discovery, strategy and user journeys", has: [false, false, true] },
-  { label: "Subscriptions, CRM and booking integrations", has: [false, false, true] },
-  { label: "Technical SEO and analytics", has: [false, false, true] },
+  { label: "Planning before design", has: [false, false, true] },
+  { label: "Subscriptions, customer list and booking links", has: [false, false, true] },
+  { label: "Set up for Google, with visitor tracking", has: [false, false, true] },
 ];
 
 /** Home page: the standard as a row of ticks, then three cards that step up. */

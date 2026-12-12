@@ -231,7 +231,7 @@ function StartPage() {
   if (search.paid === "1" && !search.session_id) {
     return (
       <StatusPanel label="Payment">
-          <h1 className={statusTitle}>You’re back from checkout</h1>
+          <h1 className={statusTitle}>You’re Back From Checkout</h1>
           <p className={statusText}>
             If Stripe showed a receipt, the deposit is paid and I’ll be in touch with a start date.
             The rest is due when the site goes live. If you closed the page before paying, nothing
@@ -246,7 +246,7 @@ function StartPage() {
       <StatusPanel label="Payment">
           {payment?.status === "paid" ? (
             <>
-              <h1 className={statusTitle}>Deposit received</h1>
+              <h1 className={statusTitle}>Deposit Received</h1>
               <p className={statusText}>
                 {formatGBP(payment.deposit)} is in for {payment.packageName}. I’ll be in touch
                 {payment.email ? ` at ${payment.email}` : ""} with a start date. The rest is due
@@ -255,12 +255,12 @@ function StartPage() {
             </>
           ) : payment?.status === "open" ? (
             <>
-              <h1 className={statusTitle}>Payment not finished</h1>
+              <h1 className={statusTitle}>Payment Not Finished</h1>
               <p className={statusText}>{payment.message}</p>
             </>
           ) : (
             <>
-              <h1 className={statusTitle}>Checking the payment</h1>
+              <h1 className={statusTitle}>Checking the Payment</h1>
               <p className={statusText}>One moment.</p>
             </>
           )}
@@ -301,7 +301,7 @@ function StartPage() {
               Start a project
             </p>
             <h1 className="mt-4 max-w-2xl font-headline text-[2.5rem] leading-[1.05] font-medium tracking-tight text-white sm:text-[3.25rem]">
-              Three steps and your build is booked in
+              Three Steps and Your Build Is Booked In
             </h1>
             <p className="mt-5 max-w-xl text-[17px] leading-relaxed text-white/70">
               Choose a package, tell me about the business and pick a start date. I’ll reply with a confirmed
@@ -551,7 +551,7 @@ function StartPage() {
               </form>
 
               <aside className="rounded-[26px] bg-[#1f1f22] p-6 sm:p-7 lg:sticky lg:top-24">
-                <h2 className="text-sm text-white/60">Your order</h2>
+                <h2 className="text-sm text-white/60">Your Order</h2>
                 <p className="mt-2 font-headline text-4xl font-medium tracking-tight text-white">{estimate.pkg.name}</p>
                 <p className="mt-1 text-sm text-white/50">{estimate.pkg.time}</p>
                 <dl className="mt-6 space-y-2.5 text-sm">
@@ -704,7 +704,7 @@ function Earlier({ orders, onOpen }: { orders: Order[]; onOpen: (order: Order) =
   if (orders.length === 0) return null;
   return (
     <section className="mt-12 border-t border-white/10 pt-8">
-      <h2 className="text-sm text-white/60">Orders on this device</h2>
+      <h2 className="text-sm text-white/60">Orders on This Device</h2>
       <ul className="mt-4 divide-y divide-white/10 border-y border-white/10">
         {orders.map((order) => (
           <li key={order.ref}>

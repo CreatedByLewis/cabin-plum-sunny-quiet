@@ -44,7 +44,7 @@ export function WorkGrid() {
             Selected work
           </p>
           <h2 className="mt-4 max-w-xl font-headline text-[2rem] leading-[1.08] font-medium tracking-tight text-white sm:text-[2.75rem]">
-            Sites built to take orders, bookings and boxes
+            Sites Built to Take Orders, Bookings and Boxes
           </h2>
 
           <ul className="mt-12 grid gap-x-10 gap-y-14 sm:mt-16 md:grid-cols-2 md:gap-y-20 lg:gap-x-24">
@@ -184,16 +184,6 @@ function WorkTile({ project }: { project: Project }) {
           ) : null}
         </div>
 
-        <ul className="absolute right-3 bottom-3 flex flex-wrap justify-end gap-1.5" aria-label="Work done">
-          {tags.map((tag) => (
-            <li
-              key={tag}
-              className="rounded-full bg-black/55 px-3 py-1.5 text-[11px] font-medium text-white/90 backdrop-blur-md"
-            >
-              {tag}
-            </li>
-          ))}
-        </ul>
         <span
           ref={dot}
           aria-hidden
@@ -211,6 +201,7 @@ function WorkTile({ project }: { project: Project }) {
         />
         {project.status === "in-progress" ? (project.soonLabel ?? "In the works") : "Live"} · {project.focus}
       </p>
+      {tags.length ? <p className="mt-1.5 text-xs text-white/45">{tags.join(", ")}</p> : null}
     </Link>
   );
 }

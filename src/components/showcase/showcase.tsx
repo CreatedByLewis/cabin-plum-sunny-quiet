@@ -889,7 +889,7 @@ export function ProjectExplorer({ project }: { project: Project }) {
         onHoverHotspot={setHoverFeature}
       />
       <div>
-        <h2 className="eyebrow">What I built</h2>
+        <h2 className="eyebrow">What I Built</h2>
         <ol className="mt-4 divide-y divide-line border-y border-line">
           {project.built.map((item, i) => {
             const on = focus === i;

@@ -1,3 +1,4 @@
+import { titleCase } from "@/lib/title-case";
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import type { Block } from "@/lib/blog";
@@ -46,13 +47,13 @@ export function Prose({ blocks }: { blocks: Block[] }) {
           case "h2":
             return (
               <h2 key={i} className="pt-6 font-display text-3xl leading-display font-medium text-ink sm:text-4xl">
-                {block.text}
+                {titleCase(block.text)}
               </h2>
             );
           case "h3":
             return (
               <h3 key={i} className="pt-2 text-xl font-medium text-ink">
-                {block.text}
+                {titleCase(block.text)}
               </h3>
             );
           case "p":
@@ -75,7 +76,7 @@ export function Prose({ blocks }: { blocks: Block[] }) {
           case "callout":
             return (
               <aside key={i} className="rounded-2xl bg-card p-5 sm:p-6">
-                <p className="text-[13px] font-medium text-signal">{block.title}</p>
+                <p className="text-[13px] font-medium text-signal">{titleCase(block.title)}</p>
                 <p className="mt-2 text-base leading-relaxed text-ink">
                   <Inline text={block.text} />
                 </p>

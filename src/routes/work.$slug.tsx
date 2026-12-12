@@ -178,7 +178,7 @@ function CaseStudy() {
 function MissingStudy() {
   return (
     <main className="mx-auto max-w-6xl px-5 py-20 sm:px-8">
-      <h1 className="font-display text-5xl text-ink">That case study isn’t here.</h1>
+      <h1 className="font-display text-5xl text-ink">That Case Study Isn’t Here.</h1>
       <div className="mt-8">
         <ButtonLink to="/" hash="work" variant="secondary">
           Back to the work

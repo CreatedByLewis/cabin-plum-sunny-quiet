@@ -177,7 +177,7 @@ function ClosingCta() {
         <div className="rounded-[28px] bg-[#3a3272] px-6 py-14 text-center sm:rounded-[36px] sm:px-12 sm:py-20">
           <p className="text-[13px] font-medium text-white/70">Got something to sell?</p>
           <h2 className="mx-auto mt-4 max-w-2xl font-display text-4xl leading-[1.05] text-white sm:text-6xl">
-            Let’s build the site that takes the order.
+            Let’s Build the Site That Takes the Order.
           </h2>
           <p className="mx-auto mt-5 max-w-md text-white/75">
             A free call, in person or on video. Nothing to pay, and no deposit until you’re sure.
@@ -331,7 +331,7 @@ function Footer() {
                 to="/privacy"
                 className="inline-flex min-h-9 items-center text-ink/85 transition-colors hover:text-signal"
               >
-                Privacy and cookies
+                Privacy and Cookies
               </Link>
             </li>
             <li>

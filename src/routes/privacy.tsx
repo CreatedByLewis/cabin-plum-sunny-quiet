@@ -12,7 +12,7 @@ export const Route = createFileRoute("/privacy")({
       description:
         "What personal details CreatedByLewis collects through its forms, which cookies the site uses, and how to change your cookie choice or use your rights under UK GDPR.",
       path: "/privacy",
-      schema: [webPage("/privacy", "Privacy and cookies"), breadcrumbs([["Privacy and cookies", "/privacy"]])],
+      schema: [webPage("/privacy", "Privacy and Cookies"), breadcrumbs([["Privacy and Cookies", "/privacy"]])],
     }),
   component: PrivacyPage,
 });
@@ -118,7 +118,7 @@ function PrivacyPage() {
     <main className="mx-auto max-w-2xl px-5 py-12 sm:px-8 sm:py-16">
       <p className="eyebrow">Privacy</p>
       <h1 className="mt-4 font-display text-5xl leading-display font-medium text-ink sm:text-6xl">
-        Privacy and cookies
+        Privacy and Cookies
       </h1>
       <p className="mt-4 text-sm text-muted">Last updated: 10 December 2026</p>
       <div className="mt-10 space-y-6">

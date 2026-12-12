@@ -34,7 +34,7 @@ const decks: Record<
 > = {
   "real-food-delivered": {
     stack: "/work/rfd-stack.webp",
-    headline: "Two ways to order from the same kitchen.",
+    headline: "Two Ways to Order From the Same Kitchen.",
     points: [
       "Build a box, or pick a calorie plan",
       "Local drops and a nationwide box",
@@ -44,7 +44,7 @@ const decks: Record<
   },
   "jkitchen-cooks": {
     stack: "/work/jk-stack.webp",
-    headline: "A Sunday menu, ordered before Friday at five.",
+    headline: "A Sunday Menu, Ordered Before Friday at Five.",
     points: [
       "This week’s plates, with calories",
       "Boxes from 6 to 15 meals",
@@ -54,7 +54,7 @@ const decks: Record<
   },
   "the-farmers-box": {
     stack: "/work/fb-stack.webp",
-    headline: "A farm box, ordered on the site.",
+    headline: "A Farm Box, Ordered on the Site.",
     points: [
       "Four sizes, contents follow the harvest",
       "Once, or every week",
@@ -64,13 +64,13 @@ const decks: Record<
   },
   "the-macro-kitchen": {
     stack: "/work/mk-stack.webp",
-    headline: "The whole week, ordered in one go.",
+    headline: "The Whole Week, Ordered in One Go.",
     points: ["A new menu every week", "Macros on every dish", "Wednesday and Saturday drops"],
     colours: ["#24301c", "#5a6840", "#f4efe6", "#d8bf86"],
   },
   zanapoli: {
     stack: "/work/zn-stack.webp",
-    headline: "Two pizza restaurants, one page.",
+    headline: "Two Pizza Restaurants, One Page.",
     points: [
       "Low Fell, with Monkseaton opening soon",
       "Book through DishCult in two taps",
@@ -80,7 +80,7 @@ const decks: Record<
   },
   tayu: {
     stack: "/work/tayu-stack.webp",
-    headline: "Four ways in, one tap each.",
+    headline: "Four Ways In, One Tap Each.",
     points: [
       "Book, collect, delivery or a gift card",
       "This week’s offers up front",
@@ -96,7 +96,7 @@ function Work() {
       <section className="mx-auto max-w-6xl px-5 pt-12 pb-6 sm:px-8 sm:pt-16">
         <p className="eyebrow">My work</p>
         <h1 className="mt-4 max-w-3xl font-display text-5xl text-ink sm:text-6xl">
-          Sites that take the order.
+          Sites That Take the Order.
         </h1>
         <p className="mt-4 max-w-xl text-muted">
           Six live sites, each built around what the business sells.

@@ -446,7 +446,7 @@ function EstimatePage() {
         </div>
 
         <aside className="hidden rounded-2xl bg-card p-5 lg:sticky lg:top-24 lg:block" aria-live="polite">
-          <h2 className="text-[13px] font-medium text-muted">Matched package</h2>
+          <h2 className="text-[13px] font-medium text-muted">Matched Package</h2>
           {estimate ? (
             <>
               <p className="mt-3 font-display text-3xl text-ink">{estimate.pkg.name}</p>
