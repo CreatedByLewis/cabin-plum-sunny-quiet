@@ -8,7 +8,7 @@ import { projects, type Project } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
 /**
- * Home-page work section: one dark panel, two staggered columns of large tiles.
+ * Home-page work section: one dark panel, a grid of tiles (three across on a desktop, two on a phone).
  * A tile rests on a brand cover (logo, with the site's hero and phone view under it).
  * Opened (hover with a mouse, or mid-screen on a phone) the cover blurs away and the site's
  * own pages show on a tilted plane in three columns, sliding up, down and up.
@@ -23,8 +23,8 @@ const BOARD: Record<string, { pages: number; phones: number }> = {
   "real-food-delivered": { pages: 6, phones: 2 },
   "the-farmers-box": { pages: 6, phones: 1 },
 };
-/** The sites shown on the home page, in order. The rest live on the Work page. */
-const FEATURED = ["zanapoli", "tayu", "the-macro-kitchen", "the-farmers-box"];
+/** The sites shown on the home page, in order. */
+const FEATURED = ["zanapoli", "tayu", "the-macro-kitchen", "the-farmers-box", "real-food-delivered", "jkitchen-cooks"];
 const featured = FEATURED.map((slug) => projects.find((p) => p.slug === slug)).filter(
   (p): p is Project => Boolean(p),
 );
@@ -39,24 +39,22 @@ export function WorkGrid() {
     <div className="mx-auto max-w-[88rem] px-2 sm:px-3">
       <div className="rounded-[28px] bg-[linear-gradient(180deg,#19191c_0%,#19191c_55%,#211a2e_100%)] px-5 pt-14 pb-14 sm:rounded-[36px] sm:px-10 sm:pt-20 sm:pb-20 lg:px-16">
         <div className="mx-auto max-w-6xl">
-          <p className="flex items-center gap-2.5 text-sm text-white/60">
-            <span className="size-2 rounded-full bg-signal" aria-hidden />
-            Selected work
-          </p>
-          <h2 className="mt-4 max-w-xl font-headline text-[2rem] leading-[1.08] font-medium tracking-tight text-white sm:text-[2.75rem]">
-            Sites Built to Take Orders, Bookings and Boxes
-          </h2>
-
-          <ul className="mt-12 grid gap-x-10 gap-y-14 sm:mt-16 md:grid-cols-2 md:gap-y-20 lg:gap-x-24">
-            {featured.map((project, i) => (
-              <li key={project.slug} className={cn(i % 2 === 1 && "md:translate-y-28")}>
-                <WorkTile project={project} />
-              </li>
-            ))}
-          </ul>
-
-          <div className="mt-14 flex justify-center md:mt-44">
-            <Link to="/work" className={cn(pillClass("light"), "group")}>
+          <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+            <div>
+              <p className="flex items-center gap-2.5 text-sm text-white/60">
+                <span className="size-2 rounded-full bg-signal" aria-hidden />
+                Selected work
+              </p>
+              <h2 className="mt-4 max-w-xl font-headline text-[2rem] leading-[1.08] font-medium tracking-tight text-white sm:text-[2.75rem]">
+                Sites Built to Take Orders and Bookings
+              </h2>
+              <p className="mt-4 max-w-md text-[15px] leading-relaxed text-white/60">
+                {featured.length} live sites, each designed and built by me.{" "}
+                <span className="[@media(hover:none)]:hidden">Hover over one to look inside.</span>
+                <span className="hidden [@media(hover:none)]:inline">Scroll to look inside each one.</span>
+              </p>
+            </div>
+            <Link to="/work" className={cn(pillClass("dark"), "group shrink-0 self-start sm:self-auto")}>
               See all work
               <ArrowUpRight
                 className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
@@ -64,6 +62,14 @@ export function WorkGrid() {
               />
             </Link>
           </div>
+
+          <ul className="mt-10 grid grid-cols-2 gap-x-3 gap-y-8 sm:mt-14 sm:gap-x-6 sm:gap-y-12 lg:grid-cols-3 lg:gap-x-8">
+            {featured.map((project) => (
+              <li key={project.slug} className="min-w-0">
+                <WorkTile project={project} />
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </div>
@@ -114,8 +120,6 @@ function WorkTile({ project }: { project: Project }) {
     dot.current.style.translate = `${event.clientX - box.left}px ${event.clientY - box.top}px`;
   };
 
-  const built = project.specs.find((s) => s.label === "Built on")?.value;
-  const tags = [project.role, built].filter(Boolean) as string[];
   const cover = entry?.colours[0] ?? "#1f1f22";
 
   return (
@@ -123,7 +127,7 @@ function WorkTile({ project }: { project: Project }) {
       to="/work/$slug"
       params={{ slug }}
       className={cn(
-        "group block rounded-[22px] transition-[opacity,translate] duration-700 ease-out focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-signal motion-reduce:transition-none",
+        "group block rounded-[16px] transition-[opacity,translate] sm:rounded-[22px] duration-700 ease-out focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-signal motion-reduce:transition-none",
         seen ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0",
       )}
     >
@@ -133,7 +137,7 @@ function WorkTile({ project }: { project: Project }) {
         onPointerMove={follow}
         onPointerEnter={(e) => e.pointerType === "mouse" && setOpen(true)}
         onPointerLeave={(e) => e.pointerType === "mouse" && setOpen(false)}
-        className="work-tile relative aspect-[1/1] overflow-hidden rounded-[22px] bg-[#0d0d0f]"
+        className="work-tile relative aspect-[1/1] overflow-hidden rounded-[16px] bg-[#0d0d0f] sm:rounded-[22px]"
       >
         {/* The board: the site's own pages on a tilted plane, three columns sliding up, down, up */}
         {seen && board ? (
@@ -187,21 +191,21 @@ function WorkTile({ project }: { project: Project }) {
         <span
           ref={dot}
           aria-hidden
-          className="work-tile-dot pointer-events-none absolute top-0 left-0 -mt-7 -ml-7 grid size-14 place-items-center rounded-full bg-white text-[#141416]"
+          className="work-tile-dot pointer-events-none absolute top-0 left-0 -mt-6 -ml-6 grid size-12 place-items-center rounded-full bg-white text-[#141416]"
         >
           <ArrowUpRight className="size-5" />
         </span>
       </div>
-      <h3 className="mt-5 font-headline text-[22px] font-medium tracking-tight text-white">{project.name}</h3>
-      <p className="mt-2 max-w-md text-[15px] leading-relaxed text-white/60">{project.summary}</p>
-      <p className="mt-4 flex items-center gap-2 text-xs text-white/45">
+      <h3 className="mt-3 font-headline text-[17px] font-medium tracking-tight text-white sm:mt-4 sm:text-xl">{project.name}</h3>
+      <p className="mt-1.5 hidden text-sm leading-relaxed text-white/60 sm:block">{project.summary}</p>
+      <p className="mt-1.5 flex items-center gap-2 text-xs text-white/45 sm:mt-3">
         <span
           className={cn("size-1.5 rounded-full", project.status === "in-progress" ? "bg-amber-400" : "bg-emerald-400")}
           aria-hidden
         />
-        {project.status === "in-progress" ? (project.soonLabel ?? "In the works") : "Live"} · {project.focus}
+        {project.status === "in-progress" ? (project.soonLabel ?? "In the works") : "Live"}
+        <span className="hidden sm:inline">· {project.focus}</span>
       </p>
-      {tags.length ? <p className="mt-1.5 text-xs text-white/45">{tags.join(", ")}</p> : null}
     </Link>
   );
 }
