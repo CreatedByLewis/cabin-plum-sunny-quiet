@@ -305,7 +305,7 @@ function StartPage() {
             </h1>
             <p className="mt-5 max-w-xl text-[17px] leading-relaxed text-white/70">
               Choose a package, tell me about the business and pick a start date. I’ll reply with a confirmed
-              date. Prices are negotiable, so say if your budget is different.
+              date. You don’t pay the balance until you’re happy with the site.
             </p>
 
             <div className="mt-10 grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_21rem] lg:gap-12">

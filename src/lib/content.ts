@@ -346,57 +346,57 @@ export const projects: Project[] = [
 export const packages: Package[] = [
   {
     id: "order",
-    name: "Shop",
+    name: "Start",
     price: 1000,
     depositUrl: "https://buy.stripe.com/28EaEQ4u0dbk9bq7Wnawo02",
     time: "About 2 weeks",
     blurb:
-      "A homepage and a store, designed around what you sell. People can land, browse and buy on a desktop or a phone.",
-    fit: "You need a shop on the site, not a page that only describes the product.",
+      "A homepage and the pages you need, designed around your business. People can enquire, book or buy on a desktop or a phone.",
+    fit: "You need a site that takes an enquiry, a booking or an order.",
     story: [
       "Every site I build is shaped around what you actually sell, and made to be clear on a desktop and a phone, so people stay and order again.",
-      "Shop is the homepage and the store. Someone lands, sees what you sell and buys it there.",
+      "Start is the homepage and the way in: an enquiry form, a booking link or a store. Someone lands, sees what you do and takes the next step there.",
     ],
     includes: [
       "A first call and a clear written brief before design begins",
       "A design made for you, built around the products you sell",
       "A homepage laid out for desktop and mobile",
-      "A store customers can buy from, with secure card payments",
+      "A way to enquire, book or buy: a form, a booking link or a store with secure card payments",
       "A custom hero image, made for your offer",
       "Copywriting, content and media for your pages",
       "Tested on real phones and computers, so people stay and come back",
       "A walkthrough, then a secure launch on your domain",
       "A bug-fix window after launch",
     ],
-    highlights: ["A homepage and a store", "Laid out for desktop and mobile", "Live on your domain"],
+    highlights: ["A homepage and the pages you need", "Enquiries, bookings or a store", "Live on your domain"],
     retainer: null,
   },
   {
     id: "box",
-    name: "Box",
+    name: "Grow",
     price: 1500,
     depositUrl: "https://buy.stripe.com/fZucMYaSo2wG5ZegsTawo03",
     time: "About 3 weeks",
     blurb:
-      "Everything in Shop, plus a postcode check and a build-a-box your customers use themselves. No monthly fee to another company for the box.",
-    fit: "Customers build the order themselves, within your limits and your cutoff.",
+      "Everything in Start, plus ordering or booking built around how you work: a delivery-area check, and a menu, box or booking flow customers use themselves. No monthly fee to another company for it.",
+    fit: "Customers put together an order or a booking themselves, within your limits.",
     story: [
-      "Box begins where Shop does: a homepage designed for you, laid out for desktop and mobile, and shaped around what you sell.",
-      "Box adds the practical pieces, starting with a postcode check, so people know you deliver to them before they start.",
-      "The build-a-box is custom. Customers put their own order together, and it belongs to you, so you’re not paying an outside company every month to use theirs.",
+      "Grow begins where Start does: a homepage designed for you, laid out for desktop and mobile, and shaped around what you sell.",
+      "Grow adds the practical pieces, starting with a delivery-area check, so people know you cover them before they start.",
+      "The ordering is custom. It might be a build-a-box, a menu or a booking flow. Customers put their own order together, and it belongs to you, so you’re not paying an outside company every month to use theirs.",
     ],
     includes: [
       "A design made for you, built around the products you sell and the way customers order",
       "A homepage laid out for desktop and mobile",
-      "A postcode check, so people know if you deliver to them",
+      "A delivery-area check, so people know if you cover them",
       "A custom hero image, made for this offer",
-      "A custom build-a-box, so customers can put their own order together",
-      "The box is yours. No monthly fee to an outside builder",
+      "Custom ordering or booking, such as a build-a-box or a menu, so customers can put their own order together",
+      "The ordering is yours. No monthly fee to an outside tool",
       "Built to be clear and easy to use, so a half-finished order is still easy to complete",
       "Copywriting, content and media for your pages",
       "Launched on your domain, with a bug-fix window after launch",
     ],
-    highlights: ["Everything in Shop", "Postcode delivery check", "Your own build-a-box, no monthly fee"],
+    highlights: ["Everything in Start", "Delivery-area check", "Custom ordering or booking, no monthly fee"],
     retainer: null,
   },
   {
@@ -407,15 +407,15 @@ export const packages: Package[] = [
     time: "About 4 weeks",
     featured: true,
     blurb:
-      "Everything in Shop and Box, taken further: planning before design, subscriptions, links to the tools you already use, set-up for Google, and a full handover with support after launch.",
+      "Everything in Start and Grow, taken further: planning before design, subscriptions, links to the tools you already use, set-up for Google, and a full handover with support after launch.",
     fit: "You want everything handled, from planning to support, with customers coming back on a subscription.",
     story: [
       "Stay starts with planning. We look at who your customers are, what they need to do on the site and how the pages should be organised, then agree it all in a clear written brief before any design begins.",
-      "The design is made for your brand and built to turn visitors into orders, with agreed rounds of changes. It includes everything in Shop and Box, with a build-a-box your customers use themselves and no monthly fee to another company.",
+      "The design is made for your brand and built to turn visitors into orders, with agreed rounds of changes. It includes everything in Start and Grow, with ordering your customers use themselves and no monthly fee to another company.",
       "The site is built so you can edit it yourself, and connected to what you need: weekly or monthly subscriptions, your customer list, booking tools and card payments. It’s set up for Google, made fast, and has visitor tracking in place. Every page is tested on real phones and computers before launch.",
     ],
     includes: [
-      "Everything in Shop and Box, including your own build-a-box with no monthly app fee",
+      "Everything in Start and Grow, including your own custom ordering with no monthly app fee",
       "Planning: who your customers are, what they need to do on the site and how the pages are organised, agreed in a clear written brief before design begins",
       "A design made for your brand and built to turn visitors into orders, with agreed rounds of changes",
       "A site you can edit yourself, connected to weekly or monthly subscriptions, your customer list, booking tools and card payments",
@@ -424,7 +424,7 @@ export const packages: Package[] = [
       "Testing, launch and handover: tested on real phones and computers, a secure launch on your domain, every file and login handed over, and a walkthrough for your team",
       "Support after launch: a bug-fix window once the site is live, with Partner as an optional monthly care plan for hosting, backups, security updates and small edits",
     ],
-    highlights: ["Everything in Box, plus planning before design", "Subscriptions, linked to your customer list", "Set up for Google, with a full handover"],
+    highlights: ["Everything in Grow, plus planning before design", "Subscriptions, linked to your customer list", "Set up for Google, with a full handover"],
     retainer: null,
   },
 ];
@@ -439,8 +439,8 @@ export const practice = [
     body: "People can check you deliver to them, build their order and pay securely on their phone, without having to call you.",
   },
   {
-    title: "The Box Is Yours",
-    body: "On Box and Stay, customers put the order together themselves. It’s a custom build for your menu, and you don’t pay another company a monthly fee to use theirs.",
+    title: "The Ordering Is Yours",
+    body: "On Grow and Stay, customers put the order or booking together themselves. It’s built for your menu, products or services, and you don’t pay another company a monthly fee to use theirs.",
   },
   {
     title: "They Come Back",
@@ -466,7 +466,7 @@ export const timelines = [
 export const faqs = [
   {
     q: "Are the prices fixed?",
-    a: "No, they’re negotiable. Tell me your budget and I’ll shape the work to fit.",
+    a: "They’re “from” prices. The exact figure depends on what your site needs, and I confirm it after we’ve talked. If your budget is lower, we reduce what’s included.",
   },
   {
     q: "Can we talk it through first?",
@@ -474,7 +474,7 @@ export const faqs = [
   },
   {
     q: "How do I pay?",
-    a: "25% to start and the rest when the site goes live. You can spread the cost with flexible payment options, which helps if you’re a small or new business. Partner, if you want it, is £150 a month for six months after launch.",
+    a: "25% to start. The balance is only due once the site is live and you’re happy with it, meaning it does what we agreed in the brief, after the rounds of changes we set at the start. You can spread the cost with flexible payment options, which helps if you’re a small or new business. Partner, if you want it, is £150 a month for six months after launch.",
   },
   {
     q: "Will I hear from you during the build?",
@@ -493,12 +493,12 @@ export const faqs = [
     a: "I’m based in the North East and work with businesses in Newcastle and across the UK. We can meet in person around the North East, or on a video call if that suits.",
   },
   {
-    q: "Do I still pay for a build-a-box tool?",
-    a: "Not on Box or Stay. The box is made for your products and it stays yours, so there’s no monthly fee to an outside company.",
+    q: "Do I still pay a monthly fee for an ordering tool?",
+    a: "Not on Grow or Stay. The ordering is made for your products or services and it stays yours, so there’s no monthly fee to an outside company.",
   },
   {
     q: "What happens if someone leaves the checkout?",
-    a: "On Stay, checkout, payment and the follow-up are built in, so a half-finished order is less likely to disappear. On Shop and Box we can add that if the business needs it.",
+    a: "On Stay, checkout, payment and the follow-up are built in, so a half-finished order is less likely to disappear. On Start and Grow we can add that if the business needs it.",
   },
 ];
 

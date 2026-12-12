@@ -18,7 +18,7 @@ const localFaqs = [
   },
   {
     q: "How much does a website cost?",
-    a: `Packages start at ${formatGBP(packages[0].price)} for Shop, ${formatGBP(packages[1].price)} for Box and ${formatGBP(packages[2].price)} for Stay. Prices are a starting point and negotiable. You pay 25% to start and the rest when the site goes live, and you can spread the cost.`,
+    a: `Packages start at ${formatGBP(packages[0].price)} for Start, ${formatGBP(packages[1].price)} for Grow and ${formatGBP(packages[2].price)} for Stay. These are “from” prices, and I confirm the exact figure after we’ve talked. You pay 25% to start, and the balance only once the site is live and you’re happy with it. You can spread the cost.`,
   },
   {
     q: "How long does a new website take?",

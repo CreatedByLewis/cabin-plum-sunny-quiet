@@ -332,9 +332,9 @@ export const sendPrices = createServerFn({ method: "POST" })
     }
 
     const summaries: Record<string, string> = {
-      order: "A homepage and a store.",
-      box: "A postcode check and a build-a-box you own.",
-      complete: "The box, subscriptions, search and a refresh of your branding.",
+      order: "A homepage and a way to enquire, book or buy.",
+      box: "A delivery-area check and custom ordering or booking you own.",
+      complete: "Custom ordering, subscriptions, search and a refresh of your branding.",
     };
     const priceRows = packages.map((pkg) => ({
       name: pkg.name,
@@ -354,9 +354,9 @@ export const sendPrices = createServerFn({ method: "POST" })
       subject: `Prices: ${email}`,
       heading: "The prices.",
       paragraphs: [
-        "25% now, the rest when the site goes live.",
+        "25% now. The balance is only due once the site is live and you’re happy with it.",
         "Partner is optional: £150 a month for six months after launch. It covers product changes, fixes and one improvement a month, and isn’t included in the build price.",
-        "Prices are negotiable. If your budget is different, call 07484 686442.",
+        "These are “from” prices. I’ll confirm the exact figure once I know what your site needs. Questions? Call 07484 686442.",
         "Lewis",
       ],
       prices: priceRows,

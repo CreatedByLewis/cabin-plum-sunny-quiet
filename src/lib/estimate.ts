@@ -21,18 +21,18 @@ export function jobsFor(_hasSite: HasSite | null) {
   return [
     {
       id: "ordering" as const,
-      title: "A home page and a store",
-      detail: "People land, browse and buy. That’s Shop.",
+      title: "Enquiries, bookings or a store",
+      detail: "People land, see what you do, and enquire, book or buy. That’s Start.",
     },
     {
       id: "box" as const,
-      title: "A custom build-a-box",
-      detail: "Customers build the order themselves, with a postcode check and a hero made for the offer.",
+      title: "Custom ordering or booking",
+      detail: "Customers put the order or booking together themselves, with a delivery-area check. That’s Grow.",
     },
     {
       id: "full" as const,
-      title: "The box, and a subscription",
-      detail: "Everything in Shop and Box, plus weekly or monthly subscriptions to keep customers coming back, and a refresh of your branding.",
+      title: "All of that, plus subscriptions",
+      detail: "Everything in Start and Grow, plus weekly or monthly subscriptions to keep customers coming back, and a refresh of your branding.",
     },
   ];
 }
@@ -45,7 +45,7 @@ export function recommend(answers: EstimateAnswers): PackageId | null {
 }
 
 export function why(id: PackageId) {
-  if (id === "order") return "Shop. A homepage and a store, so people can buy what you sell.";
-  if (id === "box") return "Box. A postcode check and a build-a-box you own.";
-  return "Stay. Everything in Shop and Box, plus weekly or monthly subscriptions to keep customers coming back, and a refresh of your branding.";
+  if (id === "order") return "Start. A homepage and a way to enquire, book or buy.";
+  if (id === "box") return "Grow. A delivery-area check and custom ordering or booking you own.";
+  return "Stay. Everything in Start and Grow, plus weekly or monthly subscriptions to keep customers coming back, and a refresh of your branding.";
 }

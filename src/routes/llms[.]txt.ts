@@ -20,7 +20,7 @@ function build() {
     "- One person designs and builds every site, from the first call to launch. No account managers and no templates.",
     "- Platforms: Shopify, WordPress and WooCommerce, or a custom build.",
     "- Specialisms: food, meal prep and subscription brands, farms and veg boxes, personal trainers, and any business that takes orders online.",
-    "- Payment: 25% deposit, the rest at launch. Flexible payment options. Prices are a starting point and negotiable.",
+    "- Payment: 25% deposit, the rest at launch. Flexible payment options. Prices shown are “from” prices, confirmed after a call. The balance is due only when the client is happy with the site.",
     "- Free consultation in person or by video call before anything is built.",
     "- Contact: hello@createdbylewis.com, +44 7484 686442, Instagram @createdbylewis.",
     "",

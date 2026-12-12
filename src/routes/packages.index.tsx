@@ -12,7 +12,7 @@ export const Route = createFileRoute("/packages/")({
   head: () => seo({
     title: "Website Design Packages & Prices from £1,000 | CreatedByLewis",
     description:
-      "Website design packages for businesses that sell: Shop from £1,000, Box from £1,500, Stay from £2,000. 25% deposit, flexible payments, prices negotiable.",
+      "Website design packages for businesses that sell: Start from £1,000, Grow from £1,500, Stay from £2,000. 25% deposit, and the balance only when you’re happy.",
     path: "/packages",
     schema: [
       webPage("/packages", "Website design packages and prices"),
@@ -81,7 +81,7 @@ function PackagesPage() {
             </div>
             <p className="mt-5 text-[15px] leading-relaxed text-white/70">{partner.detail}</p>
             <p className="mt-5 border-t border-white/10 pt-5 text-sm leading-relaxed text-white/55">
-              It sits on top of Shop, Box or Stay, for a minimum of six months. It covers the day-to-day running of
+              It sits on top of Start, Grow or Stay, for a minimum of six months. It covers the day-to-day running of
               the site, and it isn’t hidden inside the build price.
             </p>
           </div>
@@ -154,7 +154,7 @@ function PackagesPage() {
 }
 
 const paying = [
-  { title: "25% to start", body: "Pay a quarter to begin, and the rest when the site goes live." },
+  { title: "25% to Start", body: "Pay a quarter to begin. The balance is only due once the site is live and does what we agreed in the brief, after the rounds of changes we set at the start." },
   { title: "Spread the cost", body: "Flexible payment options, which helps if you’re a small or new business." },
-  { title: "A starting point", body: "The prices are negotiable. If your budget is different, we’ll look at what fits." },
+  { title: "Priced From", body: "Each price is where that package starts. I confirm the exact figure after we’ve talked. If your budget is lower, we reduce what’s included." },
 ];

@@ -458,7 +458,7 @@ function EstimatePage() {
                 </p>
               ) : null}
               <p className="mt-4 border-t border-line pt-4 text-sm text-muted">
-                25% to start, {formatGBP(estimate.deposit)}. The rest when it goes live.
+                25% to start, {formatGBP(estimate.deposit)}. The rest when it’s live and you’re happy with it.
               </p>
             </>
           ) : (
@@ -467,7 +467,7 @@ function EstimatePage() {
             </p>
           )}
           <p className="mt-4 text-xs leading-relaxed text-muted">
-            Prices are negotiable.{" "}
+            These are “from” prices.{" "}
             <Link to="/packages" className="text-ink underline decoration-line underline-offset-4">
               See every package
             </Link>

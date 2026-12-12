@@ -1190,7 +1190,7 @@ export const posts: Post[] = [
       },
       {
         type: "p",
-        text: "Subscriptions are part of my Stay package, alongside a postcode check and a custom build-a-box with no monthly fee to an outside company. You can compare what’s included on my [packages page](/packages) or get a quick figure from the [estimate tool](/estimate). If you’d rather talk it through, [book a free consultation](/book) and I’ll tell you honestly whether subscriptions suit your business and the simplest way to set them up.",
+        text: "Subscriptions are part of my Stay package, alongside a delivery-area check and a custom build-a-box with no monthly fee to an outside company. You can compare what’s included on my [packages page](/packages) or get a quick figure from the [estimate tool](/estimate). If you’d rather talk it through, [book a free consultation](/book) and I’ll tell you honestly whether subscriptions suit your business and the simplest way to set them up.",
       },
     ],
     sources: [
@@ -1414,7 +1414,7 @@ export const posts: Post[] = [
       },
       {
         type: "p",
-        text: "You can [see the meal prep sites I’ve built](/work), or look at my [packages](/packages), where Box adds the postcode check and a custom build-a-box and Stay adds subscriptions on top. If you’d like to talk it through, [book a free consultation](/book). I’m based in the North East and can meet in person or on a video call, and I’ll tell you honestly what your kitchen needs and what it doesn’t.",
+        text: "You can [see the meal prep sites I’ve built](/work), or look at my [packages](/packages), where Grow adds the postcode check and a custom build-a-box and Stay adds subscriptions on top. If you’d like to talk it through, [book a free consultation](/book). I’m based in the North East and can meet in person or on a video call, and I’ll tell you honestly what your kitchen needs and what it doesn’t.",
       },
     ],
     sources: [
@@ -1802,14 +1802,14 @@ export const posts: Post[] = [
       {
         type: "list",
         items: [
-          "**Shop, from £1,000, about 2 weeks.** A bespoke homepage and a store, designed around what you sell, laid out for desktop and mobile and launched on your domain.",
-          "**Box, from £1,500, about 3 weeks.** Everything in Shop, plus a postcode check and a build-a-box your customers use themselves.",
-          "**Stay, from £2,000, about 4 weeks.** Everything in Box, plus weekly or monthly subscriptions, search-ready copy and a refresh of your branding.",
+          "**Start, from £1,000, about 2 weeks.** A homepage and a way to enquire, book or buy, designed around your business, laid out for desktop and mobile and launched on your domain.",
+          "**Grow, from £1,500, about 3 weeks.** Everything in Start, plus a delivery-area check and custom ordering or booking your customers use themselves.",
+          "**Stay, from £2,000, about 4 weeks.** Everything in Grow, plus weekly or monthly subscriptions, search-ready copy and a refresh of your branding.",
         ],
       },
       {
         type: "p",
-        text: "The prices are a starting point, and they’re negotiable. Tell me your budget and I’ll shape the work to fit it. Payment is 25% to start and the rest when the site goes live, with flexible options to spread the cost. If you want ongoing help, Partner is £150 a month for six months after launch and covers product and menu changes, fixes and one planned improvement a month. Your platform plan, domain and card fees are separate from the build, so include them in your first year’s budget.",
+        text: "These are “from” prices, and I confirm the exact figure once I know what your site needs. Payment is 25% to start, and the balance only once the site is live and you’re happy with it, with flexible options to spread the cost. If you want ongoing help, Partner is £150 a month for six months after launch and covers product and menu changes, fixes and one planned improvement a month. Your platform plan, domain and card fees are separate from the build, so include them in your first year’s budget.",
       },
 
       { type: "h2", text: "How to Budget for Your Website" },

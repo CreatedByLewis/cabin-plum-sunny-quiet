@@ -145,8 +145,8 @@ function Home() {
               </div>
               <PackageTiers />
               <p className="mt-8 max-w-2xl text-sm leading-relaxed text-white/55">
-                Each one is shaped around your business. Pay 25% to start and the rest when the site goes live, or
-                spread the cost. Prices are negotiable.
+                Each one is shaped around your business. Pay 25% to start, and nothing more until the site is live and
+                you’re happy with it. You can also spread the cost.
               </p>
             </div>
           </div>

@@ -15,14 +15,14 @@ export const STANDARD = [
   "Launched on your domain",
 ];
 
-/** What each step up adds. Order matches `packages`: Shop, Box, Stay. */
+/** What each step up adds. Order matches `packages`: Start, Grow, Stay. */
 const ROWS: { label: string; has: [boolean, boolean, boolean] }[] = [
-  { label: "A store with secure payments", has: [true, true, true] },
+  { label: "Enquiries, bookings or a store with secure payments", has: [true, true, true] },
   { label: "Custom hero image", has: [true, true, true] },
   { label: "Copywriting, content and media", has: [true, true, true] },
   { label: "Bug-fix window after launch", has: [true, true, true] },
-  { label: "Postcode delivery check", has: [false, true, true] },
-  { label: "Your own build-a-box, no monthly app fee", has: [false, true, true] },
+  { label: "Delivery-area check", has: [false, true, true] },
+  { label: "Custom ordering or booking, no monthly app fee", has: [false, true, true] },
   { label: "Planning before design", has: [false, false, true] },
   { label: "Subscriptions, customer list and booking links", has: [false, false, true] },
   { label: "Set up for Google, with visitor tracking", has: [false, false, true] },
@@ -61,7 +61,8 @@ export function PackageTiers() {
                 <span className="rounded-full bg-signal px-3 py-1 text-xs font-semibold text-white">Most popular</span>
               ) : null}
             </div>
-            <p className="mt-5 font-headline text-[3.25rem] leading-none font-medium tracking-tight tabular-nums lg:text-6xl">
+            <p className={cn("mt-5 text-sm", p.featured ? "text-black/60" : "text-white/55")}>From</p>
+            <p className="mt-1 font-headline text-[3.25rem] leading-none font-medium tracking-tight tabular-nums lg:text-6xl">
               {gbp(p.price)}
             </p>
             <p className={cn("mt-3 text-sm", p.featured ? "text-black/60" : "text-white/55")}>
@@ -113,6 +114,7 @@ export function PackageCompare() {
               ) : null}
             </p>
             <p className="mt-1 font-headline text-[13px] font-medium tracking-tight tabular-nums sm:mt-3 sm:text-4xl">
+              <span className="mr-1 hidden text-base font-normal opacity-60 sm:inline">From</span>
               {gbp(p.price)}
             </p>
             <p className={cn("mt-1 hidden text-sm sm:block", p.featured ? "text-black/60" : "text-white/55")}>{p.time}</p>
@@ -146,7 +148,7 @@ export function PackageCompare() {
 
       {/* Buttons: in the columns on desktop, stacked under the table on phones */}
       <div className={cn("hidden border-t border-white/[0.07] sm:grid", cols)}>
-        <p className="px-7 py-5 text-sm text-white/55">Pay 25% to start, the rest at launch</p>
+        <p className="px-7 py-5 text-sm text-white/55">Pay 25% to start, the rest when you’re happy</p>
         {packages.map((p) => (
           <p key={p.id} className={cn("px-4 py-5", p.featured && "bg-white")}>
             <Link to="/packages/$id" params={{ id: p.id }} className={cn(pillClass(p.featured ? "dark" : "light"), "w-full !px-3 !text-sm")}>
@@ -156,11 +158,11 @@ export function PackageCompare() {
         ))}
       </div>
       <div className="grid gap-2 border-t border-white/[0.07] p-4 sm:hidden">
-        <p className="pb-1 text-[13px] text-white/55">Pay 25% to start, the rest at launch</p>
+        <p className="pb-1 text-[13px] text-white/55">Pay 25% to start, the rest when you’re happy</p>
         {packages.map((p) => (
           <Link key={p.id} to="/packages/$id" params={{ id: p.id }} className={cn(pillClass(p.featured ? "light" : "dark"), "w-full justify-between")}>
             <span>See {p.name}</span>
-            <span className="tabular-nums">{gbp(p.price)}</span>
+            <span className="tabular-nums">from {gbp(p.price)}</span>
           </Link>
         ))}
       </div>

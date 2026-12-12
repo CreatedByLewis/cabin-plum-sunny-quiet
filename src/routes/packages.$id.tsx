@@ -62,7 +62,10 @@ function PackagePage() {
         <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted">{pkg.blurb}</p>
 
         <div className="mt-8 flex flex-wrap items-end gap-x-8 gap-y-2">
-          <p className="font-display text-5xl tabular-nums text-ink">{formatGBP(pkg.price)}</p>
+          <p className="font-display text-5xl tabular-nums text-ink">
+            <span className="mr-2 text-lg text-muted">From</span>
+            {formatGBP(pkg.price)}
+          </p>
           <p className="pb-1 text-sm text-muted">{formatGBP(Math.round(pkg.price * 0.25))} to start</p>
           {pkg.retainer ? (
             <p className="pb-1 text-sm font-medium text-ink">
