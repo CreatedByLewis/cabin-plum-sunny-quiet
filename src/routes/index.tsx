@@ -31,7 +31,7 @@ const BUILT_FOR = [
 
 export const Route = createFileRoute("/")({
   head: () => seo({
-    title: "Ecommerce Web Designer in Newcastle & the UK | CreatedByLewis",
+    title: "CreatedByLewis | Web Designer",
     description:
       "Bespoke ecommerce websites for businesses that sell, from a web designer in the North East working across Newcastle and the UK. Shopify, WordPress or custom.",
     path: "/",
