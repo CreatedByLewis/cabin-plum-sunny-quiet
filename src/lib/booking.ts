@@ -41,12 +41,96 @@ export function londonNow(offsetMinutes = 0): string {
 
 export const dayKey = (y: number, m: number, d: number) => `${y}-${pad(m)}-${pad(d)}`;
 
-/** Monday to Friday only. `date` is 'YYYY-MM-DD'. */
+const iso = (date: Date) => date.toISOString().slice(0, 10);
+const utc = (y: number, m: number, d: number) => new Date(Date.UTC(y, m - 1, d));
+const addDays = (date: Date, n: number) => new Date(date.getTime() + n * 86_400_000);
+
+/** Easter Sunday (Gregorian calendar, the anonymous / Meeus method). */
+function easterSunday(year: number): Date {
+  const a = year % 19;
+  const b = Math.floor(year / 100);
+  const c = year % 100;
+  const d = Math.floor(b / 4);
+  const e = b % 4;
+  const f = Math.floor((b + 8) / 25);
+  const g = Math.floor((b - f + 1) / 3);
+  const h = (19 * a + b - d - g + 15) % 30;
+  const i = Math.floor(c / 4);
+  const k = c % 4;
+  const l = (32 + 2 * e + 2 * i - h - k) % 7;
+  const m = Math.floor((a + 11 * h + 22 * l) / 451);
+  const month = Math.floor((h + l - 7 * m + 114) / 31);
+  const day = ((h + l - 7 * m + 114) % 31) + 1;
+  return utc(year, month, day);
+}
+
+/** The first or last Monday of a month. */
+function monday(year: number, month: number, which: "first" | "last"): Date {
+  if (which === "first") {
+    const first = utc(year, month, 1);
+    return addDays(first, (8 - first.getUTCDay()) % 7);
+  }
+  const last = utc(year, month + 1, 0);
+  return addDays(last, -((last.getUTCDay() + 6) % 7));
+}
+
+/**
+ * Days with no calls: the bank holidays in England and Wales, worked out by the same rules
+ * GOV.UK uses (a holiday on a weekend moves to the next weekday), plus Christmas Eve and
+ * New Year's Eve. Easter Sunday is a Sunday, so it's already closed.
+ */
+function closedDays(year: number): Set<string> {
+  const days = new Set<string>();
+  const add = (date: Date) => days.add(iso(date));
+  const isWeekend = (date: Date) => date.getUTCDay() === 0 || date.getUTCDay() === 6;
+
+  // New Year's Day, or the Monday after when it falls at a weekend
+  let newYear = utc(year, 1, 1);
+  while (isWeekend(newYear)) newYear = addDays(newYear, 1);
+  add(newYear);
+
+  const easter = easterSunday(year);
+  add(addDays(easter, -2)); // Good Friday
+  add(addDays(easter, 1)); // Easter Monday
+  add(monday(year, 5, "first")); // Early May bank holiday
+  add(monday(year, 5, "last")); // Spring bank holiday
+  add(monday(year, 8, "last")); // Summer bank holiday
+
+  // Christmas Day and Boxing Day, each moved to the next free weekday when at a weekend
+  const taken = new Set<string>();
+  for (const day of [25, 26]) {
+    let date = utc(year, 12, day);
+    while (isWeekend(date) || taken.has(iso(date))) date = addDays(date, 1);
+    taken.add(iso(date));
+    add(date);
+  }
+
+  add(utc(year, 12, 24)); // Christmas Eve
+  add(utc(year, 12, 31)); // New Year's Eve
+  return days;
+}
+
+const closedCache = new Map<number, Set<string>>();
+/** Is `date` ('YYYY-MM-DD') a bank holiday or another day off? */
+export function isClosedDay(date: string): boolean {
+  const year = Number(date.slice(0, 4));
+  if (!closedCache.has(year)) closedCache.set(year, closedDays(year));
+  return closedCache.get(year)!.has(date);
+}
+
+/**
+ * Monday to Friday, not a bank holiday, Christmas Eve or New Year's Eve.
+ * One-off days off can go in EXTRA_CLOSED below. `date` is 'YYYY-MM-DD'.
+ */
 export function isCallDay(date: string): boolean {
   const [y, m, d] = date.split("-").map(Number);
   const weekday = new Date(Date.UTC(y, m - 1, d)).getUTCDay();
-  return weekday >= 1 && weekday <= 5;
+  if (weekday < 1 || weekday > 5) return false;
+  return !isClosedDay(date) && !EXTRA_CLOSED.includes(date);
 }
+
+/** One-off days off, as 'YYYY-MM-DD' (holidays, appointments). */
+export const EXTRA_CLOSED: string[] = [];
 
 /** Is this a real slot that can still be booked (ignoring whether someone has taken it)? */
 export function isOpenSlot(startsAt: string): boolean {
