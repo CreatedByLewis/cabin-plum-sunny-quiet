@@ -23,6 +23,7 @@ import { Route as StartRouteImport } from './routes/start'
 import { Route as SupportRouteImport } from './routes/support'
 import { Route as TechnicalSeoRouteImport } from './routes/technical-seo'
 import { Route as WebDesignerNewcastleRouteImport } from './routes/web-designer-newcastle'
+import { Route as WebsiteCheckRouteImport } from './routes/website-check'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as PackagesIndexRouteImport } from './routes/packages.index'
@@ -102,6 +103,11 @@ const WebDesignerNewcastleRoute = WebDesignerNewcastleRouteImport.update({
   path: '/web-designer-newcastle',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WebsiteCheckRoute = WebsiteCheckRouteImport.update({
+  id: '/website-check',
+  path: '/website-check',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BlogIndexRoute = BlogIndexRouteImport.update({
   id: '/blog/',
   path: '/blog/',
@@ -153,6 +159,7 @@ export interface FileRoutesByFullPath {
   '/support': typeof SupportRoute
   '/technical-seo': typeof TechnicalSeoRoute
   '/web-designer-newcastle': typeof WebDesignerNewcastleRoute
+  '/website-check': typeof WebsiteCheckRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/packages/$id': typeof PackagesIdRoute
   '/portion/docs': typeof PortionDocsRoute
@@ -176,6 +183,7 @@ export interface FileRoutesByTo {
   '/support': typeof SupportRoute
   '/technical-seo': typeof TechnicalSeoRoute
   '/web-designer-newcastle': typeof WebDesignerNewcastleRoute
+  '/website-check': typeof WebsiteCheckRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/packages/$id': typeof PackagesIdRoute
   '/portion/docs': typeof PortionDocsRoute
@@ -200,6 +208,7 @@ export interface FileRoutesById {
   '/support': typeof SupportRoute
   '/technical-seo': typeof TechnicalSeoRoute
   '/web-designer-newcastle': typeof WebDesignerNewcastleRoute
+  '/website-check': typeof WebsiteCheckRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/packages/$id': typeof PackagesIdRoute
   '/portion/docs': typeof PortionDocsRoute
@@ -225,6 +234,7 @@ export interface FileRouteTypes {
     | '/support'
     | '/technical-seo'
     | '/web-designer-newcastle'
+    | '/website-check'
     | '/blog/$slug'
     | '/packages/$id'
     | '/portion/docs'
@@ -248,6 +258,7 @@ export interface FileRouteTypes {
     | '/support'
     | '/technical-seo'
     | '/web-designer-newcastle'
+    | '/website-check'
     | '/blog/$slug'
     | '/packages/$id'
     | '/portion/docs'
@@ -271,6 +282,7 @@ export interface FileRouteTypes {
     | '/support'
     | '/technical-seo'
     | '/web-designer-newcastle'
+    | '/website-check'
     | '/blog/$slug'
     | '/packages/$id'
     | '/portion/docs'
@@ -295,6 +307,7 @@ export interface RootRouteChildren {
   SupportRoute: typeof SupportRoute
   TechnicalSeoRoute: typeof TechnicalSeoRoute
   WebDesignerNewcastleRoute: typeof WebDesignerNewcastleRoute
+  WebsiteCheckRoute: typeof WebsiteCheckRoute
   BlogSlugRoute: typeof BlogSlugRoute
   PackagesIdRoute: typeof PackagesIdRoute
   PortionDocsRoute: typeof PortionDocsRoute
@@ -404,6 +417,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WebDesignerNewcastleRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/website-check': {
+      id: '/website-check'
+      path: '/website-check'
+      fullPath: '/website-check'
+      preLoaderRoute: typeof WebsiteCheckRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/blog/': {
       id: '/blog/'
       path: '/blog'
@@ -472,6 +492,7 @@ const rootRouteChildren: RootRouteChildren = {
   SupportRoute: SupportRoute,
   TechnicalSeoRoute: TechnicalSeoRoute,
   WebDesignerNewcastleRoute: WebDesignerNewcastleRoute,
+  WebsiteCheckRoute: WebsiteCheckRoute,
   BlogSlugRoute: BlogSlugRoute,
   PackagesIdRoute: PackagesIdRoute,
   PortionDocsRoute: PortionDocsRoute,

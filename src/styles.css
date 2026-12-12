@@ -653,6 +653,11 @@ html[data-menu-open] { overflow: hidden; overscroll-behavior: none; }
   .work-col { animation: none; }
 }
 
+/* Website check: each new question slides up into place */
+.check-ask { animation: check-ask 320ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@keyframes check-ask { from { opacity: 0; transform: translateY(12px); } }
+@media (prefers-reduced-motion: reduce) { .check-ask { animation: none; } }
+
 /* Reviews: the chosen review settles in */
 .review-in { animation: review-in 380ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 @keyframes review-in { from { opacity: 0; transform: translateY(10px); } }

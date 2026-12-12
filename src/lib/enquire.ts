@@ -1,5 +1,13 @@
 import { createServerFn } from "@tanstack/react-start";
 import { formatGBP, packages } from "@/lib/content";
+import {
+  CHECK_STEPS,
+  checkAnswer,
+  displayWebsite,
+  normaliseMobile,
+  normaliseWebsite,
+  type CheckAnswers,
+} from "@/lib/website-check";
 
 const INBOX = "hello@createdbylewis.com";
 const PHONE = "07484 686442";
@@ -353,6 +361,61 @@ export const sendPrices = createServerFn({ method: "POST" })
       ],
       prices: priceRows,
     });
+  });
+
+export type WebsiteCheckInput = CheckAnswers & { company?: string; startedAt?: number };
+
+/** A request for Lewis to check someone's website personally. */
+export const requestWebsiteCheck = createServerFn({ method: "POST" })
+  .inputValidator((input: WebsiteCheckInput) => input)
+  .handler(async ({ data }) => {
+    // the hidden field only bots fill in: pretend it worked
+    if (data.company?.trim()) return { ok: true as const, message: "" };
+    if (data.startedAt && Date.now() - data.startedAt < 4000) {
+      return { ok: false as const, message: "Wait a moment, then send it again." };
+    }
+    for (const step of CHECK_STEPS) {
+      const problem = checkAnswer(step.field, String(data[step.field] ?? ""));
+      if (problem) return { ok: false as const, message: problem, field: step.field };
+    }
+
+    const website = normaliseWebsite(data.website) as string;
+    const mobile = normaliseMobile(data.mobile) as string;
+    const first = clip(data.firstName, 60);
+    const name = `${first} ${clip(data.lastName, 60)}`;
+    const business = clip(data.business, 160);
+    const location = clip(data.location, 120);
+    const email = clip(data.email, 200);
+    const site = displayWebsite(website);
+
+    const message = [
+      `Website: ${website}`,
+      `Name: ${name}`,
+      `Business: ${business}`,
+      `Location: ${location}`,
+      `Email: ${email}`,
+      `Mobile: ${mobile}`,
+    ].join("\n");
+
+    try {
+      return await postToInbox({
+        kind: "website-check",
+        name,
+        email,
+        phone: mobile,
+        business,
+        message,
+        subject: `Website check: ${business} (${site})`,
+        heading: "Your website check is booked in.",
+        paragraphs: [
+          `Thanks, ${first}. I'll go through ${site} myself: how quickly it loads on a phone, what Google sees, and how easy it is to order, book or get in touch.`,
+          `You'll get my review by email within 48 hours. If anything's urgent, call ${PHONE}.`,
+          "Lewis",
+        ],
+      });
+    } catch {
+      return { ok: false as const, message: "That didn’t send. Try again in a moment." };
+    }
   });
 
 function postToInbox(input: {

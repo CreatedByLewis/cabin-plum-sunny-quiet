@@ -3,6 +3,7 @@ import { cn } from "@/lib/utils";
 import { PackageTiers } from "@/components/package-tiers";
 import { pillClass } from "@/components/ui/pill";
 import { WorkGrid } from "@/components/work-grid";
+import { WebsiteCheckForm } from "@/components/website-check-form";
 import { HeroGradient } from "@/components/hero-gradient";
 import { WordRoll } from "@/components/word-roll";
 import { createFileRoute, Link } from "@tanstack/react-router";
@@ -117,6 +118,30 @@ function Home() {
 
       <section id="work" className="relative z-10 scroll-mt-20 pb-6 sm:pb-10">
         <WorkGrid />
+      </section>
+
+      <section id="website-check" className="scroll-mt-20 pb-6 sm:pb-10">
+        <div className="mx-auto max-w-[88rem] px-2 sm:px-3">
+          <div className="grid items-center gap-8 rounded-[28px] bg-[linear-gradient(135deg,#2b2357_0%,#1d1a33_55%,#19191c_100%)] px-5 py-10 sm:rounded-[36px] sm:px-10 sm:py-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,28rem)] lg:gap-14 lg:px-16">
+            <div>
+              <p className="flex items-center gap-2.5 text-sm text-white/60">
+                <span className="size-2 rounded-full bg-signal" aria-hidden />
+                Free website check
+              </p>
+              <h2 className="mt-4 max-w-md font-headline text-[2rem] leading-[1.08] font-medium tracking-tight text-white sm:text-[2.5rem]">
+                Find out what I’d change on your site
+              </h2>
+              <p className="mt-4 max-w-md text-[15px] leading-relaxed text-white/70">
+                I’ll review your website myself, free and with no obligation. You’ll get a full written review of its
+                design and ease of use, its speed, and how well it’s set up for Google.
+              </p>
+            </div>
+            <div className="rounded-[24px] bg-[#111114]/70 p-3 sm:p-4">
+              <WebsiteCheckForm teaser />
+              <p className="mt-3 px-2 text-[13px] text-white/50">Checked by me, not a robot. Your review within 48 hours.</p>
+            </div>
+          </div>
+        </div>
       </section>
 
       <Testimonials />

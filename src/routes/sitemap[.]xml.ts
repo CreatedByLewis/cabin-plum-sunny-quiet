@@ -13,6 +13,7 @@ function build() {
     ...packages.map((pkg) => `/packages/${pkg.id}`),
     "/estimate",
     "/book",
+    "/website-check",
     "/support",
     "/portion/docs",
     "/start",

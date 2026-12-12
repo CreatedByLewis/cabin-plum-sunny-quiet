@@ -14,7 +14,7 @@ const links = [
   { label: "Packages", to: "/packages" },
   { label: "Estimate", to: "/estimate" },
   { label: "SEO", to: "/technical-seo" },
-  { label: "Blog", to: "/blog" },
+  { label: "Free Check", to: "/website-check" },
 ] as const;
 
 const menuItems = links.map((link) =>
@@ -102,7 +102,7 @@ function Header() {
                       to={link.to}
                       aria-current={active ? "page" : undefined}
                       className={cn(
-                        "flex h-10 items-center rounded-full px-3.5 text-sm font-medium transition-colors duration-150 lg:px-4",
+                        "flex h-10 items-center rounded-full px-3 text-sm font-medium whitespace-nowrap transition-colors duration-150 lg:px-4",
                         active ? "bg-white/10 text-white" : "text-white/65 hover:text-white",
                       )}
                     >
@@ -210,6 +210,7 @@ const footerGroups = [
   {
     title: "Get started",
     links: [
+      { label: "Free website check", to: "/website-check" },
       { label: "Book a call", to: "/book" },
       { label: "Get an estimate", to: "/estimate" },
       { label: "Start a project", to: "/start" },
