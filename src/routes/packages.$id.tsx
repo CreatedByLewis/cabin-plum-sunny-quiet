@@ -19,7 +19,7 @@ export const Route = createFileRoute("/packages/$id")({
     loaderData
       ? seo({
           title: `${loaderData.pkg.name} Website Package from ${formatGBP(loaderData.pkg.price)} | CreatedByLewis`,
-          description: loaderData.pkg.blurb,
+          description: loaderData.pkg.metaDescription ?? loaderData.pkg.blurb,
           path: `/packages/${loaderData.pkg.id}`,
           schema: [
             webPage(`/packages/${loaderData.pkg.id}`, `${loaderData.pkg.name} website package`, loaderData.pkg.blurb),

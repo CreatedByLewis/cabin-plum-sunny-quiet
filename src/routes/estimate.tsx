@@ -26,7 +26,7 @@ export const Route = createFileRoute("/estimate")({
   head: () => seo({
     title: "How Much Does a Website Cost? Get an Estimate | CreatedByLewis",
     description:
-      "Answer a few questions about what you sell and get a matched website package and a starting price in under a minute.",
+      "How much will a website cost? Answer a few questions about your business and get a matched website package and a starting price in a minute. No obligation.",
     path: "/estimate",
   }),
   component: EstimatePage,

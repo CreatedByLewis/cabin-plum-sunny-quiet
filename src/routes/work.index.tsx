@@ -8,7 +8,7 @@ export const Route = createFileRoute("/work/")({
     seo({
       title: "Web Design Portfolio & Ecommerce Case Studies | CreatedByLewis",
       description:
-        "Websites that take orders: ZaNapoli, Tayu, The Macro Kitchen, JKitchen Cooks, Real Food Delivered and The Farmers Box.",
+        "Web design portfolio from a North East web designer: websites that take orders and bookings for ZaNapoli, Tayū, The Macro Kitchen and more, with case studies.",
       path: "/work",
       schema: [
         webPage("/work", "Web design portfolio", undefined, "CollectionPage"),

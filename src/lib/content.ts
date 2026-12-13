@@ -8,6 +8,8 @@ export type Package = {
   depositUrl: string;
   time: string;
   blurb: string;
+  /** Search result description; falls back to the blurb. */
+  metaDescription?: string;
   fit: string;
   story: string[];
   includes: string[];
@@ -37,6 +39,8 @@ export type Project = {
   /** What the address bar says in the showcase. Defaults to urlLabel. */
   browserLabel?: string;
   lede: string;
+  /** Search result description; falls back to the lede. */
+  metaDescription?: string;
   role: string;
   year: string;
   focus: string;
@@ -97,6 +101,7 @@ export const projects: Project[] = [
   },
   {
     slug: "tayu",
+    metaDescription: "Tayū case study: a website for a pan-Asian bar and restaurant in Low Fell, Gateshead, with table booking, collection, delivery and gift cards a tap away.",
     index: "02",
     name: "Tayu",
     summary: "A pan-Asian bar and restaurant in Low Fell, with booking, collection, delivery and gift cards a tap away.",
@@ -193,6 +198,7 @@ export const projects: Project[] = [
   },
   {
     slug: "jkitchen-cooks",
+    metaDescription: "JKitchen Cooks case study: a premium meal prep website with a new weekly menu, Sunday delivery and ordering built for phones, designed by CreatedByLewis.",
     index: "04",
     name: "JKitchen Cooks",
     summary: "Premium meal prep. A new menu, delivered every Sunday.",
@@ -243,6 +249,7 @@ export const projects: Project[] = [
   },
   {
     slug: "real-food-delivered",
+    metaDescription: "Real Food Delivered case study: a custom Shopify build-a-box and set calorie plans for chef-cooked meal prep, with local and nationwide delivery days.",
     index: "05",
     name: "Real Food Delivered",
     summary: "Chef-prepared meals. A custom box, or a set calorie plan.",
@@ -293,6 +300,7 @@ export const projects: Project[] = [
   },
   {
     slug: "the-farmers-box",
+    metaDescription: "The Farmers Box case study: organic veg boxes from Lyncroft Farm, with a postcode delivery check and repeat weekly orders built into a bespoke Shopify site.",
     index: "06",
     name: "The Farmers Box",
     summary: "Organic veg boxes from Lyncroft Farm. Order once, or every week.",
@@ -354,18 +362,18 @@ export const packages: Package[] = [
       "A homepage and the pages you need, designed around your business. People can enquire, book or buy on a desktop or a phone.",
     fit: "You need a site that takes an enquiry, a booking or an order.",
     story: [
-      "Every site I build starts with planning: who your customers are, what they need to do on the site and how the pages fit together, agreed in a written brief before any design begins. Then it’s shaped around what you actually sell, and made to be clear on a desktop and a phone, so people stay and order again.",
+      "Every site I build starts with discovery and strategy: who your customers are, the user journeys they take to order, and how the pages fit together, agreed in a written brief before any design begins. Then it’s shaped around what you actually sell, and made to be clear on a desktop and a phone, so people stay and order again.",
       "Start is the homepage and the way in: an enquiry form, a booking link or a store. Someone lands, sees what you do and takes the next step there.",
     ],
     includes: [
-      "Planning: who your customers are, what they need to do on the site and how the pages are organised, agreed in a clear written brief before design begins",
-      "A design made for you, built around the products you sell",
-      "A homepage laid out for desktop and mobile",
-      "A way to enquire, book or buy: a form, a booking link or a store with secure card payments",
+      "Discovery and strategy: who your customers are, the user journeys they take to order, and the information architecture (how the pages fit together), agreed in a written brief before design begins",
+      "Bespoke UI/UX design (how the site looks and how easy it is to use), built around the products you sell",
+      "A responsive homepage that adapts to desktop, tablet and mobile",
+      "A way to enquire, book or buy: a form, a booking link or a store with a secure payment gateway such as Stripe, Apple Pay and Google Pay",
       "A custom hero image, made for your offer",
       "Copywriting, content and media for your pages",
-      "Tested on real phones and computers, so people stay and come back",
-      "A walkthrough, then a secure launch on your domain",
+      "Cross-browser and real-device QA: tested on real phones and computers, so people stay and come back",
+      "A walkthrough, then launch on your domain with SSL (the padlock in the address bar)",
       "A bug-fix window after launch",
     ],
     highlights: ["A homepage and the pages you need", "Enquiries, bookings or a store", "Live on your domain"],
@@ -373,6 +381,7 @@ export const packages: Package[] = [
   },
   {
     id: "box",
+    metaDescription: "Grow website package from £1,500: everything in Start plus a delivery-area check and custom ordering or booking, such as a build-a-box, with no monthly app fee.",
     name: "Grow",
     price: 1500,
     depositUrl: "https://buy.stripe.com/fZucMYaSo2wG5ZegsTawo03",
@@ -381,14 +390,14 @@ export const packages: Package[] = [
       "Everything in Start, plus ordering or booking built around how you work: a delivery-area check, and a menu, box or booking flow customers use themselves. No monthly fee to another company for it.",
     fit: "Customers put together an order or a booking themselves, within your limits.",
     story: [
-      "Grow begins where Start does: planning first, then a homepage designed for you, laid out for desktop and mobile, and shaped around what you sell.",
+      "Grow begins where Start does: discovery first, then a homepage designed for you, laid out for desktop and mobile, and shaped around what you sell.",
       "Grow adds the practical pieces, starting with a delivery-area check, so people know you cover them before they start.",
       "The ordering is custom. It might be a build-a-box, a menu or a booking flow. Customers put their own order together, and it belongs to you, so you’re not paying an outside company every month to use theirs.",
     ],
     includes: [
-      "Planning: who your customers are, what they need to do on the site and how the pages are organised, agreed in a clear written brief before design begins",
-      "A design made for you, built around the products you sell and the way customers order",
-      "A homepage laid out for desktop and mobile",
+      "Discovery and strategy: who your customers are, the user journeys they take to order, and the information architecture (how the pages fit together), agreed in a written brief before design begins",
+      "Bespoke UI/UX design, built around the products you sell and the way customers order",
+      "A responsive homepage that adapts to desktop, tablet and mobile",
       "A delivery-area check, so people know if you cover them",
       "A custom hero image, made for this offer",
       "Custom ordering or booking, such as a build-a-box or a menu, so customers can put their own order together",
@@ -402,30 +411,31 @@ export const packages: Package[] = [
   },
   {
     id: "complete",
+    metaDescription: "Stay website package from £2,000: discovery, bespoke UI/UX, subscriptions, CRM and payment integrations, technical SEO and analytics, and a full handover.",
     name: "Stay",
     price: 2000,
     depositUrl: "https://buy.stripe.com/cNi00c1hO3AKdrG1xZawo04",
     time: "About 4 weeks",
     featured: true,
     blurb:
-      "Everything in Start and Grow, taken further: subscriptions, links to the tools you already use, set-up for Google, and a full handover with support after launch.",
-    fit: "You want everything handled, from planning to support, with customers coming back on a subscription.",
+      "Everything in Start and Grow, taken further: subscriptions, CRM and payment integrations, technical SEO and analytics, and a full handover with support after launch.",
+    fit: "You want a full-service build, from strategy to support, with customers coming back on a subscription.",
     story: [
-      "Like every package, Stay starts with planning. We look at who your customers are, what they need to do on the site and how the pages should be organised, then agree it all in a clear written brief before any design begins.",
-      "The design is made for your brand and built to turn visitors into orders, with agreed rounds of changes. It includes everything in Start and Grow, with ordering your customers use themselves and no monthly fee to another company.",
-      "The site is built so you can edit it yourself, and connected to what you need: weekly or monthly subscriptions, your customer list, booking tools and card payments. It’s set up for Google, made fast, and has visitor tracking in place. Every page is tested on real phones and computers before launch.",
+      "Like every package, Stay starts with discovery and strategy. We look at who your customers are, map the user journeys they take to order and plan the information architecture (how the pages are organised), then agree it all in a clear written brief before any design begins.",
+      "The UI/UX design is made for your brand and your conversion goals (turning visitors into orders), backed by a design system so every page stays consistent, with agreed rounds of changes. It includes everything in Start and Grow, with ordering your customers use themselves and no monthly fee to another company.",
+      "The site runs on a CMS you can edit yourself (Shopify, WordPress or a custom build), integrated with what you need: weekly or monthly subscriptions, your CRM (customer list), booking tools and a payment gateway. Technical SEO, page speed and analytics are set up as part of the build, and every page goes through cross-browser and real-device QA before launch.",
     ],
     includes: [
       "Everything in Start and Grow, including your own custom ordering with no monthly app fee",
-      "Planning: who your customers are, what they need to do on the site and how the pages are organised, agreed in a clear written brief before design begins",
-      "A design made for your brand and built to turn visitors into orders, with agreed rounds of changes",
-      "A site you can edit yourself, connected to weekly or monthly subscriptions, your customer list, booking tools and card payments",
+      "Discovery and strategy: who your customers are, the user journeys they take to order, and the information architecture (how the pages fit together), agreed in a written brief before design begins",
+      "Bespoke UI/UX design for your brand and conversion goals, with a design system and agreed rounds of changes",
+      "A CMS you can edit yourself, with integrations for weekly or monthly subscriptions, your CRM (customer list), booking tools and a payment gateway",
       "Content and media: copywriting, custom graphics or photography sourcing, content migration from an older site, and clear ownership of every asset",
-      "Set up for Google and for speed: a clear structure, page titles and descriptions, fast loading on phones, visitor tracking, and redirects if we’re replacing a site",
-      "Testing, launch and handover: tested on real phones and computers, a secure launch on your domain, every file and login handed over, and a walkthrough for your team",
-      "Support after launch: a bug-fix window once the site is live, with Partner as an optional monthly care plan for hosting, backups, security updates and small edits",
+      "Technical SEO and performance: a clean site structure, meta titles and descriptions, structured data (schema) and an XML sitemap so Google understands the site, Core Web Vitals and page speed on phones, analytics, and 301 redirects if we’re replacing a site",
+      "QA, launch and handover: cross-browser and real-device testing, SSL and launch on your domain, every file, login and source file handed over, and a walkthrough for your team",
+      "Post-launch support: a bug-fix window once the site is live, with Partner as an optional monthly care retainer for hosting, backups, security updates and small edits",
     ],
-    highlights: ["Everything in Grow, taken further", "Subscriptions, linked to your customer list", "Set up for Google, with a full handover"],
+    highlights: ["Everything in Grow, taken further", "Subscriptions, CRM and payment integrations", "Technical SEO, real-device QA and a full handover"],
     retainer: null,
   },
 ];
@@ -433,11 +443,11 @@ export const packages: Package[] = [
 export const practice = [
   {
     title: "Shaped to the Business",
-    body: "Before I design anything, we work out the pages, the words and the way people order from you: how you deliver, what you won’t sell, and what has to happen before anything goes out the door. Every page is designed for your business.",
+    body: "Before I design anything, discovery maps the user journeys and works out the pages, the words and the way people order from you: how you deliver, what you won’t sell, and what has to happen before anything goes out the door. Every page is designed for your business.",
   },
   {
     title: "They Can Finish the Order",
-    body: "People can check you deliver to them, build their order and pay securely on their phone, without having to call you.",
+    body: "People can check you deliver to them, build their order and pay through a secure payment gateway on their phone, without having to call you.",
   },
   {
     title: "The Ordering Is Yours",
@@ -445,15 +455,15 @@ export const practice = [
   },
   {
     title: "They Come Back",
-    body: "On Stay, customers can sign up to a weekly or monthly subscription, linked to your customer list if you keep one, so the next order doesn’t rely on them remembering to come back.",
+    body: "On Stay, customers can sign up to a weekly or monthly subscription, integrated with your CRM if you use one, so the next order doesn’t rely on them remembering to come back.",
   },
   {
     title: "Built to Be Found",
-    body: "On Stay, the site is set up for Google from the start: a clear structure, fast pages, and titles, images and links written around what you sell. Visitor tracking is included, so you can see what’s working.",
+    body: "On Stay, technical SEO is part of the build: a clean site structure, meta titles, structured data, fast Core Web Vitals and analytics, with titles, images and links written around what you sell. It’s not a separate marketing contract, and you can see what’s working from day one.",
   },
   {
     title: "A Handover You Can Use",
-    body: "Every page is tested on real phones and computers. Then we sit down, in person or on a call, and I show you how orders come in and how to change a price, a product or a page. Partner, the optional monthly care plan, keeps that support going afterwards.",
+    body: "Every page goes through cross-browser and real-device testing. Then we sit down, in person or on a call, and I show you how orders come in and how to change a price, a product or a page. Partner, the optional monthly care plan, keeps that support going afterwards.",
   },
 ];
 
@@ -487,7 +497,7 @@ export const faqs = [
   },
   {
     q: "Is this a template?",
-    a: "No. Every site is designed from scratch around your brand and the products you sell, so it’s clear on desktop and mobile and people come back to order again. If something on the list doesn’t fit, we take it out.",
+    a: "No. Every site is bespoke UI/UX, designed from scratch around your brand and the products you sell, so it’s clear on desktop and mobile and people come back to order again. If something on the list doesn’t fit, we take it out.",
   },
   {
     q: "Where do you work?",
@@ -499,7 +509,7 @@ export const faqs = [
   },
   {
     q: "What happens if someone leaves the checkout?",
-    a: "On Stay, checkout, payment and the follow-up are built in, so a half-finished order is less likely to disappear. On Start and Grow we can add that if the business needs it.",
+    a: "On Stay, checkout, the payment gateway and the follow-up are integrated into the build, so a half-finished order is less likely to disappear. On Start and Grow we can add that if the business needs it.",
   },
 ];
 

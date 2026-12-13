@@ -150,9 +150,9 @@ const faqs = [
 export const Route = createFileRoute("/technical-seo")({
   head: () =>
     seo({
-      title: "Technical SEO for Ecommerce and Small Business Websites | CreatedByLewis",
+      title: "Technical SEO for Small Business Websites | CreatedByLewis",
       description:
-        "Technical SEO audits and fixes from a web designer who makes the changes himself: speed, Core Web Vitals, structured data, indexing and mobile, on Shopify, WordPress or custom.",
+        "Technical SEO audits and fixes from a web designer who makes the changes himself: Core Web Vitals, structured data, indexing and mobile on Shopify or WordPress.",
       path: PATH,
       schema: [
         webPage(PATH, "Technical SEO"),

@@ -31,6 +31,7 @@ const jsonLd = JSON.stringify({
       founder: { "@id": PERSON_ID },
       address: {
         "@type": "PostalAddress",
+        addressLocality: "Newcastle upon Tyne",
         addressRegion: "Tyne and Wear",
         addressCountry: "GB",
       },
@@ -49,7 +50,7 @@ const jsonLd = JSON.stringify({
         "Search engine optimisation",
         "Meal prep and food delivery websites",
       ],
-      sameAs: ["https://www.instagram.com/createdbylewis"],
+      sameAs: ["https://www.instagram.com/createdbylewis", "https://uk.trustpilot.com/review/createdbylewis.com"],
       priceRange: "££",
       currenciesAccepted: "GBP",
       hasOfferCatalog: {

@@ -8,24 +8,24 @@ const gbp = (n: number) => `£${n.toLocaleString("en-GB")}`;
 
 /** What every package gets: the "one standard". */
 export const STANDARD = [
-  "A first call and a clear brief",
-  "Designed from scratch for you",
+  "A discovery call and a clear brief",
+  "Bespoke UI/UX, never a template",
   "Built for desktop and phone",
-  "Tested on real phones",
+  "Tested on real devices",
   "Launched on your domain",
 ];
 
 /** What each step up adds. Order matches `packages`: Start, Grow, Stay. */
 const ROWS: { label: string; has: [boolean, boolean, boolean] }[] = [
-  { label: "Planning before design", has: [true, true, true] },
-  { label: "Enquiries, bookings or a store with secure payments", has: [true, true, true] },
+  { label: "Discovery and strategy before design", has: [true, true, true] },
+  { label: "Enquiries, bookings or a store with a secure payment gateway", has: [true, true, true] },
   { label: "Custom hero image", has: [true, true, true] },
   { label: "Copywriting, content and media", has: [true, true, true] },
   { label: "Bug-fix window after launch", has: [true, true, true] },
   { label: "Delivery-area check", has: [false, true, true] },
   { label: "Custom ordering or booking, no monthly app fee", has: [false, true, true] },
-  { label: "Subscriptions, customer list and booking links", has: [false, false, true] },
-  { label: "Set up for Google, with visitor tracking", has: [false, false, true] },
+  { label: "Subscriptions, CRM and booking integrations", has: [false, false, true] },
+  { label: "Technical SEO and analytics", has: [false, false, true] },
 ];
 
 /** Home page: the standard as a row of ticks, then three cards that step up. */

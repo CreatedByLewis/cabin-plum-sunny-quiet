@@ -15,7 +15,7 @@ export const Route = createFileRoute("/blog/$slug")({
     const { post } = loaderData;
     const path = `/blog/${post.slug}`;
     return seo({
-      title: `${post.title} | CreatedByLewis`,
+      title: `${post.seoTitle ?? post.title} | CreatedByLewis`,
       description: post.description,
       path,
       schema: [

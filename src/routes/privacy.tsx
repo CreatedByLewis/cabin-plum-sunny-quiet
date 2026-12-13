@@ -10,7 +10,7 @@ export const Route = createFileRoute("/privacy")({
     seo({
       title: "Privacy and Cookies | CreatedByLewis",
       description:
-        "What personal details CreatedByLewis collects through its forms, which cookies the site uses, and how to change your cookie choice or use your rights under UK GDPR.",
+        "What personal details CreatedByLewis collects through its forms, which cookies the site uses, and how to change your cookie choice or use your GDPR rights.",
       path: "/privacy",
       schema: [webPage("/privacy", "Privacy and Cookies"), breadcrumbs([["Privacy and Cookies", "/privacy"]])],
     }),

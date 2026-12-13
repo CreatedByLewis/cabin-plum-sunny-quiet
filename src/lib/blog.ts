@@ -13,6 +13,8 @@ export type Block =
 export type Post = {
   slug: string;
   title: string;
+  /** Shorter title for search results, when the headline is long. */
+  seoTitle?: string;
   description: string;
   published: string; // ISO date
   updated: string;
@@ -659,7 +661,7 @@ export const posts: Post[] = [
     slug: "website-speed-how-to-fix-a-slow-site",
     title: "Why Website Speed Matters and How to Fix a Slow Site",
     description:
-      "Why website speed matters for sales and Google, how to test your site properly, and how to fix a slow site on Shopify, WordPress or a custom build, step by step.",
+      "Why website speed matters for sales and Google, how to test your site properly, and how to fix a slow site on Shopify, WordPress or custom, step by step.",
     published: "2026-12-01",
     updated: "2026-12-01",
     readingMinutes: 8,
@@ -858,6 +860,7 @@ export const posts: Post[] = [
   },
   {
     slug: "get-found-in-ai-search",
+    seoTitle: "Get Your Business Found in AI Search",
     title: "How to Get Your Business Found in AI Search (ChatGPT, Google AI Overviews, Perplexity)",
     description:
       "How UK small businesses get found in AI search: what ChatGPT, Google AI Overviews and Perplexity look for, what to skip, and a practical checklist to follow.",
@@ -1040,6 +1043,7 @@ export const posts: Post[] = [
   },
   {
     slug: "google-business-profile-guide",
+    seoTitle: "Google Business Profile Guide for Local Businesses",
     title: "Google Business Profile: A Complete Guide for Local Businesses",
     description:
       "A plain guide to Google Business Profile for UK local businesses: who qualifies, set-up, verification, service areas, reviews and how to rank on the map.",
@@ -2076,9 +2080,10 @@ export const posts: Post[] = [
   },
   {
     slug: "shopify-vs-wordpress-vs-squarespace",
+    seoTitle: "Shopify vs WordPress vs Squarespace: Which to Choose",
     title: "Shopify vs WordPress vs Squarespace: Which Is Right for Your Business?",
     description:
-      "An honest UK comparison of Shopify, WordPress with WooCommerce and Squarespace: real monthly costs, transaction fees, subscriptions, upkeep and which suits the way you sell.",
+      "An honest UK comparison of Shopify, WordPress with WooCommerce and Squarespace: monthly costs, transaction fees, subscriptions, upkeep and which suits you.",
     published: "2026-11-08",
     updated: "2026-11-08",
     readingMinutes: 7,

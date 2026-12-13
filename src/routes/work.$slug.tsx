@@ -40,7 +40,7 @@ export const Route = createFileRoute("/work/$slug")({
     loaderData
       ? seo({
           title: `${loaderData.project.name} Website Case Study | CreatedByLewis`,
-          description: loaderData.project.lede,
+          description: loaderData.project.metaDescription ?? loaderData.project.lede,
           path: `/work/${loaderData.project.slug}`,
           schema: caseStudySchema(loaderData.project),
         })

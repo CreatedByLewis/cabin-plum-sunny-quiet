@@ -39,7 +39,7 @@ export const Route = createFileRoute("/start")({
     seo({
       title: "Start a Website Project | CreatedByLewis",
       description:
-        "Order a CreatedByLewis website package. You’ll get an invoice to start, and no card details are taken on the site.",
+        "Start a website project with CreatedByLewis: choose a package, tell me about your business, and get an invoice for the deposit. No card details on the site.",
       path: "/start",
     }),
   component: StartPage,
