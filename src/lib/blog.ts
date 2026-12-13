@@ -25,6 +25,225 @@ export type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "local-delivery-postcode-checks-shopify",
+    title: "Local Delivery and Postcode Checks on Shopify",
+    description:
+      "How local delivery and postcode checks work on Shopify: delivery zones by UK postcode or radius, pricing, minimum orders, delivery days and the common pitfalls.",
+    published: "2026-12-13",
+    updated: "2026-12-13",
+    readingMinutes: 9,
+    tags: ["Shopify", "Delivery", "Ecommerce", "Food Businesses", "Small Business"],
+    lede: "If you deliver yourself, in your own van, to the towns around your kitchen, farm or shop, your website has one question to answer before anything else: do you deliver to me? Get that wrong and you either turn away people you could serve, or take orders you can’t fulfil and spend Friday night writing apology emails. This guide covers how Shopify’s built-in local delivery works, how to set up delivery areas by UK postcode, what it can’t do on its own, and why I nearly always add a postcode check long before the checkout.",
+    body: [
+      { type: "h2", text: "The Quick Answer" },
+      {
+        type: "p",
+        text: "Shopify has local delivery built in. You switch it on for a location, draw your delivery area either as a radius or as a list of postcodes, set a price and an optional minimum order, and customers inside the area see “Local delivery” as an option at checkout. For many small businesses that’s a good start, but it has gaps worth knowing about:",
+      },
+      {
+        type: "list",
+        items: [
+          "**It only checks the address at checkout,** so customers find out whether you cover them after they’ve built their order.",
+          "**UK postcodes work by area or outward code,** such as “NE” or “NE26”, not by full postcode or street.",
+          "**There’s no built-in delivery date or time slot picker,** so fixed delivery days or slots need an app or custom work.",
+          "**Express buttons such as Apple Pay and PayPal can hide local delivery,** which surprises a lot of shop owners.",
+          "**A postcode check on the site itself,** before people start shopping, fixes the biggest of these problems.",
+        ],
+      },
+
+      { type: "h2", text: "How Shopify’s Local Delivery Works" },
+      {
+        type: "p",
+        text: "Local delivery is one of Shopify’s three built-in delivery methods, alongside pickup in store and pickup points. It’s designed for orders you, your staff or a delivery service take directly to the customer’s door, rather than sending through a courier.",
+      },
+      {
+        type: "p",
+        text: "You set it up per location in **Settings, then Shipping and delivery,** under the local delivery option. Each location that delivers needs it switched on separately, needs to be able to fulfil online orders, and needs stock of what it’s delivering. Once that’s done, when a customer types an address inside your area at checkout, local delivery appears as one of their choices, with the price you’ve set.",
+      },
+      {
+        type: "p",
+        text: "For each delivery zone you can also write a short piece of delivery information, such as which days you deliver or what happens if nobody’s in. Shopify adds that text to the order confirmation email for local delivery orders. Customers also give a phone number at checkout and can leave instructions for the driver, both of which matter when you’re the one knocking on the door.",
+      },
+
+      { type: "h2", text: "Postcodes or a Radius: Choosing Your Delivery Area" },
+      {
+        type: "p",
+        text: "Each location’s delivery area is defined in one of two ways. You choose one per location.",
+      },
+      {
+        type: "table",
+        caption: "The two ways to define a Shopify local delivery area.",
+        head: ["Method", "How it works", "Good for", "Watch out for"],
+        rows: [
+          [
+            "Radius",
+            "A distance from your verified business address, up to 100 miles or 160 km",
+            "A simple circle around a kitchen or shop",
+            "Circles ignore roads, rivers and bridges, and stop at the border",
+          ],
+          [
+            "Postcodes",
+            "A list of postcode areas or outward codes, up to 3,000 characters",
+            "Real delivery rounds that follow towns and routes",
+            "You need to know exactly which codes your drivers cover",
+          ],
+        ],
+      },
+      {
+        type: "p",
+        text: "A radius is quick, and it’s what most people reach for first. The trouble is that a circle on a map rarely matches where a van can sensibly go. Here in the North East, a 15 mile radius from one side of the Tyne can take in places that are a long drive away at teatime once you account for the crossings. Postcodes take a little longer to set up, but they let you describe the round you actually drive.",
+      },
+      { type: "h3", text: "How UK Postcode Matching Works" },
+      {
+        type: "p",
+        text: "A UK postcode has two halves. The first half, the outward code, such as NE26, covers a district. The second half narrows it down to a handful of addresses. Shopify’s UK postcode matching works on the first half only: you enter either a whole postcode area, such as “NE”, or a full outward code, such as “NE26”.",
+      },
+      {
+        type: "p",
+        text: "Matching is exact to what you type, which catches people out. Shopify’s own examples show that an area code like “E” matches E1 and E2 postcodes but not EH1, and that “EH1” matches EH1 postcodes but not EH11. In other words, “NE2” won’t quietly include NE25 or NE26. If you cover all three, list all three.",
+      },
+      {
+        type: "callout",
+        title: "You can’t split a district",
+        text: "Because matching stops at the outward code, you can’t include half of a district, one village but not the next, or specific streets. If your round ends halfway through a postcode district, decide whether to include it and accept the odd long trip, or leave it out and offer courier delivery there instead.",
+      },
+
+      { type: "h2", text: "Pricing, Minimum Orders and Free Delivery" },
+      {
+        type: "p",
+        text: "Each location can have up to 10 delivery zones, and each zone has its own price and optional minimum order. That makes it easy to charge more for the places further out, or to deliver close to home for free.",
+      },
+      {
+        type: "p",
+        text: "Within a zone you can also add up to three extra price rules based on order value, so the delivery charge falls as the basket grows. A typical set-up might look like this:",
+      },
+      {
+        type: "table",
+        caption: "An example of order-value pricing in a single zone. The figures are illustrative.",
+        head: ["Order value", "Delivery charge"],
+        rows: [
+          ["Under £30", "Not available (minimum order)"],
+          ["£30 to £49.99", "£4.95"],
+          ["£50 to £74.99", "£2.50"],
+          ["£75 and over", "Free"],
+        ],
+      },
+      {
+        type: "p",
+        text: "If zones overlap, Shopify charges the customer the lowest delivery price that applies to them, so check that a cheap inner zone doesn’t undercut the outer one by accident. Free delivery is set by entering a price of zero.",
+      },
+
+      { type: "h2", text: "What Shopify’s Local Delivery Won’t Do on Its Own" },
+      {
+        type: "p",
+        text: "Built-in local delivery is genuinely useful, but there are limits I always talk through before a build, because they shape how the rest of the site works.",
+      },
+      {
+        type: "list",
+        items: [
+          "**It only appears at checkout.** Nothing on your shop pages tells a customer whether they’re covered until they’ve filled a basket and typed their address.",
+          "**The whole order must come from one location** that has every item in stock. Customers can’t have some items delivered locally and others posted in the same order.",
+          "**The address has to be verified,** and customers choose it from a list of suggested addresses. New builds that aren’t on the map yet can cause trouble.",
+          "**There’s no date or time slot picker.** You can describe delivery days in the delivery information text, but customers can’t choose one.",
+          "**The option name is fixed** as “Local delivery”, so you can’t rename it to something like “Sunday van delivery”.",
+          "**Some third-party shipping apps can conflict with it,** so test carefully if you already use one.",
+        ],
+      },
+      {
+        type: "callout",
+        title: "Check your express checkout buttons",
+        text: "Shopify’s help pages say local delivery won’t be offered if a customer starts with Apple Pay, Google Pay, Amazon Pay or PayPal as an express checkout. Shop Pay is the exception. If most of your orders are local, a big express button near the top of your cart can quietly send local customers down a path where delivery isn’t on offer. Test it yourself on a phone.",
+      },
+
+      { type: "h2", text: "Why the Postcode Check Belongs Before Checkout" },
+      {
+        type: "p",
+        text: "This is the change that makes the biggest difference. Instead of letting customers discover your delivery area at the very end, ask for their postcode at the very start, and tell them straight away whether you cover them, which day you’ll come and what it costs.",
+      },
+      {
+        type: "p",
+        text: "It saves frustration on both sides. A customer outside your area finds out in five seconds rather than five minutes, and can be pointed to a courier option or a waiting list. A customer inside your area gets a clear yes, which is reassuring before they start spending. And you stop receiving orders you then have to cancel and refund.",
+      },
+      {
+        type: "p",
+        text: "It’s become a standard part of how I build for delivery businesses. On [JKitchen Cooks](/work/jkitchen-cooks), the delivery check comes first, so nobody builds a Sunday box the drivers can’t deliver. [The Macro Kitchen](/work/the-macro-kitchen) checks the postcode against its delivery area around the kitchen alongside a countdown to the next cutoff. And on [The Farmers Box](/work/the-farmers-box), each area has its own delivery day, so the postcode tells customers which day their box will come before they order.",
+      },
+      {
+        type: "p",
+        text: "One thing to get right: the check on the page and the zones in Shopify must agree. If the homepage says yes and the checkout says no, you’ve made the problem worse. I keep both driven by the same list of postcodes so they can’t drift apart.",
+      },
+
+      { type: "h2", text: "Delivery Days, Cutoffs and Time Slots" },
+      {
+        type: "p",
+        text: "Most of the food and veg box businesses I work with don’t deliver every day. They cook or pack for fixed days, with an order cutoff before each one. Shopify’s local delivery doesn’t know about any of that, so you have three options:",
+      },
+      {
+        type: "list",
+        items: [
+          "**Write it down clearly.** For one delivery day and one area, plain text on the site and in the delivery information is often enough.",
+          "**Use a delivery date app.** The Shopify App Store has many apps that add a date or time slot picker, blackout dates and cutoffs. Most charge a monthly fee, so check the price and whether it supports postcode-based days.",
+          "**Build it into the ordering.** On a custom box or menu, the delivery day can be part of the order itself, chosen from the days that the customer’s postcode allows, with a visible countdown to the cutoff.",
+        ],
+      },
+      {
+        type: "p",
+        text: "Whichever you choose, put the cutoff where people can see it. A deadline that only appears in the small print leads to late orders and awkward conversations. For subscriptions, the same thinking applies to the weekly box. I’ve written more about that in [selling subscriptions on Shopify](/blog/selling-subscriptions-on-shopify).",
+      },
+
+      { type: "h2", text: "Show Delivery Costs Honestly" },
+      {
+        type: "p",
+        text: "The Competition and Markets Authority’s guidance on price transparency says that where a delivery charge can’t be avoided but varies, for example by area, you need to give customers enough information to work it out, and show it as clearly as the price itself. A postcode check at the start does this neatly. So does a simple table of areas and charges on your delivery page, linked from every product. A surprise delivery fee at the last step is now a legal risk as well as a reason people abandon their basket. This is a practical summary rather than legal advice, so read the guidance if your pricing is complicated.",
+      },
+
+      { type: "h2", text: "Setting It Up: A Step-by-Step Checklist" },
+      {
+        type: "p",
+        text: "If you’re setting up local delivery on an existing Shopify shop, work through this in order.",
+      },
+      {
+        type: "list",
+        items: [
+          "Write down the towns your drivers actually cover, then turn them into postcode areas and outward codes.",
+          "Decide on zones: which codes are close, which are further out, and what each should cost.",
+          "Set a minimum order for each zone that makes the trip worth it.",
+          "Switch on local delivery for the right location and enter your zones, prices and minimums.",
+          "Write delivery information for each zone: days, cutoffs and what happens if nobody’s home.",
+          "Add a postcode check near the top of the homepage and on the menu or shop page, using the same postcode list.",
+          "Publish a delivery page with every area, day and charge in a simple table.",
+          "Test an order with an address inside each zone and one just outside, on a phone.",
+          "Test again starting from Apple Pay, Google Pay or PayPal, and decide whether those buttons belong in your cart.",
+          "Review the list every few months as your rounds change, and update the check and the zones together.",
+        ],
+      },
+
+      { type: "h2", text: "What I’d Recommend" },
+      {
+        type: "p",
+        text: "If you deliver to a small, simple area, Shopify’s built-in local delivery with postcode zones will cover most of what you need. Spend an hour getting the codes right, write clear delivery information, and test the express buttons.",
+      },
+      {
+        type: "p",
+        text: "If you have several delivery days, different areas on different days, or a weekly menu with a cutoff, the built-in tools start to strain, and that’s where a postcode check at the front of the site and delivery days built into the ordering earn their keep. It’s exactly what the delivery-area check in my [Grow and Stay packages](/packages) is for, with no monthly fee to another company. You can [see how I’ve handled delivery for other food businesses](/work), or [book a free consultation](/book) and I’ll look at your delivery area and your current shop with you, and tell you honestly whether you need more than Shopify gives you out of the box.",
+      },
+    ],
+    sources: [
+      {
+        label: "Shopify Help Center: Setting up local delivery for online orders",
+        url: "https://help.shopify.com/en/manual/fulfillment/setup/delivery-methods/local-delivery",
+      },
+      {
+        label: "Shopify Help Center: Delivery methods",
+        url: "https://help.shopify.com/en/manual/fulfillment/setup/delivery-methods",
+      },
+      {
+        label: "GOV.UK: Price transparency (CMA209) summary",
+        url: "https://www.gov.uk/government/publications/price-transparency-cma209/providing-clear-and-accurate-information-about-prices-summary",
+      },
+    ],
+  },
+  {
     slug: "how-to-write-product-pages-that-sell",
     title: "How to Write Product Pages That Sell",
     description:
