@@ -66,7 +66,7 @@ const collect: Block[] = [
   },
   {
     type: "p",
-    text: "The site also loads its fonts from Google Fonts and uses Vercel Speed Insights to measure how quickly pages load. Your browser contacts those services when you visit, so they receive technical details such as your IP address.",
+    text: "The site also loads its fonts from Google Fonts and uses Vercel Speed Insights to measure how quickly pages load. It also uses Vercel Web Analytics to count visits, which pages are viewed and where visitors come from. Web Analytics sets no cookies and does not identify you; it reports totals only. Your browser contacts those services when you visit, so they receive technical details such as your IP address.",
   },
 ];
 

@@ -1,5 +1,6 @@
 import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-router";
 import { SpeedInsights } from "@vercel/speed-insights/react";
+import { Analytics } from "@vercel/analytics/react";
 import { AuthProvider } from "@/lib/auth/provider";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
 import { Shell } from "@/components/shell";
@@ -136,6 +137,7 @@ export const Route = createRootRoute({
         <MetaPixel />
         <Scripts />
         <SpeedInsights />
+        <Analytics />
       </body>
     </html>
   ),
