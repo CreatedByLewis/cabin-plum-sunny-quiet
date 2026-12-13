@@ -15,6 +15,7 @@ import {
 } from "@/lib/content";
 import { confirmCheckout } from "@/lib/checkout";
 import { sendEnquiry } from "@/lib/enquire";
+import { MarketingOptIn } from "@/components/marketing-opt-in";
 import { loadOrders, makeRef, saveOrder, type Order } from "@/lib/orders";
 import { cn } from "@/lib/utils";
 import { trackEvent } from "@/lib/meta-pixel";
@@ -106,6 +107,7 @@ function StartPage() {
   const [past, setPast] = useState<Order[]>([]);
   const [sending, setSending] = useState(false);
   const [sendError, setSendError] = useState("");
+  const [marketing, setMarketing] = useState(false);
   const [payment, setPayment] = useState<
     | { status: "checking" }
     | { status: "paid"; packageName: string; deposit: number; email: string | null }
@@ -208,6 +210,7 @@ function StartPage() {
           build: order.build,
           deposit: order.deposit,
           extras: estimate.chosen.map((item) => item.name).join(", "),
+          marketing,
         },
       });
       if (!result.ok) {
@@ -530,6 +533,7 @@ function StartPage() {
                       </dd>
                     </div>
                   </dl>
+                  <MarketingOptIn checked={marketing} onChange={setMarketing} className="mb-4 max-w-lg" />
                   <div className="flex flex-col gap-2 sm:flex-row">
                     <Button type="submit" className="w-full sm:w-auto" disabled={sending}>
                       {sending ? "Sending…" : "Place order"}

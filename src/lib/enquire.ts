@@ -25,6 +25,8 @@ export type EnquiryInput = {
   build: number;
   deposit: number;
   extras?: string;
+  /** Ticked the box to join the marketing list */
+  marketing?: boolean;
 };
 
 export type ConsultationInput = {
@@ -122,6 +124,7 @@ export type BookingInput = {
   phone: string;
   business: string;
   about: string;
+  marketing?: boolean;
 };
 
 /** Times already taken, from today on, for the booking calendar. */
@@ -216,6 +219,7 @@ export const bookCall = createServerFn({ method: "POST" })
 
     const { saveEnquiry } = await import("@/lib/enquiries");
     await saveEnquiry({ kind: "call", name, email, phone, business, subject: `Call booked: ${when}`, message });
+    await optIn(data.marketing, { email, name, phone, business, source: "Booked a call" });
 
     // The booking is saved either way, so tell both people separately: one failing must not stop the other.
     const [customer] = await Promise.all([
@@ -291,6 +295,7 @@ export const sendEnquiry = createServerFn({ method: "POST" })
 
     try {
       const kind = data.kind === "order" ? "order" : "estimate";
+      await optIn(data.marketing, { email, name, business, source: kind === "order" ? "Started a project" : "Got an estimate" });
       return await postToInbox({
         kind,
         name,
@@ -363,7 +368,7 @@ export const sendPrices = createServerFn({ method: "POST" })
     });
   });
 
-export type WebsiteCheckInput = CheckAnswers & { company?: string; startedAt?: number };
+export type WebsiteCheckInput = CheckAnswers & { company?: string; startedAt?: number; marketing?: boolean };
 
 /** A request for Lewis to check someone's website personally. */
 export const requestWebsiteCheck = createServerFn({ method: "POST" })
@@ -398,6 +403,7 @@ export const requestWebsiteCheck = createServerFn({ method: "POST" })
     ].join("\n");
 
     try {
+      await optIn(data.marketing, { email, name, phone: mobile, business, source: "Free website check" });
       return await postToInbox({
         kind: "website-check",
         name,
@@ -533,6 +539,16 @@ function postViaForm(input: { name: string; email: string; message: string; subj
       };
     })
     .catch(() => ({ ok: false, message: "That didn’t send. Try again in a moment." }));
+}
+
+/** Adds them to the marketing list only when they ticked the box. */
+async function optIn(
+  ticked: boolean | undefined,
+  person: { email: string; name: string; phone?: string; business?: string; source: string },
+) {
+  if (ticked !== true) return;
+  const { recordOptIn } = await import("@/lib/marketing.server");
+  await recordOptIn(person);
 }
 
 function clip(value: string, max: number) {

@@ -13,6 +13,7 @@ import {
   SLOT_TIMES,
 } from "@/lib/booking";
 import { bookCall, takenSlots } from "@/lib/enquire";
+import { MarketingOptIn } from "@/components/marketing-opt-in";
 import { cn } from "@/lib/utils";
 import { trackEvent } from "@/lib/meta-pixel";
 
@@ -36,6 +37,7 @@ export function BookingCalendar() {
   const [time, setTime] = useState<string | null>(null);
   const [step, setStep] = useState<"time" | "details">("time");
   const [form, setForm] = useState({ name: "", business: "", phone: "", email: "", about: "" });
+  const [marketing, setMarketing] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [done, setDone] = useState<Done | null>(null);
@@ -90,7 +92,7 @@ export function BookingCalendar() {
     setBusy(true);
     setError("");
     try {
-      const result = await bookCall({ data: { startsAt: `${day}T${time}`, ...form } });
+      const result = await bookCall({ data: { startsAt: `${day}T${time}`, ...form, marketing } });
       if (result.ok) {
         setDone({ when: result.when, emailed: result.emailed, googleUrl: result.googleUrl, outlookUrl: result.outlookUrl });
         trackEvent("Schedule", { content_name: "Free call" });
@@ -298,6 +300,7 @@ export function BookingCalendar() {
               />
             </label>
           </div>
+          <MarketingOptIn checked={marketing} onChange={setMarketing} className="mt-5" />
           {error ? (
             <p className="mt-4 text-sm text-amber-300" role="alert">
               {error}
@@ -306,7 +309,7 @@ export function BookingCalendar() {
           <button type="submit" disabled={busy} className={cn(pillClass("light"), "mt-6 w-full sm:w-auto")}>
             {busy ? "Booking…" : "Book the call"}
           </button>
-          <p className="mt-3 text-xs text-white/45">Free, and no obligation. Your details are only used to arrange this call.</p>
+          <p className="mt-3 text-xs text-white/45">Free, and no obligation. Your details are only used to arrange this call, unless you tick the box above.</p>
         </form>
       )}
     </div>

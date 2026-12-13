@@ -12,6 +12,7 @@ import {
   type CheckAnswers,
 } from "@/lib/website-check";
 import { cn } from "@/lib/utils";
+import { MarketingOptIn } from "@/components/marketing-opt-in";
 
 type Phase = "asking" | "review" | "sending" | "done";
 
@@ -33,6 +34,7 @@ export function WebsiteCheckForm({ initialWebsite = "", teaser = false }: { init
   const [phase, setPhase] = useState<Phase>("asking");
   const [error, setError] = useState("");
   const [honeypot, setHoneypot] = useState("");
+  const [marketing, setMarketing] = useState(false);
   // set when they jump back from the review list, so Enter takes them straight back to it
   const [editing, setEditing] = useState(false);
 
@@ -85,7 +87,7 @@ export function WebsiteCheckForm({ initialWebsite = "", teaser = false }: { init
     setPhase("sending");
     setError("");
     const result = await requestWebsiteCheck({
-      data: { ...answers, company: honeypot, startedAt: started.current },
+      data: { ...answers, company: honeypot, startedAt: started.current, marketing },
     }).catch(() => ({ ok: false as const, message: "That didn’t send. Check your connection and try again." }));
     if (!result.ok) {
       setPhase("review");
@@ -145,6 +147,7 @@ export function WebsiteCheckForm({ initialWebsite = "", teaser = false }: { init
             </div>
           ))}
         </dl>
+        <MarketingOptIn checked={marketing} onChange={setMarketing} className="mt-4" />
         {error ? (
           <p role="alert" className="mt-4 text-sm text-[#f59b9b]">
             {error}
@@ -160,7 +163,7 @@ export function WebsiteCheckForm({ initialWebsite = "", teaser = false }: { init
           {phase === "sending" ? null : <ArrowRight className="size-4" aria-hidden />}
         </button>
         <p className="mt-3 text-center text-xs leading-relaxed text-white/45">
-          I’ll only use these details for your check and to follow up on it.{" "}
+          I’ll only use these details for your check and to follow up on it, unless you tick the box above.{" "}
           <a href="/privacy" className="underline decoration-white/25 underline-offset-2 hover:text-white/70">
             Privacy policy
           </a>

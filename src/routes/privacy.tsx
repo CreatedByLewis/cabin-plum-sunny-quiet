@@ -39,6 +39,7 @@ const collect: Block[] = [
       "**Getting an estimate.** The same details as above, plus the answers you gave to the estimate questions (such as the package you were recommended and any extras you picked). I use these to send your estimate and follow it up.",
       "**Asking for the prices.** Your email address only. I use it to email you the price list.",
       "**Theme support.** Your name, email address, store address, the theme and topic you chose, your message, and any screenshots or files you attach (images, PDFs or text files). I use these to answer your support request.",
+      "**Joining the marketing list.** Only if you tick the box on the website check, booking or order form. I keep your email address, name, business name, phone number (if you gave one), which form you ticked it on, the wording you agreed to and when. I use these to email you occasional website tips and offers. Your name and email address are also added to my contact list at Resend, which sends those emails. Every email has an unsubscribe link, and you can also ask me to remove you at hello@createdbylewis.com. The legal basis is your consent, which you can withdraw at any time.",
       "**Paying a deposit.** Card payments are handled by Stripe on its own checkout page. I never see your card details. If you have already given me your email address, it is passed to Stripe so the receipt goes to you. Stripe tells me whether the payment was made, the amount and the email address you used.",
     ],
   },
@@ -47,6 +48,7 @@ const collect: Block[] = [
     type: "list",
     items: [
       "Form details are saved in a database that I use to keep track of enquiries and bookings. Only I can open the page that lists them.",
+      "If you join the marketing list, your details are kept until you unsubscribe or ask me to remove them.",
       "Form details are emailed to me, and a confirmation is emailed to you. These emails are sent through Resend, an email delivery service. If the email service is unavailable, the enquiry form can fall back to FormSubmit, a form-to-email service, to get the message to me.",
       "Deposit payments go through Stripe, as described above.",
       "Booked calls include a calendar file in the confirmation email so you can add the call to your own calendar.",
@@ -54,7 +56,7 @@ const collect: Block[] = [
   },
   {
     type: "p",
-    text: "I do not sell your details or use them for anything unrelated to your request. I keep them only for as long as needed to reply to you and deliver the work, and for any records I am required to keep.",
+    text: "I do not sell your details or use them for anything unrelated to your request, apart from the marketing emails described above if you opted in to them. I keep them only for as long as needed to reply to you and deliver the work, and for any records I am required to keep.",
   },
   {
     type: "p",
