@@ -17,13 +17,13 @@ export const STANDARD = [
 
 /** What each step up adds. Order matches `packages`: Start, Grow, Stay. */
 const ROWS: { label: string; has: [boolean, boolean, boolean] }[] = [
+  { label: "Planning before design", has: [true, true, true] },
   { label: "Enquiries, bookings or a store with secure payments", has: [true, true, true] },
   { label: "Custom hero image", has: [true, true, true] },
   { label: "Copywriting, content and media", has: [true, true, true] },
   { label: "Bug-fix window after launch", has: [true, true, true] },
   { label: "Delivery-area check", has: [false, true, true] },
   { label: "Custom ordering or booking, no monthly app fee", has: [false, true, true] },
-  { label: "Planning before design", has: [false, false, true] },
   { label: "Subscriptions, customer list and booking links", has: [false, false, true] },
   { label: "Set up for Google, with visitor tracking", has: [false, false, true] },
 ];

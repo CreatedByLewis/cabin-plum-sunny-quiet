@@ -354,11 +354,11 @@ export const packages: Package[] = [
       "A homepage and the pages you need, designed around your business. People can enquire, book or buy on a desktop or a phone.",
     fit: "You need a site that takes an enquiry, a booking or an order.",
     story: [
-      "Every site I build is shaped around what you actually sell, and made to be clear on a desktop and a phone, so people stay and order again.",
+      "Every site I build starts with planning: who your customers are, what they need to do on the site and how the pages fit together, agreed in a written brief before any design begins. Then it’s shaped around what you actually sell, and made to be clear on a desktop and a phone, so people stay and order again.",
       "Start is the homepage and the way in: an enquiry form, a booking link or a store. Someone lands, sees what you do and takes the next step there.",
     ],
     includes: [
-      "A first call and a clear written brief before design begins",
+      "Planning: who your customers are, what they need to do on the site and how the pages are organised, agreed in a clear written brief before design begins",
       "A design made for you, built around the products you sell",
       "A homepage laid out for desktop and mobile",
       "A way to enquire, book or buy: a form, a booking link or a store with secure card payments",
@@ -381,11 +381,12 @@ export const packages: Package[] = [
       "Everything in Start, plus ordering or booking built around how you work: a delivery-area check, and a menu, box or booking flow customers use themselves. No monthly fee to another company for it.",
     fit: "Customers put together an order or a booking themselves, within your limits.",
     story: [
-      "Grow begins where Start does: a homepage designed for you, laid out for desktop and mobile, and shaped around what you sell.",
+      "Grow begins where Start does: planning first, then a homepage designed for you, laid out for desktop and mobile, and shaped around what you sell.",
       "Grow adds the practical pieces, starting with a delivery-area check, so people know you cover them before they start.",
       "The ordering is custom. It might be a build-a-box, a menu or a booking flow. Customers put their own order together, and it belongs to you, so you’re not paying an outside company every month to use theirs.",
     ],
     includes: [
+      "Planning: who your customers are, what they need to do on the site and how the pages are organised, agreed in a clear written brief before design begins",
       "A design made for you, built around the products you sell and the way customers order",
       "A homepage laid out for desktop and mobile",
       "A delivery-area check, so people know if you cover them",
@@ -407,10 +408,10 @@ export const packages: Package[] = [
     time: "About 4 weeks",
     featured: true,
     blurb:
-      "Everything in Start and Grow, taken further: planning before design, subscriptions, links to the tools you already use, set-up for Google, and a full handover with support after launch.",
+      "Everything in Start and Grow, taken further: subscriptions, links to the tools you already use, set-up for Google, and a full handover with support after launch.",
     fit: "You want everything handled, from planning to support, with customers coming back on a subscription.",
     story: [
-      "Stay starts with planning. We look at who your customers are, what they need to do on the site and how the pages should be organised, then agree it all in a clear written brief before any design begins.",
+      "Like every package, Stay starts with planning. We look at who your customers are, what they need to do on the site and how the pages should be organised, then agree it all in a clear written brief before any design begins.",
       "The design is made for your brand and built to turn visitors into orders, with agreed rounds of changes. It includes everything in Start and Grow, with ordering your customers use themselves and no monthly fee to another company.",
       "The site is built so you can edit it yourself, and connected to what you need: weekly or monthly subscriptions, your customer list, booking tools and card payments. It’s set up for Google, made fast, and has visitor tracking in place. Every page is tested on real phones and computers before launch.",
     ],
@@ -424,7 +425,7 @@ export const packages: Package[] = [
       "Testing, launch and handover: tested on real phones and computers, a secure launch on your domain, every file and login handed over, and a walkthrough for your team",
       "Support after launch: a bug-fix window once the site is live, with Partner as an optional monthly care plan for hosting, backups, security updates and small edits",
     ],
-    highlights: ["Everything in Grow, plus planning before design", "Subscriptions, linked to your customer list", "Set up for Google, with a full handover"],
+    highlights: ["Everything in Grow, taken further", "Subscriptions, linked to your customer list", "Set up for Google, with a full handover"],
     retainer: null,
   },
 ];
