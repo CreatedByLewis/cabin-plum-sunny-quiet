@@ -27,6 +27,243 @@ export type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "moving-from-squarespace-or-wix-to-shopify",
+    title: "Moving From Squarespace or Wix to Shopify",
+    description:
+      "Moving from Squarespace or Wix to Shopify: what transfers, what you rebuild by hand, how to protect your Google rankings, and a step-by-step launch checklist.",
+    published: "2026-12-17",
+    updated: "2026-12-17",
+    readingMinutes: 9,
+    tags: ["Shopify", "Squarespace", "Wix", "Ecommerce", "Small Business"],
+    lede: "Squarespace and Wix are good places to start a business. Plenty of shops outgrow them, though, and the worry is always the same: will I lose my products, my customers or my place on Google? Handled carefully, you keep the things that matter. But this isn’t a one-click job, and some of it has to be rebuilt by hand. Here’s what moves, what doesn’t, and the order I’d do it in.",
+    body: [
+      { type: "h2", text: "The Quick Answer" },
+      {
+        type: "p",
+        text: "You can move a Squarespace or Wix shop to Shopify while your old site carries on taking orders, then switch your domain over once the new one is tested. In short:",
+      },
+      {
+        type: "list",
+        items: [
+          "**Products and customers move** using spreadsheet (CSV) exports. Wix shops can also use Shopify’s free Store Migration app.",
+          "**The design doesn’t move.** Your pages, menus and layout are rebuilt on Shopify.",
+          "**Reviews, passwords and order history need a plan.** None of them comes across in a standard import.",
+          "**Your web addresses will change,** so every old page needs a redirect to its new one. This is the step that protects your Google rankings.",
+          "**Don’t cancel the old site early.** Keep it running until everything has been checked on the new one.",
+        ],
+      },
+
+      { type: "h2", text: "Should You Move at All?" },
+      {
+        type: "p",
+        text: "Moving costs time and money, so start with an honest reason. If you sell a handful of products, your site works and customers aren’t complaining, staying put is a perfectly good decision. A tired homepage can usually be fixed where it is.",
+      },
+      {
+        type: "p",
+        text: "I’d think seriously about moving when one or more of these is true:",
+      },
+      {
+        type: "list",
+        items: [
+          "The shop has become the main way you earn, not a side feature of the website.",
+          "You’re working around the platform every week: copying orders into spreadsheets, or fixing stock by hand.",
+          "You want subscriptions, build-a-box ordering or local delivery rules that your current set-up can’t handle.",
+          "The tools you need to connect to, such as your courier or stock system, work with Shopify but not with what you have.",
+        ],
+      },
+      {
+        type: "p",
+        text: "Compare the running costs too. Shopify’s plan, card fees and any paid apps may come to more than you pay now. My guides to [choosing between Shopify, WordPress and Squarespace](/blog/shopify-vs-wordpress-vs-squarespace) and [what a website costs in the UK](/blog/how-much-does-a-website-cost-uk) cover both questions in detail.",
+      },
+
+      { type: "h2", text: "What Moves and What Doesn’t" },
+      {
+        type: "p",
+        text: "This is where expectations and reality tend to part company. The table below is based on the current help pages from Shopify, Squarespace and Wix.",
+      },
+      {
+        type: "table",
+        caption: "What transfers to Shopify, checked December 2026.",
+        head: ["What you have", "From Squarespace", "From Wix"],
+        rows: [
+          [
+            "Physical products",
+            "CSV export, edited to fit Shopify’s template",
+            "CSV export, through the Store Migration app or edited by hand",
+          ],
+          ["Digital products", "Not in the export. Add them again", "Not in the export. Add them again"],
+          [
+            "Customers",
+            "CSV export, edited to fit Shopify’s template",
+            "CSV export, through the Store Migration app or edited by hand",
+          ],
+          ["Customer passwords", "Can’t be moved", "Can’t be moved"],
+          [
+            "Past orders",
+            "CSV export, then a third-party import app",
+            "CSV export, then a third-party import app",
+          ],
+          ["Product reviews", "Can’t be exported", "Can’t be exported"],
+          ["Pages and blog posts", "Copied across by hand, or with a migration app", "Copied across by hand"],
+          ["Design and layout", "Rebuilt", "Rebuilt"],
+        ],
+      },
+      { type: "h3", text: "Moving From Squarespace" },
+      {
+        type: "p",
+        text: "Squarespace exports up to 10,000 physical and service products in one go, which is plenty for most small shops. The gaps are in the detail. Featured images, the images attached to individual variants and image alt text (the description read out by screen readers) are all left out, so set aside time to check every product photo.",
+      },
+      {
+        type: "p",
+        text: "Customer exports leave out notes and saved addresses, apart from the address on the latest physical order. Squarespace can also export site content, but only as a WordPress file, which Shopify can’t import. For most shops, copying the pages and articles worth keeping is the simplest route, and a good excuse to drop the ones that aren’t.",
+      },
+      { type: "h3", text: "Moving From Wix" },
+      {
+        type: "p",
+        text: "Wix is slightly easier because Shopify’s own Store Migration app supports it. The app is free, reads the files Wix exports without you editing them first, and brings products in as drafts so nothing goes live by accident. At the time of writing it doesn’t list Squarespace as a supported platform.",
+      },
+      {
+        type: "p",
+        text: "Two limits are worth knowing. Wix exports up to 5,000 rows per file, so a big catalogue needs several. And a Shopify product can have at most three options, such as size, colour and material, where Wix allows six. A Wix product with four or more options arrives without its variants, so decide how to simplify it before you import.",
+      },
+      {
+        type: "callout",
+        title: "Keep the old site live until the images are checked",
+        text: "When you import from Wix, Shopify fetches your product photos from their Wix web addresses. Close the Wix shop first and there’s nothing left to fetch. Whichever platform you’re leaving, download your own copy of every photo and export before you cancel anything.",
+      },
+
+      { type: "h2", text: "Protecting Your Google Rankings" },
+      {
+        type: "p",
+        text: "This is the part that gets skipped, and it does the most damage. Shopify uses fixed patterns for its web addresses: products sit under /products/, collections under /collections/ and articles under /blogs/. A Wix product at /product-page/blue-mug becomes /products/blue-mug. Even with the same domain name, the old link stops working.",
+      },
+      {
+        type: "p",
+        text: "A redirect fixes that. It sends visitors, and Google, from the old address to the new one automatically. The job looks like this:",
+      },
+      {
+        type: "list",
+        items: [
+          "**List every old address.** Your sitemap, usually at yourdomain.co.uk/sitemap.xml, is a good start. Add any pages that get visits or links from other websites.",
+          "**Match each one to its closest new page.** A discontinued product should go to the most relevant collection, rather than everything landing on the homepage.",
+          "**Import them into Shopify.** You can upload redirects as a spreadsheet, and standard plans allow up to 100,000.",
+          "**Test them after launch.** Click through your most visited old links and check each lands in the right place.",
+          "**Leave them in place.** Shopify’s own advice is at least a year, and ideally for good.",
+        ],
+      },
+      {
+        type: "callout",
+        title: "Is your Squarespace store page at /shop?",
+        text: "Shopify’s help pages say you can’t create a redirect from any address that begins with /shop, /services, /cart, /orders or a few other reserved words. Plenty of small business sites use /shop or /services. If yours does, raise it at the start of the project, because those pages need a different solution and it’s much harder to fix after launch.",
+      },
+      {
+        type: "p",
+        text: "Carry over your page titles and descriptions as well. The Store Migration app doesn’t bring them, so copy them by hand for your important pages. Then submit your new sitemap in Google Search Console once the site is live.",
+      },
+      {
+        type: "p",
+        text: "Expect some movement even when it’s done well. Shopify’s guidance is that small sites typically recover within a few weeks, while larger ones can take months. Nobody can promise you won’t see a dip, so be wary of anyone who does.",
+      },
+
+      { type: "h2", text: "Customers, Subscribers and Reviews" },
+      {
+        type: "p",
+        text: "**Customer accounts.** Passwords can’t be transferred between platforms, so people with an account will need to sign in afresh. Send a short, friendly email on launch day that explains the new site and tells them what to do, so nobody thinks something has gone wrong.",
+      },
+      {
+        type: "p",
+        text: "**Marketing permission.** Shopify’s customer file has a yes or no column for email marketing, with separate ones for SMS and WhatsApp. Only mark yes for people who actually opted in. Someone who bought a candle in 2023 and never ticked a box is not a newsletter subscriber, and importing them as one can cause you legal trouble as well as complaints.",
+      },
+      {
+        type: "p",
+        text: "**Active subscriptions.** This is the one to be most careful with. Customers on a recurring plan are tied to saved payment details, and those don’t travel in a spreadsheet. Shopify has documented routes for some payment providers, including Stripe and PayPal Express, but they run through a subscription app and depend on how you take payment today. Speak to the app’s support team before you commit to a date. If it can’t be done, you’ll need to ask subscribers to sign up again, and a small thank-you helps. My guide to [selling subscriptions on Shopify](/blog/selling-subscriptions-on-shopify) explains how the new set-up works.",
+      },
+      {
+        type: "p",
+        text: "**Reviews.** Neither platform lets you export them. Save a copy of what you have, then choose a Shopify review app and ask recent customers to leave a fresh one. Reviews on your Google Business Profile aren’t affected, because they don’t live on your website.",
+      },
+
+      { type: "h2", text: "Your Domain and Email" },
+      {
+        type: "p",
+        text: "You don’t have to transfer your domain to move your website. You can leave it registered where it is and change its settings to point at Shopify, which is the approach I’d take for launch. Wix confirms you can do this with a domain bought from them, and that the change can take up to 48 hours to spread everywhere.",
+      },
+      {
+        type: "p",
+        text: "Moving the registration itself can wait. Domains can be locked against transfer for 60 days, for example after they’re bought or the owner’s details change. When you do transfer, be careful with email. If your business address uses the same domain, its mail settings (called MX records) may need adding again, and until they are, messages can go missing. Write down every domain setting before you touch anything.",
+      },
+
+      { type: "h2", text: "The Move, Step by Step" },
+      {
+        type: "p",
+        text: "Here’s the order I’d follow. The old site keeps trading until step nine.",
+      },
+      {
+        type: "list",
+        items: [
+          "**1. Take stock.** List your products, pages, apps, forms and integrations, and decide what isn’t coming with you.",
+          "**2. Save everything.** Export products, customers and orders, and download your photos and reviews.",
+          "**3. Map your addresses.** Build the redirect list now, while the old site is still there to check against.",
+          "**4. Import products as drafts.** Try a few first, fix what’s wrong, then bring in the rest.",
+          "**5. Build the design and pages.** Treat it as a chance to improve the site, not just copy it.",
+          "**6. Set up the business side.** Payments, shipping rates, delivery areas, tax, policies and order emails.",
+          "**7. Test real orders.** Use a phone, try every delivery option, and refund yourself at the end.",
+          "**8. Catch up.** Import customers and update stock levels just before you switch, so nothing is out of date.",
+          "**9. Switch the domain.** Choose your quietest day, never the week before Christmas or a big promotion.",
+          "**10. Turn on the redirects and check them.** Shopify only redirects addresses that no longer load, so test on your live domain.",
+          "**11. Watch closely for a month.** Look at orders, broken links and Search Console every few days.",
+          "**12. Cancel the old plan last.** Only once orders, images, email and redirects are all confirmed.",
+        ],
+      },
+
+      { type: "h2", text: "Doing It Yourself or Getting Help" },
+      {
+        type: "p",
+        text: "If you have a few dozen simple products, no subscriptions and some patience, you can do this yourself with a ready-made Shopify theme. Give yourself several evenings rather than one, and spend the most care on the redirects.",
+      },
+      {
+        type: "p",
+        text: "I’d get help if you have a large catalogue, active subscribers, lots of search traffic or an unusual way of ordering. Those are the jobs where a mistake costs more than the help would have. Whoever you ask, get three things in writing: who moves the content, who sets up the redirects, and what happens if something breaks in the first few weeks.",
+      },
+
+      { type: "h2", text: "What I’d Recommend" },
+      {
+        type: "p",
+        text: "Move because Shopify will let you sell in a way you can’t today, not because someone told you it’s better. If that’s you, plan the redirects first, keep the old site running, and launch in a quiet week. Done in that order, customers should notice a better shop rather than a disruption.",
+      },
+      {
+        type: "p",
+        text: "My [Stay package](/packages) includes moving content from an older site and setting up redirects when I’m replacing one, and you can [see the shops I’ve built](/work) for an idea of where you could end up. If you’re weighing it up, [book a free consultation](/book). I’ll look at your current site with you and tell you honestly whether moving is worth it, or whether you’re better off staying where you are.",
+      },
+    ],
+    sources: [
+      {
+        label: "Shopify Help Center: Migrate from Squarespace",
+        url: "https://help.shopify.com/en/manual/migrating-to-shopify/migrating-from-squarespace",
+      },
+      {
+        label: "Shopify Help Center: Migrate from Wix",
+        url: "https://help.shopify.com/en/manual/migrating-to-shopify/migrating-from-wix",
+      },
+      {
+        label: "Shopify: Store Migration app",
+        url: "https://www.shopify.com/blog/store-migration-shopify-app",
+      },
+      {
+        label: "Shopify Help Center: URL redirects",
+        url: "https://help.shopify.com/en/manual/online-store/menus-and-links/url-redirect",
+      },
+      {
+        label: "Shopify UK: SEO migration guide",
+        url: "https://www.shopify.com/uk/blog/shopify-seo-migration",
+      },
+      {
+        label: "Wix Help Center: Connecting a Wix domain to an external site",
+        url: "https://support.wix.com/en/article/connecting-a-wix-domain-to-an-external-site",
+      },
+    ],
+  },
+  {
     slug: "local-delivery-postcode-checks-shopify",
     title: "Local Delivery and Postcode Checks on Shopify",
     description:
