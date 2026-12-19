@@ -13,6 +13,8 @@ import {
 } from "@/lib/website-check";
 import { cn } from "@/lib/utils";
 import { MarketingOptIn } from "@/components/marketing-opt-in";
+import { SwipeToClaim } from "@/components/swipe-to-claim";
+
 
 type Phase = "asking" | "review" | "sending" | "done";
 
@@ -83,19 +85,19 @@ export function WebsiteCheckForm({ initialWebsite = "", teaser = false }: { init
     go(step + 1);
   }
 
+  /** Runs when the slide reaches the end; throwing springs it back with the error label. */
   async function send() {
-    setPhase("sending");
     setError("");
     const result = await requestWebsiteCheck({
       data: { ...answers, company: honeypot, startedAt: started.current, marketing },
     }).catch(() => ({ ok: false as const, message: "That didn’t send. Check your connection and try again." }));
     if (!result.ok) {
-      setPhase("review");
       setError(result.message || "That didn’t send. Try again in a moment.");
-      return;
+      throw new Error("not sent");
     }
     trackEvent("Lead", { content_name: "Website check" });
-    setPhase("done");
+    // let the check land on the slide before the confirmation replaces it
+    window.setTimeout(() => setPhase("done"), 1400);
   }
 
   if (phase === "done") {
@@ -105,7 +107,7 @@ export function WebsiteCheckForm({ initialWebsite = "", teaser = false }: { init
           <Check className="size-5" aria-hidden />
         </span>
         <h2 className="mt-5 font-headline text-[1.75rem] leading-tight font-medium tracking-tight text-white">
-          Booked In, {answers.firstName.trim()}.
+          Claimed, {answers.firstName.trim()}.
         </h2>
         <p className="mt-3 text-[15px] leading-relaxed text-white/70">
           I’ll go through {displayWebsite(answers.website)} myself and email my review to {answers.email.trim()} within 48 hours. There’s a
@@ -153,15 +155,7 @@ export function WebsiteCheckForm({ initialWebsite = "", teaser = false }: { init
             {error}
           </p>
         ) : null}
-        <button
-          type="button"
-          onClick={send}
-          disabled={phase === "sending"}
-          className="mt-5 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-white text-[15px] font-semibold text-[#141416] transition-opacity disabled:opacity-60"
-        >
-          {phase === "sending" ? "Sending…" : "Send my request"}
-          {phase === "sending" ? null : <ArrowRight className="size-4" aria-hidden />}
-        </button>
+        <SwipeToClaim onClaim={send} className="mt-5" />
         <p className="mt-3 text-center text-xs leading-relaxed text-white/45">
           I’ll only use these details for your check and to follow up on it, unless you tick the box above.{" "}
           <a href="/privacy" className="underline decoration-white/25 underline-offset-2 hover:text-white/70">
@@ -245,9 +239,13 @@ export function WebsiteCheckForm({ initialWebsite = "", teaser = false }: { init
         <button
           type="submit"
           className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-white px-4 text-[15px] font-semibold text-[#141416] transition-transform active:scale-95"
-          aria-label={teaser ? "Check my site" : step === CHECK_STEPS.length - 1 || editing ? "Review my answers" : "Next question"}
+          aria-label={teaser ? "Claim your free website check" : step === CHECK_STEPS.length - 1 || editing ? "Review my answers" : "Next question"}
         >
-          {teaser ? <span className="max-[359px]:hidden">Check my site</span> : null}
+          {teaser ? (
+            <span className="max-[359px]:hidden">
+              Claim<span className="max-sm:hidden"> free check</span>
+            </span>
+          ) : null}
           <ArrowRight className="size-[18px]" aria-hidden />
         </button>
       </div>

@@ -210,7 +210,7 @@ const footerGroups = [
   {
     title: "Get started",
     links: [
-      { label: "Free website check", to: "/website-check" },
+      { label: "Claim your free website check", to: "/website-check" },
       { label: "Book a call", to: "/book" },
       { label: "Get an estimate", to: "/estimate" },
       { label: "Start a project", to: "/start" },

@@ -437,3 +437,94 @@ html[data-hero-top] body {
 /* Nothing decorative may make the page wider than the screen: on a phone that shrinks the whole
    page and leaves a strip of background down the right edge. */
 body { overflow-x: clip; }
+
+/* Swipe-to-claim: a white thumb dragged along a dark track, violet filling in behind it and
+   chevrons lighting up ahead. Feel adapted from UI Moments "Swipe to Confirm" (MIT). */
+.swipe-claim {
+  --return: cubic-bezier(0.2, 0.9, 0.34, 1.16);
+  position: relative;
+  isolation: isolate;
+  height: 3.5rem;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 9999px;
+  background: #141416;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1);
+  user-select: none;
+  -webkit-user-select: none;
+}
+.swipe-fill {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #6f5fe8, #8b7cf7);
+  transition: transform 420ms var(--return), opacity 200ms ease-out 160ms;
+}
+.swipe-label {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0 1.25rem 0 3.75rem;
+  font-size: 15px;
+  font-weight: 600;
+  color: rgb(255 255 255 / 0.72);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.swipe-text { opacity: calc(1 - var(--progress, 0) * 1.25); transition: opacity 160ms; }
+.swipe-label.is-status { color: #fff; }
+.swipe-label.is-status .swipe-text { opacity: 1; }
+.swipe-label.is-error { color: #f5b4b4; }
+.swipe-chevrons { display: inline-flex; gap: 2px; }
+.swipe-chevrons i {
+  width: 8px;
+  height: 8px;
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  rotate: 45deg;
+  opacity: 0.25;
+}
+/* dragging: each chevron lights up as the thumb gets close */
+.swipe-claim[data-state="dragging"] .swipe-chevrons i {
+  animation: none;
+  opacity: clamp(0.2, calc(0.35 + var(--progress, 0) * 2 - var(--n) * 0.38), 1);
+  color: #fff;
+}
+.swipe-thumb {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  z-index: 2;
+  display: grid;
+  height: 3rem;
+  width: 3rem;
+  place-items: center;
+  border-radius: 9999px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.25);
+  cursor: grab;
+  touch-action: none;
+  transition: transform 420ms var(--return), scale 130ms var(--return);
+}
+.swipe-claim[data-state="dragging"] .swipe-thumb { cursor: grabbing; scale: 0.96; }
+.swipe-claim.is-locked .swipe-thumb { cursor: default; }
+.swipe-thumb:focus-visible { outline: 2px solid var(--color-signal); outline-offset: 3px; }
+.swipe-icon { display: grid; place-items: center; }
+@media (prefers-reduced-motion: no-preference) {
+  .swipe-chevrons i { animation: swipe-chev 1.6s ease-in-out calc(var(--n) * 0.16s) infinite; }
+  .swipe-claim.is-hinting .swipe-icon { animation: swipe-hint 2.4s cubic-bezier(0.2, 0.8, 0.2, 1) 1.2s infinite; }
+  .swipe-claim[data-state="done"] .swipe-thumb { animation: swipe-bounce 260ms var(--return); }
+  .swipe-tick { animation: swipe-tick 360ms var(--return) both; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .swipe-fill, .swipe-thumb { transition: none; }
+}
+@keyframes swipe-chev { 0%, 100% { opacity: 0.2; } 40% { opacity: 1; } }
+@keyframes swipe-hint { 0%, 70%, 100% { transform: translateX(0); } 80% { transform: translateX(5px); } 90% { transform: translateX(0); } }
+@keyframes swipe-bounce { 0% { scale: 0.96; } 55% { scale: 1.08; } 100% { scale: 1; } }
+@keyframes swipe-tick { from { opacity: 0; transform: scale(0.4); } }

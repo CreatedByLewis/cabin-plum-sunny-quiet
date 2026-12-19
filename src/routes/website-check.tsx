@@ -45,11 +45,11 @@ function WebsiteCheckPage() {
                 Free website check
               </p>
               <h1 className="mt-4 font-headline text-[2.5rem] leading-[1.05] font-medium tracking-tight text-white sm:text-[3.25rem]">
-                I’ll Check Your Website Myself
+                Claim Your Free Website Check
               </h1>
               <p className="mt-5 max-w-xl text-[17px] leading-relaxed text-white/70">
-                I go through your site the way a customer would, then email you a full written review of what’s
-                working and what to fix first. Free, with no obligation.
+                I review it myself, going through your site the way a customer would, then email you a full written
+                report within 48 hours: what’s working and what to fix first. Free, with no obligation.
               </p>
             </div>
 

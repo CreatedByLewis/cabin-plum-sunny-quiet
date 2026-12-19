@@ -109,11 +109,11 @@ function Home() {
                 Free website check
               </p>
               <h2 className="mt-4 max-w-md font-headline text-[2rem] leading-[1.08] font-medium tracking-tight text-white sm:text-[2.5rem]">
-                Find Out What I’d Change on Your Site
+                Claim Your Free Website Check
               </h2>
               <p className="mt-4 max-w-md text-[15px] leading-relaxed text-white/70">
-                I’ll review your website myself, free and with no obligation. You’ll get a full written review of its
-                design and ease of use, its speed, and how well it’s set up for Google.
+                I’ll review your website myself and send you a full written report within 48 hours: its UI/UX and
+                ease of use, its speed, and how well it’s set up for Google. Free, with no obligation.
               </p>
             </div>
             <div className="rounded-[24px] bg-[#111114]/70 p-3 sm:p-4">
