@@ -51,7 +51,7 @@ export function WorkGrid() {
               <p className="mt-4 max-w-md text-[15px] leading-relaxed text-white/60">
                 {featured.length} live sites, each designed and built by me.{" "}
                 <span className="[@media(hover:none)]:hidden">Hover over one to look inside.</span>
-                <span className="hidden [@media(hover:none)]:inline">Scroll to look inside each one.</span>
+                <span className="hidden [@media(hover:none)]:inline">Swipe through to look inside.</span>
               </p>
             </div>
             <Link to="/work" className={cn(pillClass("dark"), "group shrink-0 self-start sm:self-auto")}>
@@ -63,9 +63,9 @@ export function WorkGrid() {
             </Link>
           </div>
 
-          <ul className="mt-10 grid grid-cols-2 gap-x-3 gap-y-8 sm:mt-14 sm:gap-x-6 sm:gap-y-12 lg:grid-cols-3 lg:gap-x-8">
+          <ul className="work-strip mt-8 flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain max-sm:-mx-5 max-sm:scroll-px-5 max-sm:px-5 sm:mt-14 sm:grid sm:grid-cols-2 sm:gap-x-6 sm:gap-y-12 sm:overflow-visible lg:grid-cols-3 lg:gap-x-8">
             {featured.map((project) => (
-              <li key={project.slug} className="min-w-0">
+              <li key={project.slug} className="min-w-0 snap-start max-sm:w-[80%] max-sm:shrink-0">
                 <WorkTile project={project} />
               </li>
             ))}
@@ -97,14 +97,14 @@ function WorkTile({ project }: { project: Project }) {
           enter.disconnect();
         }
       },
-      { rootMargin: "0px 0px -10% 0px" },
+      { rootMargin: "0px 40% -10% 40%" },
     );
     enter.observe(el);
     // without a mouse there is no hover: open while the tile sits mid-screen
     let middle: IntersectionObserver | undefined;
     if (window.matchMedia("(hover: none)").matches) {
       middle = new IntersectionObserver(([e]) => setOpen(e.isIntersecting), {
-        rootMargin: "-38% 0px -38% 0px",
+        rootMargin: "-30% -25% -30% -25%",
       });
       middle.observe(el);
     }
@@ -127,7 +127,7 @@ function WorkTile({ project }: { project: Project }) {
       to="/work/$slug"
       params={{ slug }}
       className={cn(
-        "group block rounded-[16px] transition-[opacity,translate] sm:rounded-[22px] duration-700 ease-out focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-signal motion-reduce:transition-none",
+        "group block rounded-[22px] transition-[opacity,translate] sm:rounded-[22px] duration-700 ease-out focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-signal motion-reduce:transition-none",
         seen ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0",
       )}
     >
@@ -137,7 +137,7 @@ function WorkTile({ project }: { project: Project }) {
         onPointerMove={follow}
         onPointerEnter={(e) => e.pointerType === "mouse" && setOpen(true)}
         onPointerLeave={(e) => e.pointerType === "mouse" && setOpen(false)}
-        className="work-tile relative aspect-[1/1] overflow-hidden rounded-[16px] bg-[#0d0d0f] sm:rounded-[22px]"
+        className="work-tile relative aspect-[1/1] overflow-hidden rounded-[22px] bg-[#0d0d0f]"
       >
         {/* The board: the site's own pages on a tilted plane, three columns sliding up, down, up */}
         {seen && board ? (
@@ -196,15 +196,15 @@ function WorkTile({ project }: { project: Project }) {
           <ArrowUpRight className="size-5" />
         </span>
       </div>
-      <h3 className="mt-3 font-headline text-[17px] font-medium tracking-tight text-white sm:mt-4 sm:text-xl">{project.name}</h3>
-      <p className="mt-1.5 hidden text-sm leading-relaxed text-white/60 sm:block">{project.summary}</p>
-      <p className="mt-1.5 flex items-center gap-2 text-xs text-white/45 sm:mt-3">
+      <h3 className="mt-4 font-headline text-xl font-medium tracking-tight text-white">{project.name}</h3>
+      <p className="mt-1.5 text-sm leading-relaxed text-white/65">{project.summary}</p>
+      <p className="mt-3 flex items-center gap-2 text-[13px] text-white">
         <span
           className={cn("size-1.5 rounded-full", project.status === "in-progress" ? "bg-amber-400" : "bg-emerald-400")}
           aria-hidden
         />
         {project.status === "in-progress" ? (project.soonLabel ?? "In the works") : "Live"}
-        <span className="hidden sm:inline">· {project.focus}</span>
+        <span className="text-white/60">{project.focus}</span>
       </p>
     </Link>
   );

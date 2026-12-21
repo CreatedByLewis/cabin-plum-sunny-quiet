@@ -86,7 +86,7 @@ export function Testimonials() {
   };
 
   return (
-    <section className="py-6 sm:py-10">
+    <section className="pb-3 sm:pb-4">
       <div className="mx-auto max-w-[88rem] px-2 sm:px-3">
         <div className="rounded-[28px] bg-[#19191c] px-5 py-12 sm:rounded-[36px] sm:px-10 sm:py-20 lg:px-16">
           <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[19rem_minmax(0,1fr)] lg:gap-20">

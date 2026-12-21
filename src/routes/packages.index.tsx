@@ -1,12 +1,12 @@
 import { seo, webPage, breadcrumbs } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Plus } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { PackageCompare } from "@/components/package-tiers";
-import { PricesNote } from "@/components/prices-note";
+import { FaqPanel } from "@/components/faq-panel";
 import { BoxSavings } from "@/components/box-savings";
 import { pillClass } from "@/components/ui/pill";
 import { cn } from "@/lib/utils";
-import { extras, faqs, formatGBP, practice } from "@/lib/content";
+import { extras, formatGBP, practice } from "@/lib/content";
 
 export const Route = createFileRoute("/packages/")({
   head: () => seo({
@@ -85,8 +85,17 @@ function PackagesPage() {
               the site, and it isn’t hidden inside the build price.
             </p>
           </div>
-          <div className="rounded-[28px] bg-[#19191c] p-7 sm:rounded-[36px] sm:p-12">
-            <PricesNote bare />
+          <div className="flex flex-col rounded-[28px] bg-[#19191c] p-7 sm:rounded-[36px] sm:p-12">
+            <p className="text-sm text-white/60">Not sure which fits?</p>
+            <h2 className="mt-3 font-headline text-4xl font-medium tracking-tight text-white">Answer Seven Questions</h2>
+            <p className="mt-5 text-[15px] leading-relaxed text-white/70">
+              Tell me what the site needs to do and what you’d like to spend. You’ll see the package that fits and a
+              starting price as you go, including ways to start on a smaller budget.
+            </p>
+            <Link to="/estimate" className={cn(pillClass("light"), "group mt-7 self-start lg:mt-auto")}>
+              Get my estimate
+              <ArrowRight className="transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden />
+            </Link>
           </div>
         </div>
       </section>
@@ -112,49 +121,13 @@ function PackagesPage() {
       <BoxSavings />
 
       {/* 4. Questions */}
-      <section className="py-6 sm:py-10">
-        <div className="mx-auto max-w-[88rem] px-2 sm:px-3">
-          <div className="rounded-[28px] bg-[#19191c] px-5 py-10 sm:rounded-[36px] sm:px-10 sm:py-16 lg:px-16">
-            <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[19rem_minmax(0,1fr)] lg:gap-20">
-              <div>
-                <h2 className="font-headline text-[2rem] leading-[1.08] font-medium tracking-tight text-white sm:text-[2.75rem]">
-                  Questions
-                </h2>
-                <p className="mt-4 text-[15px] leading-relaxed text-white/60">
-                  Anything else, ask me on a call. It’s free and there’s nothing to sign.
-                </p>
-                <div className="mt-7 flex flex-wrap gap-2">
-                  <Link to="/book" className={pillClass("light")}>
-                    Book a call
-                  </Link>
-                  <Link to="/start" className={pillClass("dark")}>
-                    Start a project
-                  </Link>
-                </div>
-              </div>
-              <div className="divide-y divide-white/10 border-y border-white/10">
-                {faqs.map((faq) => (
-                  <details key={faq.q} className="group">
-                    <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 py-3 font-headline text-lg font-medium text-white [&::-webkit-details-marker]:hidden">
-                      {faq.q}
-                      <span className="grid size-9 shrink-0 place-items-center rounded-full bg-[#262626] text-white transition-transform duration-300 group-open:rotate-45">
-                        <Plus className="size-4" aria-hidden />
-                      </span>
-                    </summary>
-                    <p className="max-w-2xl pb-6 text-[15px] leading-relaxed text-white/65">{faq.a}</p>
-                  </details>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <FaqPanel />
     </main>
   );
 }
 
 const paying = [
   { title: "25% to Start", body: "Pay a quarter to begin. The balance is only due once the site is live and does what we agreed in the brief, after the rounds of changes we set at the start." },
-  { title: "Spread the cost", body: "Flexible payment options, which helps if you’re a small or new business." },
+  { title: "Spread the Cost", body: "Flexible payment options, which helps if you’re a small or new business." },
   { title: "Priced From", body: "Each price is where that package starts. I confirm the exact figure after we’ve talked. If your budget is lower, we reduce what’s included." },
 ];

@@ -167,6 +167,8 @@ function ClosingCta() {
   if (
     pathname.startsWith("/start") ||
     pathname.startsWith("/book") ||
+    pathname.startsWith("/estimate") ||
+    pathname.startsWith("/website-check") ||
     pathname.startsWith("/enquiries")
   )
     return null;
@@ -454,8 +456,8 @@ function GooglePayMark() {
 function PayPalMark() {
   return (
     <span className="text-[15px] font-semibold tracking-tight sm:text-[17px]" aria-label="PayPal">
-      <span className="text-[#003087]">Pay</span>
-      <span className="text-[#009cde]">Pal</span>
+      <span className="text-white">Pay</span>
+      <span className="text-[#5cc3f2]">Pal</span>
     </span>
   );
 }

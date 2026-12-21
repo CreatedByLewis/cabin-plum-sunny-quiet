@@ -22,6 +22,7 @@ const THRESHOLD = 0.88;
  */
 export function SwipeToClaim({
   onClaim,
+  ariaLabel = "Claim your free website check",
   label = "Swipe to claim your free check",
   shortLabel = "Swipe to claim",
   pendingLabel = "Claiming…",
@@ -30,6 +31,7 @@ export function SwipeToClaim({
   className,
 }: {
   onClaim: () => Promise<unknown>;
+  ariaLabel?: string;
   label?: string;
   /** Shown instead of `label` on narrow phones, where the chevrons need the room. */
   shortLabel?: string;
@@ -151,7 +153,7 @@ export function SwipeToClaim({
       <button
         type="button"
         role="slider"
-        aria-label="Claim your free website check"
+        aria-label={ariaLabel}
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={Math.round(progress * 100)}

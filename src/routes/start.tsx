@@ -13,6 +13,7 @@ import {
   type ExtraId,
   type PackageId,
 } from "@/lib/content";
+import { isClosedDay } from "@/lib/booking";
 import { confirmCheckout } from "@/lib/checkout";
 import { sendEnquiry } from "@/lib/enquire";
 import { MarketingOptIn } from "@/components/marketing-opt-in";
@@ -48,6 +49,9 @@ export const Route = createFileRoute("/start")({
 type Errors = Partial<Record<"name" | "email" | "business" | "about" | "timeline", string>>;
 
 const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+
+const isoDay = (d: Date) =>
+  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 
 function startOfDay(date: Date) {
   return new Date(date.getFullYear(), date.getMonth(), date.getDate());
@@ -471,7 +475,7 @@ function StartPage() {
                     <div id="timeline" tabIndex={-1} className="grid grid-cols-7 gap-1 outline-none">
                       {monthCells(cursor.getFullYear(), cursor.getMonth()).map((date, index) => {
                         if (!date) return <span key={`empty-${index}`} />;
-                        const closed = date < earliest || date > latest;
+                        const closed = date < earliest || date > latest || isClosedDay(isoDay(date));
                         const selected = startDay ? sameDay(date, startDay) : false;
                         return (
                           <button
