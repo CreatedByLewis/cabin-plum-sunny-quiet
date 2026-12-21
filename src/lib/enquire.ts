@@ -25,6 +25,12 @@ export type EnquiryInput = {
   build: number;
   deposit: number;
   extras?: string;
+  /** Estimate only: their budget range, the way they chose to start, and the advice they were shown */
+  budget?: string;
+  plan?: string;
+  advice?: string;
+  /** Replaces "from £x" in the confirmation, e.g. for pay monthly */
+  priceText?: string;
   /** Ticked the box to join the marketing list */
   marketing?: boolean;
 };
@@ -285,10 +291,13 @@ export const sendEnquiry = createServerFn({ method: "POST" })
       `Timeline: ${clip(data.timeline, 80)}`,
       data.meeting ? `Meeting: ${clip(data.meeting, 80)}` : "",
       `Price: ${pounds(data.build)}`,
-      `Deposit: ${pounds(data.deposit)}`,
+      data.deposit ? `Deposit: ${pounds(data.deposit)}` : "",
       data.extras ? `Extras: ${clip(data.extras, 240)}` : "",
+      data.budget ? `Budget: ${clip(data.budget, 60)}` : "",
+      data.plan ? `Chose: ${clip(data.plan, 80)}` : "",
       "",
       about,
+      data.advice ? `\nWhat they were told:\n${clip(data.advice, 1500)}` : "",
     ]
       .filter(Boolean)
       .join("\n");
@@ -307,7 +316,7 @@ export const sendEnquiry = createServerFn({ method: "POST" })
         paragraphs: [
           kind === "order"
             ? `Thanks. ${business} is in the queue for ${clip(data.packageName, 80)}${data.extras ? `, with ${clip(data.extras, 240)}` : ""}.`
-            : `Thanks. I've got your estimate for ${clip(data.packageName, 80)}${data.extras ? `, with ${clip(data.extras, 240)}` : ""}, from ${pounds(data.build)}.`,
+            : `Thanks. I've got your estimate for ${clip(data.packageName, 80)}${data.extras ? `, with ${clip(data.extras, 240)}` : ""}, ${data.priceText ? clip(data.priceText, 120) : `from ${pounds(data.build)}`}.`,
           kind === "order"
             ? `The deposit to start is ${pounds(data.deposit)}. I'll reply to this email, or call ${PHONE}.`
             : `I'll reply to this email. You can also call ${PHONE}.`,

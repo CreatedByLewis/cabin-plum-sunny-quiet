@@ -5,11 +5,19 @@ import { Button } from "@/components/ui/button";
 import { PayDeposit } from "@/components/pay-deposit";
 import { ExtrasPicker } from "@/components/extras-picker";
 import {
+  advice,
+  budgetLabel,
+  budgets,
   jobsFor,
+  LANDING_PRICE,
   meetings,
+  MONTHLY,
+  planLabel,
+  plansFor,
   recommend,
-  why,
   type BrandChoice,
+  type Budget,
+  type Plan,
   type HasSite,
   type JobId,
   type Meeting,
@@ -20,7 +28,7 @@ import { sendEnquiry } from "@/lib/enquire";
 import { cn } from "@/lib/utils";
 import { trackEvent } from "@/lib/meta-pixel";
 
-const TOTAL = 6;
+const TOTAL = 7;
 
 export const Route = createFileRoute("/estimate")({
   head: () => seo({
@@ -50,10 +58,35 @@ function EstimatePage() {
   const [sending, setSending] = useState(false);
   const [sendError, setSendError] = useState("");
   const [picked, setPicked] = useState<ExtraId[]>([]);
+  const [budget, setBudget] = useState<Budget | null>(null);
+  const [plan, setPlan] = useState<Plan>("package");
+  const [fitting, setFitting] = useState(false); // showing the smaller-budget options on step 3
 
   const packageId = recommend({ hasSite, job, brand });
   const estimate = packageId ? quote(packageId, picked) : null;
   const progress = Math.round((step / TOTAL) * 100);
+  const tips = estimate
+    ? advice({
+        hasSite,
+        job,
+        budget,
+        plan,
+        timeline,
+        packageName: estimate.pkg.name,
+        packageTime: estimate.pkg.time,
+        packagePrice: estimate.build,
+      })
+    : [];
+  const offer =
+    plan === "landing"
+      ? { name: "Landing page", price: formatGBP(LANDING_PRICE), note: "One page, live in about a week." }
+      : plan === "monthly"
+        ? {
+            name: "Pay monthly",
+            price: `${formatGBP(MONTHLY.monthly)}/mo`,
+            note: `${formatGBP(MONTHLY.setup)} to start, then ${formatGBP(MONTHLY.monthly)} a month for ${MONTHLY.months} months.`,
+          }
+        : null;
 
   function go(next: number) {
     setStep(next);
@@ -101,12 +134,21 @@ function EstimatePage() {
           email: order.email,
           business: order.business,
           about: order.about,
-          packageName: estimate.pkg.name,
+          packageName: planLabel(plan, estimate.pkg.name),
           timeline: order.timeline,
           meeting: order.meeting,
           build: order.build,
-          deposit: order.deposit,
-          extras: estimate.chosen.map((item) => item.name).join(", "),
+          deposit: plan === "package" ? order.deposit : 0,
+          extras: plan === "package" ? estimate.chosen.map((item) => item.name).join(", ") : "",
+          budget: budgetLabel(budget),
+          plan: planLabel(plan, estimate.pkg.name),
+          advice: tips.join("\n"),
+          priceText:
+            plan === "landing"
+              ? `a landing page, from ${formatGBP(LANDING_PRICE)}`
+              : plan === "monthly"
+                ? `${formatGBP(MONTHLY.setup)} to start, then ${formatGBP(MONTHLY.monthly)} a month for ${MONTHLY.months} months`
+                : undefined,
         },
       });
       if (!result.ok) {
@@ -134,16 +176,36 @@ function EstimatePage() {
           <p className="text-[13px] font-medium text-muted">Estimate received</p>
           <h1 className="mt-3 font-display text-4xl text-ink sm:text-5xl">Thanks, {first}.</h1>
           <p className="mt-4 max-w-lg leading-relaxed text-muted">
-            {placed.business} looks like a fit for {estimate.pkg.name}, from {formatGBP(placed.build)}. A
-            confirmation is on its way to {placed.email}. Pay the deposit if you’re ready to start, or hold off
-            and we can still talk about the price.
+            {plan === "package" ? (
+              <>
+                {placed.business} looks like a fit for {estimate.pkg.name}, from {formatGBP(placed.build)}. A
+                confirmation is on its way to {placed.email}. Pay the deposit if you’re ready to start, or hold off
+                and we can still talk about the price.
+              </>
+            ) : (
+              <>
+                I’ve got your request for {plan === "landing" ? "a landing page" : `${estimate.pkg.name}, paid monthly`}.
+                A confirmation is on its way to {placed.email}, and I’ll reply with a short proposal and invoice.
+              </>
+            )}
           </p>
+          {tips.length ? (
+            <div className="mt-6 rounded-xl bg-paper p-5">
+              <h2 className="text-[13px] font-medium text-muted">What I’d Suggest</h2>
+              <ul className="mt-3 space-y-2 text-sm leading-relaxed text-ink">
+                {tips.map((tip) => (
+                  <li key={tip}>{tip}</li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
           <dl className="mt-8 space-y-2 border-t border-line pt-6 text-sm">
             <Line label="Reference" value={placed.ref} strong />
-            <Line label="Package" value={estimate.pkg.name} />
-            <Line label="Build" value={formatGBP(placed.build)} />
-            <Line label="Deposit to start" value={formatGBP(placed.deposit)} strong />
-            {placed.care ? (
+            <Line label={plan === "package" ? "Package" : "Option"} value={planLabel(plan, estimate.pkg.name)} />
+            {offer ? <Line label="Price" value={offer.note} strong /> : null}
+            {plan === "package" ? <Line label="Build" value={formatGBP(placed.build)} /> : null}
+            {plan === "package" ? <Line label="Deposit to start" value={formatGBP(placed.deposit)} strong /> : null}
+            {placed.care && plan === "package" ? (
               <Line
                 label="Partner"
                 value={`${formatGBP(placed.care)}/mo for ${placed.retainerMonths ?? 6} months`}
@@ -153,13 +215,15 @@ function EstimatePage() {
             {placed.meeting ? <Line label="Talk" value={placed.meeting} /> : null}
           </dl>
           <p className="mt-6 text-sm leading-relaxed text-ink">“{placed.about}”</p>
-          <PayDeposit
-            packageId={estimate.pkg.id}
-            amount={placed.deposit}
-            email={placed.email}
-            extras={placed.extraIds}
-            className="mt-8"
-          />
+          {plan === "package" ? (
+            <PayDeposit
+              packageId={estimate.pkg.id}
+              amount={placed.deposit}
+              email={placed.email}
+              extras={placed.extraIds}
+              className="mt-8"
+            />
+          ) : null}
         </article>
         <div className="mt-8">
           <Link to="/" className="inline-flex min-h-11 items-center text-sm text-muted hover:text-ink">
@@ -177,8 +241,8 @@ function EstimatePage() {
         What would it cost?
       </h1>
       <p className="mt-4 max-w-xl text-muted">
-        Six short questions, and I’ll match a package as you go. The price is a starting point, so tell me if
-        your budget is different.
+        Seven short questions, and I’ll match a package as you go. Tell me your budget and I’ll show you ways to
+        start that fit it.
       </p>
 
       <div className="mt-8 flex items-center gap-3">
@@ -217,9 +281,12 @@ function EstimatePage() {
         <div className="mt-6 rounded-2xl bg-card px-4 py-3 lg:hidden" aria-live="polite">
           <p className="text-[13px] font-medium text-muted">Matched</p>
           <p className="mt-1 flex items-baseline justify-between gap-4">
-            <span className="font-display text-2xl text-ink">{estimate.pkg.name}</span>
-            <span className="font-display text-2xl text-ink tabular-nums">{formatGBP(estimate.build)}</span>
+            <span className="font-display text-2xl text-ink">{offer ? offer.name : estimate.pkg.name}</span>
+            <span className="font-display text-2xl text-ink tabular-nums">
+              {offer ? offer.price : formatGBP(estimate.build)}
+            </span>
           </p>
+          {tips.length && step > 2 ? <p className="mt-2 text-sm leading-relaxed text-muted">{tips[0]}</p> : null}
         </div>
       ) : null}
 
@@ -228,7 +295,10 @@ function EstimatePage() {
           {step > 1 ? (
             <button
               type="button"
-              onClick={() => go(step - 1)}
+              onClick={() => {
+                if (step === 3 && fitting) setFitting(false);
+                else go(step === 5 && plan !== "package" ? 3 : step - 1);
+              }}
               className="mb-6 inline-flex min-h-11 items-center text-sm text-muted hover:text-ink"
             >
               Back
@@ -237,7 +307,7 @@ function EstimatePage() {
 
           {step === 1 ? (
             <Question
-              kicker="1 of 6"
+              kicker="1 of 7"
               title="Do you already have a website?"
               hint="Either way, we start from what you sell."
             >
@@ -266,7 +336,7 @@ function EstimatePage() {
           ) : null}
 
           {step === 2 ? (
-            <Question kicker="2 of 6" title="What should the site do?" hint="Pick the closest one. We can change it later.">
+            <Question kicker="2 of 7" title="What should the site do?" hint="Pick the closest one. We can change it later.">
               <Choices>
                 {jobsFor(hasSite).map((item) => (
                   <Choice
@@ -284,9 +354,55 @@ function EstimatePage() {
             </Question>
           ) : null}
 
-          {step === 3 ? (
+          {step === 3 && !fitting ? (
+            <Question kicker="3 of 7" title="What’s your budget?" hint="A rough range is enough. It just helps me suggest the right way to start.">
+              <Choices>
+                {budgets.map((item) => (
+                  <Choice
+                    key={item.id}
+                    title={item.title}
+                    detail={item.detail}
+                    selected={budget === item.id}
+                    onPick={() => {
+                      setBudget(item.id);
+                      if (item.id === "under-1k" && estimate) setFitting(true);
+                      else {
+                        setPlan("package");
+                        go(4);
+                      }
+                    }}
+                  />
+                ))}
+              </Choices>
+            </Question>
+          ) : null}
+
+          {step === 3 && fitting && estimate ? (
+            <Question kicker="3 of 7" title="Ways to Start That Fit" hint="Pick whichever suits you. We can always add more later.">
+              <Choices>
+                {plansFor(estimate.pkg.name).map((item) => (
+                  <Choice
+                    key={item.id}
+                    title={item.title}
+                    detail={item.detail}
+                    selected={plan === item.id}
+                    onPick={() => {
+                      setPlan(item.id);
+                      if (item.id !== "package") {
+                        setBrand("site");
+                        setPicked([]);
+                        go(5);
+                      } else go(4);
+                    }}
+                  />
+                ))}
+              </Choices>
+            </Question>
+          ) : null}
+
+          {step === 4 ? (
             <Question
-              kicker="3 of 6"
+              kicker="4 of 7"
               title="Want Partner after launch?"
               hint="£150 a month for six months, on top of whichever build you pick. Menu changes, fixes and one improvement a month. It looks after the site rather than adding to it."
             >
@@ -298,7 +414,7 @@ function EstimatePage() {
                   onPick={() => {
                     setBrand("site");
                     setPicked((current) => current.filter((id) => id !== "care"));
-                    go(4);
+                    go(5);
                   }}
                 />
                 <Choice
@@ -308,15 +424,15 @@ function EstimatePage() {
                   onPick={() => {
                     setBrand("works");
                     setPicked((current) => (current.includes("care") ? current : [...current, "care"]));
-                    go(4);
+                    go(5);
                   }}
                 />
               </Choices>
             </Question>
           ) : null}
 
-          {step === 4 ? (
-            <Question kicker="4 of 6" title="When do you want to start?" hint="A rough window is enough.">
+          {step === 5 ? (
+            <Question kicker="5 of 7" title="When do you want to start?" hint="A rough window is enough.">
               <Choices>
                 {timelines.map((item) => (
                   <Choice
@@ -325,7 +441,7 @@ function EstimatePage() {
                     selected={timeline === item}
                     onPick={() => {
                       setTimeline(item);
-                      go(5);
+                      go(6);
                     }}
                   />
                 ))}
@@ -333,9 +449,9 @@ function EstimatePage() {
             </Question>
           ) : null}
 
-          {step === 5 ? (
+          {step === 6 ? (
             <Question
-              kicker="5 of 6"
+              kicker="6 of 7"
               title="How should we talk?"
               hint="In person or on a video call. While it’s being built, I’m on call."
             >
@@ -348,7 +464,7 @@ function EstimatePage() {
                     selected={meeting === item.id}
                     onPick={() => {
                       setMeeting(item.id);
-                      go(6);
+                      go(7);
                     }}
                   />
                 ))}
@@ -356,9 +472,9 @@ function EstimatePage() {
             </Question>
           ) : null}
 
-          {step === 6 ? (
+          {step === 7 ? (
             <Question
-              kicker="6 of 6"
+              kicker="7 of 7"
               title="Where do I send this?"
               hint="I’ll reply with a start date. Nothing is charged on this page."
             >
@@ -412,7 +528,7 @@ function EstimatePage() {
                     aria-describedby={errors.about ? "about-error" : undefined}
                   />
                 </Field>
-                {packageId ? (
+                {packageId && plan === "package" ? (
                   <ExtrasPicker
                     packageId={packageId}
                     selected={picked}
@@ -427,9 +543,11 @@ function EstimatePage() {
                 <Button type="submit" disabled={!estimate || sending} className="w-full sm:w-auto">
                   {sending
                     ? "Sending…"
-                    : estimate
-                      ? `Send estimate · ${formatGBP(estimate.deposit)} deposit`
-                      : "Pick a package first"}
+                    : !estimate
+                      ? "Pick a package first"
+                      : plan === "package"
+                        ? `Send estimate · ${formatGBP(estimate.deposit)} deposit`
+                        : "Send my request"}
                 </Button>
                 {sendError ? (
                   <p className="max-w-md text-sm text-signal" role="alert">
@@ -446,20 +564,29 @@ function EstimatePage() {
         </div>
 
         <aside className="hidden rounded-2xl bg-card p-5 lg:sticky lg:top-24 lg:block" aria-live="polite">
-          <h2 className="text-[13px] font-medium text-muted">Matched Package</h2>
+          <h2 className="text-[13px] font-medium text-muted">Your Match</h2>
           {estimate ? (
             <>
-              <p className="mt-3 font-display text-3xl text-ink">{estimate.pkg.name}</p>
-              <p className="mt-3 font-display text-4xl tabular-nums text-ink">{formatGBP(estimate.build)}</p>
-              <p className="mt-2 text-sm leading-relaxed text-muted">{why(estimate.pkg.id)}</p>
-              {estimate.retainer ? (
+              <p className="mt-3 font-display text-3xl text-ink">{offer ? offer.name : estimate.pkg.name}</p>
+              <p className="mt-3 font-display text-4xl tabular-nums text-ink">
+                {offer ? offer.price : formatGBP(estimate.build)}
+              </p>
+              {offer ? <p className="mt-2 text-sm text-ink">{offer.note}</p> : null}
+              <ul className="mt-3 space-y-2 text-sm leading-relaxed text-muted">
+                {tips.map((tip) => (
+                  <li key={tip}>{tip}</li>
+                ))}
+              </ul>
+              {estimate.retainer && plan === "package" ? (
                 <p className="mt-3 text-sm text-ink">
                   then {formatGBP(estimate.retainer.monthly)} a month for {estimate.retainer.months} months
                 </p>
               ) : null}
-              <p className="mt-4 border-t border-line pt-4 text-sm text-muted">
-                25% to start, {formatGBP(estimate.deposit)}. The rest when it’s live and you’re happy with it.
-              </p>
+              {plan === "package" ? (
+                <p className="mt-4 border-t border-line pt-4 text-sm text-muted">
+                  25% to start, {formatGBP(estimate.deposit)}. The rest when it’s live and you’re happy with it.
+                </p>
+              ) : null}
             </>
           ) : (
             <p className="mt-3 text-sm leading-relaxed text-muted">
