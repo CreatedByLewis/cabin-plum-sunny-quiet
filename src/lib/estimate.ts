@@ -63,7 +63,7 @@ export const budgets: { id: Budget; title: string; detail: string }[] = [
 
 /** What a smaller budget can start with. Prices here are fixed by Lewis, not worked out. */
 export const LANDING_PRICE = 500;
-export const MONTHLY = { setup: 300, monthly: 300, months: 12 } as const;
+export const MONTHLY = { setup: 300, monthly: 200, months: 12 } as const;
 
 export function plansFor(packageName: string) {
   return [
@@ -76,7 +76,7 @@ export function plansFor(packageName: string) {
     {
       id: "monthly" as const,
       title: "Pay monthly",
-      detail: `Your ${packageName} site for £300 to start, then £300 a month for 12 months, with hosting and small changes included. The site is yours after the 12 months.`,
+      detail: `Your ${packageName} site for £300 to start, then £200 a month for 12 months, with hosting and small changes included. The site is yours after the 12 months.`,
     },
     {
       id: "package" as const,
@@ -122,7 +122,7 @@ export function advice(a: {
       );
   } else if (a.plan === "monthly") {
     lines.push(
-      `Paying monthly gets you the full ${a.packageName} site without a big bill up front: £300 to start, then £300 a month for 12 months.`,
+      `Paying monthly gets you the full ${a.packageName} site without a big bill up front: £300 to start, then £200 a month for 12 months.`,
     );
     lines.push("Hosting and small changes each month are included, and the site is yours outright after the 12 months.");
   } else {

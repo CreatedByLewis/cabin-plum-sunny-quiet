@@ -156,7 +156,7 @@ function Home() {
                   hash="pay-monthly"
                   className="text-white underline decoration-white/35 underline-offset-4 hover:decoration-white"
                 >
-                  pay monthly: £300 to start, then £300 a month for 12 months
+                  pay monthly: £300 to start, then £200 a month for 12 months
                 </Link>
                 .
               </p>
