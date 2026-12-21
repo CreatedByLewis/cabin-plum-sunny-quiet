@@ -27,6 +27,255 @@ export type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "what-to-prepare-before-hiring-a-web-designer",
+    title: "What to Prepare Before Hiring a Web Designer",
+    description:
+      "What to prepare before hiring a web designer: goals, budget, content, photos, logins and legal details, plus a simple brief template and questions to ask.",
+    published: "2026-12-21",
+    updated: "2026-12-21",
+    readingMinutes: 9,
+    tags: ["Web Design", "Small Business", "Planning", "Ecommerce", "Shopify"],
+    lede: "You don’t need to know anything about websites before you speak to a web designer. You do need to know your business, and to have a few things written down. An hour or two of preparation gets you a more accurate quote, a quicker build and a site that fits how you sell. This guide covers what to gather, what can wait, and what to ask before you pay anyone.",
+    body: [
+      { type: "h2", text: "The Quick Answer" },
+      {
+        type: "p",
+        text: "Before you contact a web designer, try to have these six things ready, even if they’re only rough notes:",
+      },
+      {
+        type: "list",
+        items: [
+          "**One main goal.** What should someone do on the site: order, book, subscribe or get in touch?",
+          "**How you sell.** Your products, prices, delivery areas, cutoffs and anything unusual about ordering.",
+          "**A budget range and a date,** with the reason for the date if there is one.",
+          "**Two or three websites you like,** and a sentence on why.",
+          "**Your content so far.** Logo, photos, product list and any words you already have.",
+          "**A list of your accounts.** Domain, email, current website and social media, and who has the logins.",
+        ],
+      },
+      {
+        type: "p",
+        text: "You don’t need finished copy, a page plan or a technical specification. If a designer expects all of that before a first conversation, they’re asking you to do part of their job.",
+      },
+
+      { type: "h2", text: "Start With What the Website Is For" },
+      {
+        type: "p",
+        text: "“We need a new website” is hard to quote for. “We take 40 orders a week by direct message and want people to order and pay themselves” is easy, because it describes a problem that can be solved. Try finishing these three sentences:",
+      },
+      {
+        type: "list",
+        items: [
+          "**The most important thing a visitor can do is** place an order, book a table, start a subscription or ask for a quote. Pick one. The others can still be there, but one has to lead.",
+          "**At the moment, the problem is** what’s costing you time or sales. Perhaps you answer the same question ten times a day, or people start an order and give up.",
+          "**In a year, I’ll know it worked if** something you can count has changed: more orders, fewer phone calls, more repeat customers.",
+        ],
+      },
+      {
+        type: "p",
+        text: "If you have a website now, write down what works as well as what doesn’t. It’s easy to throw away a page that quietly brings in customers. My guide to [website mistakes that cost you orders](/blog/website-mistakes-that-cost-you-orders) will help you spot the weak points.",
+      },
+
+      { type: "h2", text: "Write Down How You Actually Sell" },
+      {
+        type: "p",
+        text: "This is the most useful thing you can bring, and the one most people leave out. The look of a site is rarely what makes a project bigger. The rules behind the ordering are. Walk through an order from first contact to delivery, and note every decision along the way:",
+      },
+      {
+        type: "list",
+        items: [
+          "What you sell, roughly how many products, and what options each one has, such as size or flavour.",
+          "Whether customers choose the contents of a box, and any minimum or maximum.",
+          "Where you deliver, on which days, what it costs and whether people can collect.",
+          "The latest someone can order, and what happens if they miss it.",
+          "Whether people buy once, subscribe or both.",
+          "What changes regularly, such as a weekly menu, and who will update it.",
+          "Anything the site has to work with, such as a booking system, courier or accounting software.",
+        ],
+      },
+      {
+        type: "callout",
+        title: "Mention the awkward bits early",
+        text: "“We don’t deliver frozen on a Monday” or “trade customers pay a different price” sounds like a small detail. It can change which platform suits you and how long the build takes. Raised at the start, it’s part of the plan. Raised in the final week, it’s a delay and possibly an extra cost.",
+      },
+
+      { type: "h2", text: "Set a Budget Range and a Realistic Date" },
+      {
+        type: "p",
+        text: "People often hold back their budget in case the quote rises to meet it. I understand the worry, but a designer who doesn’t know your range can only guess, and you may both spend a week on a proposal that was never going to fit. A range is enough. A good designer will tell you what it buys, and what to leave until later.",
+      },
+      {
+        type: "p",
+        text: "Remember the running costs too: the platform, domain, card fees, apps and any ongoing help. I’ve set out typical figures in [how much a website costs in the UK](/blog/how-much-does-a-website-cost-uk).",
+      },
+      {
+        type: "p",
+        text: "For timing, work backwards from the date that matters and leave room for testing. Then be honest about your own time. Projects often stall because the designer is waiting for photos, prices or a decision. Choose one person to give final approval, and block out time to reply to questions each week.",
+      },
+
+      { type: "h2", text: "Gather Your Content" },
+      {
+        type: "p",
+        text: "Put everything in one shared folder. It doesn’t need to be perfect, but it does need to be findable. Here’s what helps, and what can wait:",
+      },
+      {
+        type: "table",
+        caption: "What to have ready at each stage.",
+        head: ["What", "For the first chat", "Before the build starts"],
+        rows: [
+          ["Logo", "Whatever you have", "The original file, ideally SVG, AI, EPS or PDF"],
+          ["Colours and fonts", "Not needed", "Any brand guidelines, or packaging you’re happy with"],
+          ["Photos", "A few examples", "Full-size originals, not screenshots or images saved from social media"],
+          ["Products", "A rough number and price range", "A spreadsheet of names, prices, options and stock"],
+          ["Words", "Not needed", "Rough notes about you, your products and common questions"],
+          ["Reviews", "Not needed", "Real ones, with where each came from"],
+          ["Policies", "Not needed", "Delivery, returns, privacy and terms"],
+        ],
+      },
+      { type: "h3", text: "Photos" },
+      {
+        type: "p",
+        text: "Send the largest originals you have, because a photo can be made smaller but not sharper. As a guide, Shopify says square product images usually look best at 2048 by 2048 pixels, and it accepts files under 20 MB and up to 25 megapixels. Keep your main product photos the same shape so your shop pages line up neatly. Only send images you have permission to use, which rules out anything lifted from Google or a competitor.",
+      },
+      { type: "h3", text: "Words" },
+      {
+        type: "p",
+        text: "Ask early who is writing the copy, because it’s one of the most common gaps in a quote. Even when the designer writes it, the raw material comes from you. Voice notes are fine. So are the messages you send customers every week, which often explain things better than a polished paragraph would.",
+      },
+
+      { type: "h2", text: "Sort Out Your Accounts and Logins" },
+      {
+        type: "p",
+        text: "Few things hold up a launch like discovering that nobody knows who controls the domain. Check these before you start:",
+      },
+      {
+        type: "list",
+        items: [
+          "**Your domain name.** Find out which company it’s registered with, whose name it’s in and which email address is on the account. If a previous designer registered it, ask them to put it in your name now, while nothing is urgent.",
+          "**Your business email.** Note who provides it, especially if it uses the same domain. It needs protecting when the website moves.",
+          "**Your current website.** Make sure you have the owner’s login, not just an editor’s.",
+          "**Google.** Check who manages your Business Profile, Analytics and Search Console, if you have them.",
+          "**Payments.** Know which bank account the money should go into.",
+        ],
+      },
+      {
+        type: "callout",
+        title: "Don’t send passwords by email",
+        text: "Most platforms let you invite someone with their own login. On Shopify, designers registered as partners can request a collaborator account using a four-digit code from your settings. You choose what they can see, they don’t count towards your user limit, and you can remove them when the work is done. Shopify bans partners from asking for your password at all.",
+      },
+      {
+        type: "p",
+        text: "If you’re opening a Shopify store, get your payment paperwork together too. Shopify Payments needs a UK bank account in pounds that isn’t a savings account, and the name on it has to match your business or its representative. You may be asked for photo ID and proof of address, and limited companies also give their company number and details of directors and major owners. The account has to be verified before Shopify will pay you out, so don’t leave it until launch day.",
+      },
+
+      { type: "h2", text: "Have Your Legal Details Ready" },
+      {
+        type: "p",
+        text: "Your designer can put this information on the site, but only you can supply it. According to GOV.UK, a business selling online to consumers must provide details including:",
+      },
+      {
+        type: "list",
+        items: [
+          "Your business name, address, email address and other contact details.",
+          "Your VAT number, if you’re VAT registered.",
+          "The full price including taxes, or how it’s worked out.",
+          "Delivery options, costs and how long orders take to arrive.",
+          "How to cancel, and when the right to cancel ends.",
+          "For subscriptions, the minimum length and how to end them.",
+        ],
+      },
+      {
+        type: "p",
+        text: "A limited company’s website must also show its registered name, company number, registered office address and where in the UK it’s registered. This is a summary rather than legal advice. The rules vary with what you sell, so read the GOV.UK pages below and ask a solicitor if you’re unsure.",
+      },
+
+      { type: "h2", text: "A Simple Website Brief You Can Copy" },
+      {
+        type: "p",
+        text: "One page is plenty. Copy these headings into an email and write a line or two under each:",
+      },
+      {
+        type: "list",
+        items: [
+          "**1. The business.** What you sell, who buys it and where you’re based.",
+          "**2. The goal.** The one thing visitors should do.",
+          "**3. The problem.** What isn’t working today.",
+          "**4. How ordering works.** Products, delivery, cutoffs, subscriptions and any odd rules.",
+          "**5. Must-haves and nice-to-haves.** Keep them as two separate lists.",
+          "**6. Websites you like.** Say what you like about each: the layout, the tone or how easy it was to order.",
+          "**7. What you already have.** Current site, domain, logo, photos and copy.",
+          "**8. Budget and date.** A range, a deadline and the reason for it.",
+          "**9. Who decides.** The person giving final approval.",
+        ],
+      },
+      {
+        type: "p",
+        text: "Send the same brief to everyone you’re considering. It’s the only fair way to compare quotes, because they’ll all be pricing the same job.",
+      },
+
+      { type: "h2", text: "Questions to Ask Before You Pay" },
+      {
+        type: "list",
+        items: [
+          "**Can I see live sites you’ve built?** Open them on your phone and try to order something.",
+          "**What’s included, and what isn’t?** Ask about copy, photos, adding products, training and fixes after launch.",
+          "**How many rounds of changes do I get?** And what does an extra one cost?",
+          "**When do I pay?** Get the deposit, the balance and what triggers it in writing.",
+          "**What will it cost to run each month?** Include every app and subscription.",
+          "**Can I update it myself?** Ask to be shown how, using your own site.",
+          "**Who owns it when it’s finished?** This one deserves a closer look.",
+        ],
+      },
+      {
+        type: "callout",
+        title: "Paying for a website doesn’t automatically mean you own it",
+        text: "Under UK rules, the person or company that creates commissioned work normally owns the copyright first, unless you’ve agreed otherwise in writing. Without that, you may only have permission to use it for its original purpose. Ask for the contract to say what transfers to you and when, and what doesn’t, such as fonts, stock photos and paid themes.",
+      },
+
+      { type: "h2", text: "What You Don’t Need to Worry About Yet" },
+      {
+        type: "p",
+        text: "Don’t delay the first conversation until everything is perfect. You can leave the platform, the number of pages, the layout and the search keywords for the planning stage. If you already have a view on platforms, my [Shopify, WordPress and Squarespace comparison](/blog/shopify-vs-wordpress-vs-squarespace) is a good place to test it. Otherwise, bring the problem and let the designer suggest the answer.",
+      },
+
+      { type: "h2", text: "What I’d Recommend" },
+      {
+        type: "p",
+        text: "If you only have half an hour, do two things: write down how an order works from start to finish, and check that your domain is in your name. The first shapes the whole project, and the second avoids the most stressful kind of delay. Everything else can be gathered as you go.",
+      },
+      {
+        type: "p",
+        text: "You don’t need a finished brief to talk to me. Every one of my [packages](/packages) starts with working out who your customers are and how they order, and we agree a written brief before any design begins. Copywriting is included too. You can [get a rough estimate](/estimate) in a minute, or [book a free consultation](/book) and bring whatever notes you have. I’ll tell you what’s missing, what can wait and whether you need a new website at all.",
+      },
+    ],
+    sources: [
+      {
+        label: "GOV.UK: Ownership of copyright works",
+        url: "https://www.gov.uk/guidance/ownership-of-copyright-works",
+      },
+      {
+        label: "GOV.UK: Online and distance selling for businesses",
+        url: "https://www.gov.uk/online-and-distance-selling-for-businesses",
+      },
+      {
+        label: "GOV.UK: Limited company signs, stationery and promotional material",
+        url: "https://www.gov.uk/running-a-limited-company/signs-stationery-and-promotional-material",
+      },
+      {
+        label: "Shopify Help Center: Collaborator accounts",
+        url: "https://help.shopify.com/en/manual/your-account/users/security/collaborator-accounts",
+      },
+      {
+        label: "Shopify Help Center: Shopify Payments requirements for the UK",
+        url: "https://help.shopify.com/en/manual/payments/shopify-payments/supported-countries/united-kingdom/requirements",
+      },
+      {
+        label: "Shopify Help Center: Product media types",
+        url: "https://help.shopify.com/en/manual/products/product-media/product-media-types",
+      },
+    ],
+  },
+  {
     slug: "moving-from-squarespace-or-wix-to-shopify",
     title: "Moving From Squarespace or Wix to Shopify",
     description:
