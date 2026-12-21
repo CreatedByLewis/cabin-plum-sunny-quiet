@@ -56,13 +56,13 @@ function PackagesPage() {
                 <PackageCompare />
               </div>
 
-              {/* Any of the three, spread over a year */}
+              {/* The full Stay package, spread over a year */}
               <div
                 id="pay-monthly"
                 className="mt-4 grid scroll-mt-24 gap-6 rounded-[22px] bg-[#3a3272] p-6 sm:p-8 md:grid-cols-[auto_minmax(0,1fr)_auto] md:items-center md:gap-10"
               >
                 <div>
-                  <h2 className="font-headline text-xl font-medium text-white">Pay Monthly</h2>
+                  <h2 className="font-headline text-xl font-medium text-white">Stay, Paid Monthly</h2>
                   <p className="mt-1 flex items-baseline gap-1.5 text-white">
                     <span className="font-headline text-4xl font-medium tracking-tight tabular-nums">
                       {formatGBP(MONTHLY.monthly)}
@@ -72,8 +72,8 @@ function PackagesPage() {
                   <p className="mt-1 text-sm text-white/80">{formatGBP(MONTHLY.setup)} to start</p>
                 </div>
                 <p className="max-w-xl text-[15px] leading-relaxed text-white/85">
-                  Get your site without the big bill up front. Pay {formatGBP(MONTHLY.setup)} to start, then{" "}
-                  {formatGBP(MONTHLY.monthly)} a month for {MONTHLY.months} months, with hosting and small changes
+                  The full Stay package, without the big bill up front. Pay {formatGBP(MONTHLY.setup)} to start, then{" "}
+                  {formatGBP(MONTHLY.monthly)} a month for {MONTHLY.months} months, with hosting, maintenance and small changes
                   included. I own the site during the {MONTHLY.months} months, then it’s yours.
                 </p>
                 <Link to="/book" className={cn(pillClass("light"), "self-start justify-self-start md:self-auto")}>
@@ -116,7 +116,7 @@ function PackagesPage() {
             <h2 className="mt-3 font-headline text-4xl font-medium tracking-tight text-white">Answer Seven Questions</h2>
             <p className="mt-5 text-[15px] leading-relaxed text-white/70">
               Tell me what the site needs to do and what you’d like to spend. You’ll see the package that fits and a
-              starting price as you go, including ways to start on a smaller budget.
+              starting price as you go, including paying monthly on a smaller budget.
             </p>
             <Link to="/estimate" className={cn(pillClass("light"), "group mt-7 self-start lg:mt-auto")}>
               Get my estimate

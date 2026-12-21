@@ -52,7 +52,7 @@ export function why(id: PackageId) {
 
 export type Budget = "under-1k" | "1k-2k" | "2k-plus" | "unsure";
 /** How they want to start: the matched package, or one of the options for smaller budgets. */
-export type Plan = "package" | "landing" | "monthly";
+export type Plan = "package" | "monthly";
 
 export const budgets: { id: Budget; title: string; detail: string }[] = [
   { id: "under-1k", title: "Under £1,000", detail: "I’ll show you ways to start that fit." },
@@ -61,22 +61,16 @@ export const budgets: { id: Budget; title: string; detail: string }[] = [
   { id: "unsure", title: "Not sure yet", detail: "That’s fine. The prices are a starting point." },
 ];
 
-/** What a smaller budget can start with. Prices here are fixed by Lewis, not worked out. */
-export const LANDING_PRICE = 500;
+/** What a smaller budget can start with. Prices here are fixed by Lewis, not worked out. Monthly is always the full Stay package. */
 export const MONTHLY = { setup: 300, monthly: 200, months: 12 } as const;
 
 export function plansFor(packageName: string) {
   return [
     {
-      id: "landing" as const,
-      title: "A landing page, from £500",
-      detail:
-        "One page: who you are, what you offer, photos and a way to get in touch. Built for phones and live on your domain. You can add more later.",
-    },
-    {
       id: "monthly" as const,
       title: "Pay monthly",
-      detail: `Your ${packageName} site for £300 to start, then £200 a month for 12 months, with hosting and small changes included. The site is yours after the 12 months.`,
+      detail:
+        "The full Stay package, my top one, for £300 to start, then £200 a month for 12 months. Hosting, maintenance and small changes are included, and the site is yours after the 12 months.",
     },
     {
       id: "package" as const,
@@ -91,8 +85,7 @@ export function budgetLabel(budget: Budget | null) {
 }
 
 export function planLabel(plan: Plan, packageName: string) {
-  if (plan === "landing") return "Landing page";
-  if (plan === "monthly") return `Pay monthly (${packageName})`;
+  if (plan === "monthly") return "Pay monthly (Stay)";
   return packageName;
 }
 
@@ -112,19 +105,11 @@ export function advice(a: {
 }): string[] {
   const lines: string[] = [];
 
-  if (a.plan === "landing") {
+  if (a.plan === "monthly") {
     lines.push(
-      "A landing page gets you online properly now: one clear page that says what you do and makes it easy to get in touch.",
+      "Paying monthly gets you the full Stay package without a big bill up front: £300 to start, then £200 a month for 12 months.",
     );
-    if (a.job === "box" || a.job === "full")
-      lines.push(
-        `When you’re ready for ${a.job === "full" ? "subscriptions and custom ordering" : "custom ordering or booking"}, it grows into the full site, so nothing is wasted.`,
-      );
-  } else if (a.plan === "monthly") {
-    lines.push(
-      `Paying monthly gets you the full ${a.packageName} site without a big bill up front: £300 to start, then £200 a month for 12 months.`,
-    );
-    lines.push("Hosting and small changes each month are included, and the site is yours outright after the 12 months.");
+    lines.push("Hosting, maintenance and small changes are included, and the site is yours outright after the 12 months.");
   } else {
     if (a.job === "ordering")
       lines.push(`${a.packageName} fits: a site that explains what you do and lets people enquire, book or buy on their phone.`);
@@ -152,7 +137,7 @@ export function advice(a: {
       lines.push(`Prices are “from” prices: ${a.packageName} starts at £${a.packagePrice.toLocaleString("en-GB")}, and we can shape it to your budget on the call.`);
   }
 
-  if (a.timeline === "As soon as you can" && a.plan !== "landing")
+  if (a.timeline === "As soon as you can")
     lines.push(`${a.packageName} takes ${a.packageTime.toLowerCase()} once we start, so you could be live within the month.`);
 
   return lines;

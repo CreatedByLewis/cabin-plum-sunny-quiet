@@ -9,7 +9,6 @@ import {
   budgetLabel,
   budgets,
   jobsFor,
-  LANDING_PRICE,
   meetings,
   MONTHLY,
   planLabel,
@@ -72,19 +71,17 @@ function EstimatePage() {
         budget,
         plan,
         timeline,
-        packageName: estimate.pkg.name,
-        packageTime: estimate.pkg.time,
+        packageName: plan === "monthly" ? quote("complete", []).pkg.name : estimate.pkg.name,
+        packageTime: plan === "monthly" ? quote("complete", []).pkg.time : estimate.pkg.time,
         packagePrice: estimate.build,
       })
     : [];
   const offer =
-    plan === "landing"
-      ? { name: "Landing page", price: formatGBP(LANDING_PRICE), note: "One page, live on your domain." }
-      : plan === "monthly"
-        ? {
+    plan === "monthly"
+      ? {
             name: "Pay monthly",
             price: `${formatGBP(MONTHLY.monthly)}/mo`,
-            note: `${formatGBP(MONTHLY.setup)} to start, then ${formatGBP(MONTHLY.monthly)} a month for ${MONTHLY.months} months.`,
+            note: `The full Stay package. ${formatGBP(MONTHLY.setup)} to start, then ${formatGBP(MONTHLY.monthly)} a month for ${MONTHLY.months} months.`,
           }
         : null;
 
@@ -144,9 +141,7 @@ function EstimatePage() {
           plan: planLabel(plan, estimate.pkg.name),
           advice: tips.join("\n"),
           priceText:
-            plan === "landing"
-              ? `a landing page, from ${formatGBP(LANDING_PRICE)}`
-              : plan === "monthly"
+            plan === "monthly"
                 ? `${formatGBP(MONTHLY.setup)} to start, then ${formatGBP(MONTHLY.monthly)} a month for ${MONTHLY.months} months`
                 : undefined,
         },
@@ -184,7 +179,7 @@ function EstimatePage() {
               </>
             ) : (
               <>
-                I’ve got your request for {plan === "landing" ? "a landing page" : `${estimate.pkg.name}, paid monthly`}.
+                I’ve got your request for the full Stay package, paid monthly.
                 A confirmation is on its way to {placed.email}, and I’ll reply with a short proposal and invoice.
               </>
             )}
