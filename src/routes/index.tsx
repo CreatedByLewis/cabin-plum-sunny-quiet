@@ -150,13 +150,13 @@ function Home() {
               <PackageTiers />
               <p className="mt-8 max-w-2xl text-sm leading-relaxed text-white/55">
                 Each one is shaped around your business. Pay 25% to start, and nothing more until the site is live and
-                you’re happy with it. You can also spread the cost. On a smaller budget,{" "}
+                you’re happy with it. Or{" "}
                 <Link
                   to="/packages"
-                  hash="landing-page"
+                  hash="pay-monthly"
                   className="text-white underline decoration-white/35 underline-offset-4 hover:decoration-white"
                 >
-                  a landing page starts at £500
+                  pay monthly: £300 to start, then £300 a month for 12 months
                 </Link>
                 .
               </p>
@@ -188,27 +188,27 @@ function Home() {
       </Panel>
 
       <Panel id="studio">
-        <div className="grid items-center gap-9 md:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] md:gap-14 lg:grid-cols-[minmax(0,25rem)_minmax(0,1fr)] lg:gap-20">
+        <div className="flex flex-col items-center text-center">
           <img
             src="/lewis.jpg"
             alt="Lewis Stratford"
             width={1260}
             height={1575}
             loading="lazy"
-            className="aspect-square w-56 rounded-full object-cover object-[center_12%] md:w-full"
+            className="aspect-square w-56 rounded-full object-cover object-[center_12%] sm:w-72"
           />
-          <div>
+          <div className="mt-9">
             <h2 className={panelHeading}>You’ll Work With Me, Start to Finish</h2>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-white">
+            <p className="mx-auto mt-6 max-w-xl text-lg text-balance leading-relaxed text-white">
               I’m Lewis. I design it and I build it, from the first conversation to launch day, so you deal with the
               same person the whole way.
             </p>
-            <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-white/65">
+            <p className="mx-auto mt-4 max-w-xl text-[15px] leading-relaxed text-white/65">
               Most of my recent work is meal prep and food delivery, where a customer who can’t finish an order online
               goes somewhere else. The same approach works for any business that sells, anywhere in the UK. If your
               budget is different, the scope moves with it.
             </p>
-            <div className="mt-8 flex flex-wrap gap-2">
+            <div className="mt-8 flex flex-wrap justify-center gap-2">
               <ButtonLink to="/book">Book a call</ButtonLink>
               <ButtonLink to="/start" variant="secondary">
                 Start a project

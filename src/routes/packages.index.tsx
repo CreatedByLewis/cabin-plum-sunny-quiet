@@ -6,7 +6,7 @@ import { FaqPanel } from "@/components/faq-panel";
 import { BoxSavings } from "@/components/box-savings";
 import { pillClass } from "@/components/ui/pill";
 import { cn } from "@/lib/utils";
-import { LANDING_PRICE } from "@/lib/estimate";
+import { MONTHLY } from "@/lib/estimate";
 import { extras, formatGBP, practice } from "@/lib/content";
 
 export const Route = createFileRoute("/packages/")({
@@ -56,24 +56,26 @@ function PackagesPage() {
                 <PackageCompare />
               </div>
 
-              {/* Below the three, for smaller budgets */}
+              {/* Any of the three, spread over a year */}
               <div
-                id="landing-page"
+                id="pay-monthly"
                 className="mt-4 grid scroll-mt-24 gap-6 rounded-[22px] bg-[#3a3272] p-6 sm:p-8 md:grid-cols-[auto_minmax(0,1fr)_auto] md:items-center md:gap-10"
               >
                 <div>
-                  <h2 className="font-headline text-xl font-medium text-white">Landing Page</h2>
+                  <h2 className="font-headline text-xl font-medium text-white">Pay Monthly</h2>
                   <p className="mt-1 flex items-baseline gap-1.5 text-white">
-                    <span className="text-sm text-white/75">From</span>
                     <span className="font-headline text-4xl font-medium tracking-tight tabular-nums">
-                      {formatGBP(LANDING_PRICE)}
+                      {formatGBP(MONTHLY.monthly)}
                     </span>
+                    <span className="text-sm text-white/80">a month</span>
                   </p>
+                  <p className="mt-1 text-sm text-white/80">{formatGBP(MONTHLY.setup)} to start</p>
                 </div>
                 <p className="max-w-xl text-[15px] leading-relaxed text-white/85">
-                  For a smaller budget. One page with who you are, what you offer, your photos and a way to get in touch,
-                  planned before I design it, built for phones and live on your domain. You can add ordering or booking
-                  later.
+                  Get your site without the big bill up front. Pay {formatGBP(MONTHLY.setup)} to start, then{" "}
+                  {formatGBP(MONTHLY.monthly)} a month for {MONTHLY.months} months, with hosting and small changes
+                  included. I own the site during the {MONTHLY.months} months, then it’s yours. That’s{" "}
+                  {formatGBP(MONTHLY.setup + MONTHLY.monthly * MONTHLY.months)} in total.
                 </p>
                 <Link to="/book" className={cn(pillClass("light"), "self-start justify-self-start md:self-auto")}>
                   Talk it through
