@@ -150,7 +150,15 @@ function Home() {
               <PackageTiers />
               <p className="mt-8 max-w-2xl text-sm leading-relaxed text-white/55">
                 Each one is shaped around your business. Pay 25% to start, and nothing more until the site is live and
-                you’re happy with it. You can also spread the cost.
+                you’re happy with it. You can also spread the cost. On a smaller budget,{" "}
+                <Link
+                  to="/packages"
+                  hash="landing-page"
+                  className="text-white underline decoration-white/35 underline-offset-4 hover:decoration-white"
+                >
+                  a landing page starts at £500
+                </Link>
+                .
               </p>
             </div>
           </div>
@@ -187,7 +195,7 @@ function Home() {
             width={1260}
             height={1575}
             loading="lazy"
-            className="aspect-square w-full rounded-[22px] object-cover object-[center_12%] md:aspect-[4/5]"
+            className="aspect-square w-56 rounded-full object-cover object-[center_12%] md:w-full"
           />
           <div>
             <h2 className={panelHeading}>You’ll Work With Me, Start to Finish</h2>

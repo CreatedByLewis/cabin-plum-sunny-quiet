@@ -6,6 +6,7 @@ import { FaqPanel } from "@/components/faq-panel";
 import { BoxSavings } from "@/components/box-savings";
 import { pillClass } from "@/components/ui/pill";
 import { cn } from "@/lib/utils";
+import { LANDING_PRICE } from "@/lib/estimate";
 import { extras, formatGBP, practice } from "@/lib/content";
 
 export const Route = createFileRoute("/packages/")({
@@ -53,6 +54,30 @@ function PackagesPage() {
 
               <div className="mt-10">
                 <PackageCompare />
+              </div>
+
+              {/* Below the three, for smaller budgets */}
+              <div
+                id="landing-page"
+                className="mt-4 grid scroll-mt-24 gap-6 rounded-[22px] bg-[#3a3272] p-6 sm:p-8 md:grid-cols-[auto_minmax(0,1fr)_auto] md:items-center md:gap-10"
+              >
+                <div>
+                  <h2 className="font-headline text-xl font-medium text-white">Landing Page</h2>
+                  <p className="mt-1 flex items-baseline gap-1.5 text-white">
+                    <span className="text-sm text-white/75">From</span>
+                    <span className="font-headline text-4xl font-medium tracking-tight tabular-nums">
+                      {formatGBP(LANDING_PRICE)}
+                    </span>
+                  </p>
+                </div>
+                <p className="max-w-xl text-[15px] leading-relaxed text-white/85">
+                  For a smaller budget. One page with who you are, what you offer, your photos and a way to get in touch,
+                  planned before I design it, built for phones and live on your domain. You can add ordering or booking
+                  later.
+                </p>
+                <Link to="/book" className={cn(pillClass("light"), "self-start justify-self-start md:self-auto")}>
+                  Talk it through
+                </Link>
               </div>
 
               <ul className="mt-4 grid gap-4 md:grid-cols-3">

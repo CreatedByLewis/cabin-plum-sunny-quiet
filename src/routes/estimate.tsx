@@ -79,7 +79,7 @@ function EstimatePage() {
     : [];
   const offer =
     plan === "landing"
-      ? { name: "Landing page", price: formatGBP(LANDING_PRICE), note: "One page, live in about a week." }
+      ? { name: "Landing page", price: formatGBP(LANDING_PRICE), note: "One page, live on your domain." }
       : plan === "monthly"
         ? {
             name: "Pay monthly",
