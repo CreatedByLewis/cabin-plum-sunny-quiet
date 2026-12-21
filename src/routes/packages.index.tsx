@@ -74,8 +74,7 @@ function PackagesPage() {
                 <p className="max-w-xl text-[15px] leading-relaxed text-white/85">
                   Get your site without the big bill up front. Pay {formatGBP(MONTHLY.setup)} to start, then{" "}
                   {formatGBP(MONTHLY.monthly)} a month for {MONTHLY.months} months, with hosting and small changes
-                  included. I own the site during the {MONTHLY.months} months, then it’s yours. That’s{" "}
-                  {formatGBP(MONTHLY.setup + MONTHLY.monthly * MONTHLY.months)} in total.
+                  included. I own the site during the {MONTHLY.months} months, then it’s yours.
                 </p>
                 <Link to="/book" className={cn(pillClass("light"), "self-start justify-self-start md:self-auto")}>
                   Talk it through
