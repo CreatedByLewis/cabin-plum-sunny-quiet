@@ -27,6 +27,224 @@ export type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "build-a-box-ordering",
+    title: "Build-a-Box Ordering: Letting Customers Choose Their Own Box",
+    seoTitle: "Build-a-Box Ordering: Let Customers Choose Their Own Box",
+    description:
+      "Build-a-box ordering explained: how to let customers choose their own box on Shopify or WooCommerce, the rules to set first, the options and what each costs.",
+    published: "2026-12-25",
+    updated: "2026-12-25",
+    readingMinutes: 8,
+    tags: ["Ecommerce", "Shopify", "Meal Prep", "Food Business", "WooCommerce"],
+    lede: "A build-a-box lets a customer pick a box size and fill it with what they want, within limits you set. For meal prep kitchens, veg box farms, bakeries, coffee roasters and gift shops, it’s often the main way people order. Done well, it feels like filling a basket at a market stall. Done badly, it’s a maze of product pages and a cart that doesn’t add up. This guide covers how build-a-box ordering works, the choices you need to make before anyone builds it, and the honest trade-offs between the ways of doing it.",
+    body: [
+      { type: "h2", text: "The Quick Answer" },
+      {
+        type: "p",
+        text: "A good build-a-box does four things: it asks for the box size first, lets people fill the slots on one screen, shows a running count and total, and stops them checking out until the box is valid. There are three ways to get one:",
+      },
+      {
+        type: "list",
+        items: [
+          "**A bundle app on Shopify,** which is the quickest start but usually adds a monthly fee.",
+          "**An extension on WooCommerce,** which is a yearly licence on top of your hosting.",
+          "**A custom build,** which costs more up front but fits your rules exactly and has no ongoing fee to anyone else.",
+        ],
+      },
+      {
+        type: "p",
+        text: "Shopify’s own free Bundles app won’t do it on its own. It handles fixed bundles and multipacks, where you decide what’s in the box, but Shopify says it doesn’t support mix-and-match bundles, which is what a build-a-box is.",
+      },
+
+      { type: "h2", text: "When a Build-a-Box Is Worth It" },
+      {
+        type: "p",
+        text: "Not every shop needs one. If most customers buy one or two things, a normal shop with a good cart is simpler and cheaper. A build-a-box earns its place when:",
+      },
+      {
+        type: "list",
+        items: [
+          "**The box is the product.** People think in terms of “10 meals” or “a medium veg box”, not individual items.",
+          "**You price by the box,** or give a better price per item as the box gets bigger.",
+          "**You need limits.** A minimum to make delivery worthwhile, or a maximum because the box only holds so much.",
+          "**The range changes often,** such as a weekly menu or whatever the farm harvested this week.",
+          "**Customers come back,** so remembering last week’s choices saves them time.",
+        ],
+      },
+      {
+        type: "p",
+        text: "On the meal prep sites I’ve built, it’s the centre of the business. [JKitchen Cooks](/work/jkitchen-cooks) offers boxes of 6 to 15 meals with breakfasts and juices as extras, and [The Macro Kitchen](/work/the-macro-kitchen) lets people pick 5, 7, 10 or 14 meals a week and then choose their dishes from that week’s menu.",
+      },
+
+      { type: "h2", text: "Decide the Rules Before Anyone Builds It" },
+      {
+        type: "p",
+        text: "Most of the work in a build-a-box isn’t design. It’s the rules. Write these down first, because they decide which tools can cope and which can’t:",
+      },
+      {
+        type: "table",
+        caption: "The decisions every build-a-box needs.",
+        head: ["Decision", "Examples", "Why it matters"],
+        rows: [
+          ["Box sizes", "6, 10 or 15 meals; small, medium or large", "Sets the price and how many slots to fill"],
+          ["Pricing", "Fixed price per box, or each item priced separately", "Some tools only handle one of these well"],
+          ["Limits", "At least 5 items, no more than 3 of one dish", "Stops boxes you can’t pack or can’t make money on"],
+          ["Extras", "Breakfasts, juices, eggs, a card", "Add-ons that sit outside the main slots"],
+          ["What’s available", "This week’s menu, seasonal items, sold-out dishes", "Someone has to update it, so make it easy"],
+          ["Delivery", "Postcode check, delivery day, cutoff", "Customers should know you deliver before they start"],
+          ["Repeat orders", "One-off, weekly or both", "Subscriptions add a whole layer of complexity"],
+        ],
+      },
+      {
+        type: "callout",
+        title: "Keep the choices few",
+        text: "Every extra size, option and exception is another thing to explain, build and test. Three or four box sizes is usually plenty. If a rule exists only for one customer who asked once, handle it by email rather than building it into the site.",
+      },
+
+      { type: "h2", text: "What a Good Build-a-Box Looks Like" },
+      {
+        type: "p",
+        text: "Most people will order on a phone, often in a spare five minutes. These are the things that make the difference:",
+      },
+      {
+        type: "list",
+        items: [
+          "**Postcode first.** Check delivery before anyone spends time choosing. There’s nothing worse than filling a box and finding out at checkout that you don’t cover them. I wrote more about this in [local delivery and postcode checks on Shopify](/blog/local-delivery-postcode-checks-shopify).",
+          "**Size before contents.** Ask how big the box is, then show the slots to fill. People find it easier to fill “4 of 10” than to work towards an invisible total.",
+          "**Everything on one screen.** Show the items with a photo, the price or any extra charge, and a clear add button. Don’t send people to a separate product page and back again.",
+          "**A running count that stays visible.** A bar at the bottom of the screen saying “7 of 10 chosen, £52” does more than any instruction text.",
+          "**Clear limits.** If they can’t add an eleventh meal, grey out the button and say why. Don’t let them get to the cart and then show an error.",
+          "**Easy changes.** Let people remove or swap an item from the summary without starting again.",
+          "**The cutoff in plain sight.** If orders close on Friday at 5pm, say so before they start, not after.",
+          "**The details that help them choose.** For food, that means calories, macros and allergens on each item. For gifts, it might be size or what’s inside.",
+        ],
+      },
+      {
+        type: "callout",
+        title: "Test it with your thumb",
+        text: "Open your box builder on your own phone and build a full box with one hand. If you have to scroll up and down to find the total, pinch to read a price or tap a tiny plus button twenty times, your customers are having the same trouble.",
+      },
+
+      { type: "h2", text: "Option 1: A Bundle App on Shopify" },
+      {
+        type: "p",
+        text: "Shopify has the building blocks for customer-built boxes, which it calls customized or mix-and-match bundles, but they’re used through apps rather than by a setting in your admin. Shopify’s help pages say mix-and-match is available through third-party apps, or through its bundle APIs on Shopify Plus.",
+      },
+      {
+        type: "p",
+        text: "In practice that means installing a box builder app from the Shopify App Store. Most charge a monthly fee, and some step the price up as your order volume grows, so read the pricing page carefully and work out what it will cost when you’re busier than you are now. The upside is speed: a decent app can have a working box live in days, and it’s a sensible way to test whether customers want one at all.",
+      },
+      {
+        type: "p",
+        text: "A few things to know about how Shopify handles bundles generally:",
+      },
+      {
+        type: "list",
+        items: [
+          "**Stock follows the items inside.** Shopify says the product with the lowest stock decides how many bundles can be sold, and bundles aren’t tracked by location.",
+          "**Orders show the contents.** Each bundle appears as a group with the items listed under it, so your packing list still shows what to put in the box.",
+          "**Bundles can’t contain other bundles,** and Shopify notes they can’t be used in exchanges.",
+          "**The app keeps control.** Once an app has set up a bundle’s contents, Shopify’s developer documentation says only that app can manage them. Switching apps later means rebuilding your boxes.",
+        ],
+      },
+      {
+        type: "callout",
+        title: "Subscriptions are the tricky part",
+        text: "If customers will build a box and then subscribe to it, check that first. Shopify says subscriptions for customer-built bundles are still in early access, so you’ll usually need a subscription app that explicitly supports your box builder, or a custom build. I covered the wider picture in [selling subscriptions on Shopify](/blog/selling-subscriptions-on-shopify).",
+      },
+
+      { type: "h2", text: "Option 2: An Extension on WooCommerce" },
+      {
+        type: "p",
+        text: "If your shop runs on WordPress with WooCommerce, the official extensions cover most box set-ups. WooCommerce’s own guide describes Product Bundles as suitable for a build-your-own box where you set the menu and the minimum and maximum number of items, and lists it at $79 a year. For more complicated boxes, where the customer picks one option at each step and later choices depend on earlier ones, it points to Composite Products, listed at $149 a year.",
+      },
+      {
+        type: "p",
+        text: "Those are yearly licences in US dollars, paid on top of hosting, so the pound cost will move with the exchange rate. You’ll also need someone to keep WordPress, WooCommerce and the extensions updated and working together. If you’re still deciding on a platform, my [Shopify, WordPress and Squarespace comparison](/blog/shopify-vs-wordpress-vs-squarespace) sets out the trade-offs.",
+      },
+
+      { type: "h2", text: "Option 3: A Custom Build-a-Box" },
+      {
+        type: "p",
+        text: "A custom box builder is made for your rules, your products and your brand, and it’s part of your site rather than something you rent. On Shopify, developers can do this with Shopify’s own tools, so the products, stock and checkout all still run through Shopify as normal.",
+      },
+      {
+        type: "p",
+        text: "This is the route I take for food businesses whose box is central to how they sell. On [Real Food Delivered](/work/real-food-delivered), customers either build a box from this week’s dishes or pick a set calorie plan, and there’s no monthly fee to an outside box builder. The menu comes from the kitchen’s own Shopify products, so changing the week never means editing the site.",
+      },
+      {
+        type: "p",
+        text: "Here’s how the three routes compare:",
+      },
+      {
+        type: "table",
+        caption: "The three ways to offer build-a-box ordering.",
+        head: ["", "Shopify app", "WooCommerce extension", "Custom build"],
+        rows: [
+          ["Up-front cost", "Low", "Low to medium", "Higher"],
+          ["Ongoing cost", "Monthly app fee, often rising with orders", "Yearly licence plus hosting and updates", "None to an outside box tool"],
+          ["Fits unusual rules", "Only if the app supports them", "Fairly flexible with the right extension", "Built around them"],
+          ["Look and feel", "Limited to the app’s layout and settings", "Depends on your theme", "Designed for your brand"],
+          ["Changing later", "Moving apps means rebuilding boxes", "Moderate", "You own it, so you decide"],
+          ["Best for", "Testing the idea, simple boxes", "Existing WooCommerce shops", "Boxes at the heart of the business"],
+        ],
+      },
+      {
+        type: "callout",
+        title: "Add up the years, not the months",
+        text: "A monthly app fee looks small next to a one-off build, but you pay it for as long as you sell boxes. Multiply it by three years, add any per-order charges at the volume you’re aiming for, and compare that with building it once. Sometimes the app still wins. Often it doesn’t.",
+      },
+
+      { type: "h2", text: "A Checklist Before You Launch" },
+      {
+        type: "list",
+        items: [
+          "**Write the rules on one page:** sizes, prices, limits, extras, delivery days and cutoffs.",
+          "**Build the smallest and largest box** and check the prices and totals are right in the cart and on the order.",
+          "**Try to break it.** Add too many items, go back a step, refresh the page and change the box size halfway through.",
+          "**Sell something out** and check it disappears or greys out, and that a half-built box copes.",
+          "**Check the order screen** your team packs from shows every item clearly.",
+          "**Order on a phone** over mobile data, not just on office wifi.",
+          "**Check discounts.** Make sure any code or subscribe-and-save offer works on a built box.",
+          "**Time how long it takes** a friend to build a box with no help. If it’s more than a couple of minutes, simplify.",
+          "**Update next week’s menu** or range yourself before launch, so you know you can do it without help.",
+        ],
+      },
+
+      { type: "h2", text: "What I’d Recommend" },
+      {
+        type: "p",
+        text: "If you’re not sure customers want to build their own box, start with an app and find out. Keep the box simple, watch how people use it and look at what they choose. If boxes become most of your orders, that’s the time to look at the long-term cost and consider having it built properly.",
+      },
+      {
+        type: "p",
+        text: "If you already know the box is your business, as it is for most meal prep kitchens and veg box schemes, I’d build it in from the start. My Grow and Stay [packages](/packages) both include custom ordering such as a build-a-box, with a delivery-area check and no monthly fee to an outside tool, and Stay adds subscriptions on top. You can [see the box builders I’ve made](/work), or [book a free consultation](/book) and tell me how your box works. I’ll tell you honestly whether an app would do the job for now.",
+      },
+    ],
+    sources: [
+      {
+        label: "Shopify Help Center: Shopify Bundles",
+        url: "https://help.shopify.com/en/manual/products/bundles/shopify-bundles",
+      },
+      {
+        label: "Shopify Help Center: Bundles eligibility and considerations",
+        url: "https://help.shopify.com/en/manual/products/bundles/eligibility-and-considerations",
+      },
+      {
+        label: "Shopify.dev: Add a customized bundle function",
+        url: "https://shopify.dev/docs/apps/build/product-merchandising/bundles/add-customized-bundle-function",
+      },
+      {
+        label: "WooCommerce: Product Bundles, Product Recommendations, Composite Products or Product Add-Ons?",
+        url: "https://woocommerce.com/document/product-bundles-product-recommendations-composite-products-or-product-add-ons/",
+      },
+      {
+        label: "WooCommerce Marketplace: Product Bundles",
+        url: "https://woocommerce.com/products/product-bundles/",
+      },
+    ],
+  },
+  {
     slug: "what-to-prepare-before-hiring-a-web-designer",
     title: "What to Prepare Before Hiring a Web Designer",
     description:
