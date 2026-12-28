@@ -603,6 +603,13 @@ body { overflow-x: clip; }
     -webkit-backface-visibility: hidden;
     backface-visibility: hidden;
   }
+  /*
+   * The faces also swap when the card is edge-on (a third of the way through the easing), so only one can ever
+   * be seen. Safari doesn't reliably hide the far face from backface-visibility alone.
+   */
+  .hello-front, .hello-back { transition: visibility 0s 326ms; }
+  .hello-back, .hello[data-open] .hello-front { visibility: hidden; }
+  .hello[data-open] .hello-back { visibility: visible; }
   .hello-front {
     border-radius: 5px;
     box-shadow: 2px 5px 7px rgb(14 7 34 / 0.4), 18px 32px 55px rgb(14 7 34 / 0.42), 40px 68px 112px rgb(14 7 34 / 0.38);
@@ -653,5 +660,5 @@ body { overflow-x: clip; }
   .hello[data-open] .hello-hint { opacity: 0; }
 }
 @media (min-width: 64rem) and (prefers-reduced-motion: reduce) {
-  .hello-card, .hello-hint { transition: none; }
+  .hello-card, .hello-front, .hello-back, .hello-hint { transition: none; }
 }
