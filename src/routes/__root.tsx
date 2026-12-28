@@ -76,7 +76,7 @@ const jsonLd = JSON.stringify({
       name: "Lewis Stratford",
       jobTitle: "Web designer and developer",
       worksFor: { "@id": BUSINESS_ID },
-      image: `${SITE_URL}/lewis.jpg`,
+      image: `${SITE_URL}/lewis-stratford.jpg`,
       url: `${SITE_URL}/`,
     },
     {

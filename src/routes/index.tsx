@@ -190,12 +190,12 @@ function Home() {
       <Panel id="studio">
         <div className="flex flex-col items-center text-center">
           <img
-            src="/lewis.jpg"
+            src="/lewis-stratford.jpg"
             alt="Lewis Stratford"
-            width={1260}
-            height={1575}
+            width={1200}
+            height={1200}
             loading="lazy"
-            className="aspect-square w-56 rounded-full object-cover object-[center_12%] sm:w-72"
+            className="aspect-square w-56 rounded-full object-cover sm:w-72"
           />
           <div className="mt-9">
             <h2 className={panelHeading}>You’ll Work With Me, Start to Finish</h2>

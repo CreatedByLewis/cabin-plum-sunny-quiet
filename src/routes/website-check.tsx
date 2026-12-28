@@ -61,11 +61,11 @@ function WebsiteCheckPage() {
             <div className="lg:col-start-1 lg:row-start-2 lg:pt-8">
               <div className="flex items-center gap-4">
                 <img
-                  src="/lewis.jpg"
+                  src="/lewis-stratford.jpg"
                   alt="Lewis Stratford"
-                  width={1260}
-                  height={1575}
-                  className="size-14 shrink-0 rounded-full object-cover object-[center_18%]"
+                  width={1200}
+                  height={1200}
+                  className="size-14 shrink-0 rounded-full object-cover"
                 />
                 <p className="text-sm text-white/70">
                   <span className="block font-medium text-white">Lewis Stratford</span>
