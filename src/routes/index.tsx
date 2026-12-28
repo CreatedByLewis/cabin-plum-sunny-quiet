@@ -3,6 +3,7 @@ import { cn } from "@/lib/utils";
 import { PackageTiers } from "@/components/package-tiers";
 import { pillClass } from "@/components/ui/pill";
 import { WorkGrid } from "@/components/work-grid";
+import { HelloPrint } from "@/components/hello-print";
 import { FaqPanel } from "@/components/faq-panel";
 import { OrderDemo } from "@/components/order-demo";
 import { Panel, panelHeading } from "@/components/ui/panel";
@@ -32,8 +33,7 @@ const BUILT_FOR = [
 ] as const;
 
 export const Route = createFileRoute("/")({
-  head: () => {
-    const head = seo({
+  head: () => seo({
     title: "CreatedByLewis | Web Designer",
     description:
       "Bespoke ecommerce websites for businesses that sell, from a web designer in the North East working across Newcastle and the UK. Shopify, WordPress or custom.",
@@ -50,11 +50,7 @@ export const Route = createFileRoute("/")({
         })),
       },
     ],
-  });
-    // The paper ticket in the headline: fetched first, so the word never waits for it.
-    const paper = { rel: "preload", as: "image", type: "image/webp", href: "/hero/ticket-paper.webp" };
-    return { ...head, links: [...head.links, paper] };
-  },
+  }),
   component: Home,
 });
 
@@ -68,27 +64,13 @@ function Home() {
         <div className="relative">
         <HeroGradient />
         <div className="relative z-10 mx-auto max-w-4xl lg:max-w-5xl px-5 pt-14 pb-14 text-center sm:pt-24 sm:pb-28">
-          <h1 className="font-headline text-5xl leading-[1.02] font-medium tracking-tight text-ink sm:text-7xl lg:text-8xl">
-            {["Creative", "Sites"].map((word, i) => (
-              <span key={word + i} className="word-rise" style={{ animationDelay: `${80 + i * 70}ms` }}>
-                {word}&nbsp;
+          <HelloPrint className="rise mx-auto -mt-5 mb-7 w-[6.75rem] sm:mb-9 sm:w-36 lg:absolute lg:top-[4.75rem] lg:left-6 lg:m-0 lg:w-36 xl:top-16 xl:-left-20 xl:w-44" />
+          <h1 className="font-headline text-[2.75rem] leading-[1.04] font-medium tracking-tight text-ink sm:text-6xl lg:text-[4rem] xl:text-[4.75rem]">
+            {["We Start With An Idea,", "We Finish With Orders"].map((line, i) => (
+              <span key={line} className="word-rise max-w-[17.4rem] text-balance sm:max-w-none" style={{ animationDelay: `${80 + i * 260}ms` }}>
+                {line}{" "}
               </span>
             ))}
-            <br className="hidden sm:block" />
-            {["That", "Can", "Take"].map((word, i) => (
-              <span key={word + i} className="word-rise" style={{ animationDelay: `${220 + i * 70}ms` }}>
-                {word}&nbsp;
-              </span>
-            ))}
-            <br />
-            <span className="word-rise" style={{ animationDelay: "430ms" }}>
-              An&nbsp;
-            </span>
-            <span className="word-rise" style={{ animationDelay: "500ms" }}>
-              <span className="order-ticket">
-                <span>Order</span>
-              </span>
-            </span>
           </h1>
           <WordRoll
             lead="Websites Built For"

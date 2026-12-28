@@ -545,40 +545,24 @@ body { overflow-x: clip; }
   .faq[open]::details-content { height: auto; }
 }
 
-/*
- * "Order" printed on a paper ticket in the headline. The paper, its light and its shadow are one picture
- * (3.04em by 1.24em with .5em round it for the shadow); the word is real text laid on top. Multiply lets the
- * paper's shading show through the ink, as it would on a printed sheet.
- */
-.order-ticket {
+/* An instant photo lying on the page. Light from the top left, shadows in the hero's own violet. */
+.hello-print {
   position: relative;
-  display: inline-block;
-  width: 3.04em;
-  height: 1.24em;
-  margin: 0.12em 0.02em 0;
-  line-height: 1;
-  text-align: center;
-  rotate: -2.5deg;
-  isolation: isolate;
+  padding: 4% 4% 0;
+  rotate: -5deg;
+  border-radius: 2px;
+  background: linear-gradient(155deg, #f9f6f0, #ebe7df);
+  box-shadow: 1px 2px 3px rgb(14 7 34 / 0.4), 8px 14px 24px rgb(14 7 34 / 0.42), 18px 30px 50px rgb(14 7 34 / 0.38);
 }
-.order-ticket::before {
+.hello-print img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+.hello-print::after {
   content: "";
   position: absolute;
-  inset: -0.5em;
-  z-index: -1;
-  background: url("/hero/ticket-paper.webp") center / 100% 100% no-repeat;
+  inset: 0 4% auto;
+  margin-top: 4%;
+  aspect-ratio: 1;
+  background: linear-gradient(140deg, rgb(255 255 255 / 0.18), transparent 42%);
   pointer-events: none;
 }
-.order-ticket > span {
-  display: block;
-  padding-top: 0.085em;
-  color: transparent;
-  background: #1a181d url("/hero/ticket-ink.webp") center / cover;
-  -webkit-background-clip: text;
-  background-clip: text;
-  mix-blend-mode: multiply;
-}
-@media (forced-colors: active) {
-  .order-ticket::before { display: none; }
-  .order-ticket > span { color: CanvasText; background: none; }
-}
+.hello-print figcaption { padding: 7% 8% 8%; color: #262232; }
+.hello-print svg { display: block; width: 100%; height: auto; }
