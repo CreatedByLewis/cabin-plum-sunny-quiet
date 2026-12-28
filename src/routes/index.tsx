@@ -64,11 +64,13 @@ function Home() {
         <div className="relative">
         <HeroGradient />
         <div className="relative z-10 mx-auto max-w-4xl lg:max-w-5xl px-5 pt-14 pb-14 text-center sm:pt-24 sm:pb-28">
-          <HelloPrint className="rise mx-auto -mt-5 mb-7 w-[6.75rem] sm:mb-9 sm:w-36 lg:absolute lg:top-[4.75rem] lg:left-6 lg:m-0 lg:w-36 xl:top-16 xl:-left-20 xl:w-44" />
-          <h1 className="font-headline text-[2.75rem] leading-[1.04] font-medium tracking-tight text-ink sm:text-6xl lg:text-[4rem] xl:text-[4.75rem]">
-            {["We Start With An Idea,", "We Finish With Orders"].map((line, i) => (
-              <span key={line} className="word-rise max-w-[17.4rem] text-balance sm:max-w-none" style={{ animationDelay: `${80 + i * 260}ms` }}>
-                {line}{" "}
+          <HelloPrint className="rise mx-auto -mt-5 mb-7 w-[7.25rem] sm:-mt-10 sm:mb-9 sm:w-36 lg:w-40" />
+          {/* Two lines up to a small laptop, one line from there up */}
+          <h1 className="font-headline text-5xl leading-[1.04] font-medium tracking-tight text-ink sm:text-7xl lg:text-[4.75rem] lg:whitespace-nowrap">
+            {["It All Begins", "With A Vision"].map((line, i) => (
+              <span key={line} className="word-rise" style={{ animationDelay: `${80 + i * 200}ms` }}>
+                {line}
+                {i === 0 ? <>&nbsp;</> : null}
               </span>
             ))}
           </h1>
