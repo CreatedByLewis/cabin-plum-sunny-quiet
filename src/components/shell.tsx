@@ -353,7 +353,7 @@ function Footer() {
           <div>
             <p className="text-[13px] font-medium text-muted">Pay with</p>
             <ul
-              className="mt-4 flex flex-nowrap items-center gap-x-4 sm:gap-x-6"
+              className="mt-4 flex max-[360px]:flex-wrap flex-nowrap items-center gap-x-4 sm:gap-x-6"
               aria-label="Payment methods"
             >
               <li>

@@ -544,3 +544,41 @@ body { overflow-x: clip; }
   }
   .faq[open]::details-content { height: auto; }
 }
+
+/*
+ * "Order" printed on a paper ticket in the headline. The paper, its light and its shadow are one picture
+ * (3.04em by 1.24em with .5em round it for the shadow); the word is real text laid on top. Multiply lets the
+ * paper's shading show through the ink, as it would on a printed sheet.
+ */
+.order-ticket {
+  position: relative;
+  display: inline-block;
+  width: 3.04em;
+  height: 1.24em;
+  margin: 0.12em 0.02em 0;
+  line-height: 1;
+  text-align: center;
+  rotate: -2.5deg;
+  isolation: isolate;
+}
+.order-ticket::before {
+  content: "";
+  position: absolute;
+  inset: -0.5em;
+  z-index: -1;
+  background: url("/hero/ticket-paper.webp") center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+.order-ticket > span {
+  display: block;
+  padding-top: 0.085em;
+  color: transparent;
+  background: #1a181d url("/hero/ticket-ink.webp") center / cover;
+  -webkit-background-clip: text;
+  background-clip: text;
+  mix-blend-mode: multiply;
+}
+@media (forced-colors: active) {
+  .order-ticket::before { display: none; }
+  .order-ticket > span { color: CanvasText; background: none; }
+}

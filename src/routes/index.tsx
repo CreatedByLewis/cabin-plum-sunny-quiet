@@ -32,7 +32,8 @@ const BUILT_FOR = [
 ] as const;
 
 export const Route = createFileRoute("/")({
-  head: () => seo({
+  head: () => {
+    const head = seo({
     title: "CreatedByLewis | Web Designer",
     description:
       "Bespoke ecommerce websites for businesses that sell, from a web designer in the North East working across Newcastle and the UK. Shopify, WordPress or custom.",
@@ -49,7 +50,11 @@ export const Route = createFileRoute("/")({
         })),
       },
     ],
-  }),
+  });
+    // The paper ticket in the headline: fetched first, so the word never waits for it.
+    const paper = { rel: "preload", as: "image", type: "image/webp", href: "/hero/ticket-paper.webp" };
+    return { ...head, links: [...head.links, paper] };
+  },
   component: Home,
 });
 
@@ -70,13 +75,19 @@ function Home() {
               </span>
             ))}
             <br className="hidden sm:block" />
-            {["That", "Can", "Take", "An"].map((word, i) => (
+            {["That", "Can", "Take"].map((word, i) => (
               <span key={word + i} className="word-rise" style={{ animationDelay: `${220 + i * 70}ms` }}>
                 {word}&nbsp;
               </span>
             ))}
+            <br />
+            <span className="word-rise" style={{ animationDelay: "430ms" }}>
+              An&nbsp;
+            </span>
             <span className="word-rise" style={{ animationDelay: "500ms" }}>
-              <span className="pr-[0.06em] font-brand italic text-white">Order</span>.
+              <span className="order-ticket">
+                <span>Order</span>
+              </span>
             </span>
           </h1>
           <WordRoll
