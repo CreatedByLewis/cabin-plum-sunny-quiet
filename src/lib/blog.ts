@@ -27,6 +27,225 @@ export type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "checkout-best-practice",
+    title: "Checkout Best Practice: Getting More People to Finish Their Order",
+    seoTitle: "Checkout Best Practice: Get More People to Finish Their Order",
+    description:
+      "Checkout best practice for UK shops: guest checkout, fewer fields, address lookup, express payments and recovery emails, so more people finish their order.",
+    published: "2026-12-29",
+    updated: "2026-12-29",
+    readingMinutes: 8,
+    tags: ["Ecommerce", "Shopify", "WooCommerce", "Conversion", "Food Business"],
+    lede: "The checkout is the shortest part of your website and the one that matters most. Everything before it, the photos, the menu, the product pages, is there to get someone to this point. Lose them here and all of that work is wasted. The good news is that most checkout problems are small, fixable and the same on almost every site I look at. This guide covers what a good checkout looks like, what to change on Shopify and WooCommerce, and how to win back the people who still leave.",
+    body: [
+      { type: "h2", text: "The Quick Answer" },
+      {
+        type: "p",
+        text: "A checkout that people finish is short, predictable and easy on a phone. In practice that means:",
+      },
+      {
+        type: "list",
+        items: [
+          "**Guest checkout as the obvious first choice,** with an account offered after the order, not before.",
+          "**As few fields as possible,** with an address lookup and labels that stay visible.",
+          "**No surprises.** Delivery cost, delivery day and the final total should all be known before checkout starts.",
+          "**Express payment buttons** such as Apple Pay, Google Pay and PayPal, so returning shoppers can pay in a couple of taps.",
+          "**Clear, specific errors** that never wipe what someone has already typed.",
+          "**Recovery emails** for the people who leave anyway.",
+        ],
+      },
+      {
+        type: "p",
+        text: "If you only have an hour, do the first and last items on that list. They’re usually settings, not development work.",
+      },
+
+      { type: "h2", text: "Why the Checkout Deserves Your Attention" },
+      {
+        type: "p",
+        text: "Baymard Institute, which has researched online checkouts for years, puts average cart abandonment at around 70%. Plenty of that is people browsing or comparing prices, and no checkout will win them. But Baymard also estimates that better checkout design alone can lift conversion rates by up to 35% on larger sites. A small shop won’t see that from one change, but it shows where the leaks are.",
+      },
+      {
+        type: "p",
+        text: "I covered the wider reasons people leave, such as surprise delivery costs and slow pages, in [website mistakes that quietly cost you orders](/blog/website-mistakes-that-cost-you-orders). This article is about the checkout itself: the few screens between “Checkout” and “Thank you”.",
+      },
+
+      { type: "h2", text: "Make Guest Checkout the Easy Option" },
+      {
+        type: "p",
+        text: "In Baymard’s most recent guide, 18% of surveyed US shoppers said they had abandoned an order in the previous three months because they were made to create an account. Baymard also found that 62% of sites don’t make guest checkout the most prominent choice, even when it’s allowed.",
+      },
+      {
+        type: "p",
+        text: "For a food business that’s a real cost. A new customer trying your meal prep for the first time doesn’t want a password. They want to know you deliver to them and that the food arrives on Thursday. Let them order as a guest, then offer an account on the thank-you page or in the confirmation email, when they’ve already said yes to you.",
+      },
+      {
+        type: "callout",
+        title: "Accounts still matter for subscribers",
+        text: "If you sell subscriptions, customers will need a way to log in and skip a week or change their box. That’s fine. Create the account as part of the subscription, not as a hurdle before the first payment. I explain how this works in [selling subscriptions on Shopify](/blog/selling-subscriptions-on-shopify).",
+      },
+
+      { type: "h2", text: "Ask for Less" },
+      {
+        type: "p",
+        text: "Baymard’s 2024 benchmark found the average checkout was 5.1 steps long with 11.3 form fields, and that most sites could manage with just 8 fields in total. Every extra box is another reason to stop, and on a phone each one means another tap, another keyboard and another chance to make a typo.",
+      },
+      {
+        type: "p",
+        text: "Go through your checkout and ask of each field: do I use this to deliver or charge for the order? If not, remove it or make it clearly optional. These are the usual suspects:",
+      },
+      {
+        type: "table",
+        caption: "Common checkout fields and whether you need them.",
+        head: ["Field", "Keep it?", "Notes"],
+        rows: [
+          ["Email", "Yes", "Needed for the receipt and for recovery emails"],
+          ["Full name", "Yes", "One field can often replace separate first and last names"],
+          ["Address and postcode", "Yes", "Use a lookup so people type the postcode and pick their address"],
+          ["Phone number", "Usually", "Worth it for food delivery drivers, but say why you’re asking"],
+          ["Company name", "Hide or make optional", "Most home customers will never need it"],
+          ["Second address line", "Optional", "Tuck it behind a link if your platform allows"],
+          ["Date of birth", "Rarely", "Only if the law requires it for what you sell"],
+          ["“How did you hear about us?”", "Move it", "Ask after the order, on the thank-you page"],
+        ],
+      },
+      {
+        type: "p",
+        text: "On Shopify, you can choose which of these fields are required, optional or hidden in your checkout settings. On WooCommerce, the Checkout block lets you change a lot of this in the editor without code.",
+      },
+
+      { type: "h2", text: "Make Typing Painless" },
+      {
+        type: "p",
+        text: "Most orders on the food sites I build are placed on phones. These details make the difference between a checkout that flows and one that feels like a form at the doctor’s:",
+      },
+      {
+        type: "list",
+        items: [
+          "**Address lookup.** Baymard recommends automatic address lookup alongside full support for the browser’s autofill. In the UK, a postcode lookup is what people expect.",
+          "**Labels above the fields.** Baymard advises labels that stay visible while and after someone types, rather than grey placeholder text that disappears.",
+          "**The right keyboard.** Number pads for phone numbers and card numbers, an email keyboard for email. This is a small bit of code that saves a lot of frustration.",
+          "**Specific error messages, next to the field.** “That postcode looks too short” is far more useful than “There was a problem”. Baymard found that 98% of sites don’t get this right.",
+          "**Never clear what they’ve typed.** If one field has an error, keep everything else exactly as it was.",
+        ],
+      },
+      {
+        type: "callout",
+        title: "Try it with one thumb",
+        text: "Place a real order on your own phone, on mobile data, holding the phone in one hand. Note every moment you have to zoom, scroll back up or retype something. That list is your to-do list.",
+      },
+
+      { type: "h2", text: "Offer the Payment Methods People Already Use" },
+      {
+        type: "p",
+        text: "Baymard found that 9% of US shoppers had left an order because the payment method they wanted wasn’t offered. Express payments fix more than that, though. Someone paying with Apple Pay or Google Pay skips the card number, expiry date and often the address too.",
+      },
+      {
+        type: "p",
+        text: "**On Shopify,** accelerated checkouts include Shop Pay, Apple Pay, Google Pay, Amazon Pay and PayPal. Shopify shows them in an express checkout section at the top of checkout, and some can also appear on product pages so customers skip the cart entirely. Shopify Plus stores can hide them, but Shopify itself warns this may reduce conversion.",
+      },
+      {
+        type: "p",
+        text: "**On WooCommerce,** the Checkout block shows an express checkout area only when your payment gateway supports it. WooCommerce gives WooPay, Apple Pay and Google Pay as examples, and the gateway you choose decides what’s available, so check this before you pick one.",
+      },
+      {
+        type: "callout",
+        title: "Express buttons and delivery rules",
+        text: "If you only deliver to certain postcodes or on certain days, test the express buttons carefully. They can take the address from the customer’s wallet, so make sure your delivery rules still apply and an out-of-area order can’t slip through. I go into this in [local delivery and postcode checks on Shopify](/blog/local-delivery-postcode-checks-shopify).",
+      },
+      {
+        type: "p",
+        text: "One thing you can’t remove is the extra security step some banks ask for. Under UK rules in force since September 2019, many online card payments need the customer to confirm it’s really them, often in their banking app. Your payment provider handles this, but it’s worth knowing why a customer might mention being asked to approve a payment.",
+      },
+
+      { type: "h2", text: "One Page or Several?" },
+      {
+        type: "p",
+        text: "Shopify now uses a one-page checkout by default, with contact, delivery and payment details on a single page. It collects the same information as the older three-page layout, and you can switch back in your checkout settings if you have a good reason. For most small shops, I’d leave it on one page. People can see how much is left to do, which makes it feel shorter.",
+      },
+      {
+        type: "p",
+        text: "On WooCommerce, the Checkout block also gives you a single-page layout that you can edit in the block editor. The main thing to check is that your payment gateway and any checkout extensions you rely on are compatible with it, because older extensions were built for the previous checkout.",
+      },
+
+      { type: "h2", text: "Win Back the People Who Leave" },
+      {
+        type: "p",
+        text: "Even a great checkout loses people. The phone rings, the bus arrives, the baby wakes up. A friendly reminder brings a share of them back, and it costs very little to set up.",
+      },
+      {
+        type: "p",
+        text: "On Shopify, a checkout counts as abandoned when it’s left unfinished for more than ten minutes after the customer has entered their email. You can switch on automatic abandoned checkout emails in Shopify Messaging, choose who they go to and how long to wait before sending. Shopify won’t send one if the customer entered a phone number instead of an email, or if the problem was a payment error or an address you don’t ship to. Abandoned checkouts are deleted after three months, so don’t leave following up for a quarterly tidy.",
+      },
+      {
+        type: "p",
+        text: "A few tips for the email itself:",
+      },
+      {
+        type: "list",
+        items: [
+          "**Sound like you.** A short note from the kitchen beats a generic “You forgot something”.",
+          "**Remind them of the deadline.** For weekly menus, the order cutoff is the most persuasive thing you can say.",
+          "**Don’t lead with a discount.** If every abandoned basket gets 10% off, regular customers learn to abandon on purpose. Try a plain reminder first.",
+          "**Link straight back** to their filled basket, not your homepage.",
+        ],
+      },
+
+      { type: "h2", text: "A Checkout Checklist" },
+      {
+        type: "list",
+        items: [
+          "**Guest checkout is the first, most obvious option,** and no one is forced to make an account to buy once.",
+          "**Delivery cost and the next delivery day** are clear before checkout starts.",
+          "**Every required field earns its place.** Anything else is optional, hidden or moved to after the order.",
+          "**A UK postcode lookup works,** and browser autofill fills the address correctly.",
+          "**Labels stay visible,** and the right keyboard appears for each field.",
+          "**Errors appear next to the field,** say what’s wrong and keep everything else filled in.",
+          "**Apple Pay, Google Pay and PayPal** (or your platform’s equivalents) work on a real phone.",
+          "**Express orders respect your delivery areas** and days.",
+          "**Discount codes work,** including on bundles, boxes and subscriptions.",
+          "**Abandoned checkout emails are switched on,** written in your voice and link back to the basket.",
+          "**You’ve placed a real order** on your own phone in the last month.",
+        ],
+      },
+
+      { type: "h2", text: "What I’d Recommend" },
+      {
+        type: "p",
+        text: "Start with the free fixes. Make guest checkout obvious, trim the fields, switch on express payments and turn on recovery emails. On Shopify and WooCommerce most of that is settings, and you can do it this week. Then place an order on your phone and fix whatever annoys you.",
+      },
+      {
+        type: "p",
+        text: "If your checkout has to cope with more, such as delivery days by postcode, build-a-box orders or subscriptions, that’s where a properly planned build pays off. On my Stay [package](/packages), the checkout, payment gateway and follow-up are planned as part of the site, so a half-finished order is less likely to disappear. You can [see the ordering flows I’ve built](/work) for food businesses, or [book a free consultation](/book) and I’ll walk through your current checkout with you and tell you honestly which changes are worth making.",
+      },
+    ],
+    sources: [
+      {
+        label: "Baymard Institute: The Checkout UX Guide",
+        url: "https://baymard.com/blog/checkout-flow-ux-optimization",
+      },
+      {
+        label: "Baymard Institute: Checkout optimization, average number of form fields",
+        url: "https://baymard.com/blog/checkout-flow-average-form-fields",
+      },
+      {
+        label: "Shopify Help Center: One-page checkout",
+        url: "https://help.shopify.com/en/manual/checkout-settings/customize-checkout-configurations/one-page-checkout",
+      },
+      {
+        label: "Shopify Help Center: Accelerated checkouts",
+        url: "https://help.shopify.com/en/manual/payments/accelerated-checkouts",
+      },
+      {
+        label: "Shopify Help Center: Recovering abandoned checkouts",
+        url: "https://help.shopify.com/en/manual/promoting-marketing/create-marketing/abandoned-checkouts",
+      },
+      {
+        label: "WooCommerce: Checkout block",
+        url: "https://woocommerce.com/document/woocommerce-store-editing/customizing-cart-and-checkout/checkout-block/",
+      },
+    ],
+  },
+  {
     slug: "build-a-box-ordering",
     title: "Build-a-Box Ordering: Letting Customers Choose Their Own Box",
     seoTitle: "Build-a-Box Ordering: Let Customers Choose Their Own Box",
