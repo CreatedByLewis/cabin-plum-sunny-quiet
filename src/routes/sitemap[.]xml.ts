@@ -4,7 +4,7 @@ import { SITE_URL } from "@/lib/seo";
 import { posts } from "@/lib/blog";
 
 // /enquiries is private and deliberately left out.
-const LASTMOD = "2026-12-29";
+const LASTMOD = "2027-01-01";
 
 function build() {
   const paths = [

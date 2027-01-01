@@ -27,6 +27,253 @@ export type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "website-legal-requirements-uk",
+    title: "What Your Website Legally Needs: A UK Guide to Privacy, Cookies and Terms",
+    seoTitle: "Website Legal Requirements UK: Privacy, Cookies and Terms",
+    description:
+      "Website legal requirements in the UK in plain English: privacy notices, cookie banners after the 2026 changes, business details, shop terms and the ICO fee.",
+    published: "2027-01-01",
+    updated: "2027-01-01",
+    readingMinutes: 9,
+    tags: ["Website Basics", "Legal", "Ecommerce", "Small Business"],
+    lede: "Nobody starts a business because they love privacy policies. But a website that collects orders, emails or enquiries comes with a handful of legal duties, and most small business owners only find out about them when a customer, a competitor or a letter points it out. The good news is that the list is short, the rules changed in your favour on cookies in 2026, and none of it needs to make your site look like a solicitor’s office. This guide covers what a UK business website needs, what changed recently and how to get it done without drowning in jargon.",
+    body: [
+      {
+        type: "callout",
+        title: "I’m a web designer, not a lawyer",
+        text: "This is a practical overview based on official UK guidance, written to help you ask the right questions. It isn’t legal advice. If your business handles sensitive information such as health data, or you’re unsure how a rule applies to you, speak to a solicitor or check the ICO’s guidance directly.",
+      },
+
+      { type: "h2", text: "The Quick Answer" },
+      {
+        type: "p",
+        text: "For most UK small businesses, a website needs:",
+      },
+      {
+        type: "list",
+        items: [
+          "**A privacy notice** explaining what personal data you collect, why, who you share it with, how long you keep it and what rights people have.",
+          "**A cookie notice, and consent where it’s needed.** Advertising and tracking cookies still need a clear opt in. Some analytics and preference cookies no longer do, provided you explain them and let people object.",
+          "**Your business details:** your name, a geographic address and an email address. Limited companies must also show their registered number, registered office and where they’re registered.",
+          "**Terms of sale, if you sell online,** covering prices, delivery, how to pay and how to cancel.",
+          "**The ICO data protection fee,** paid each year unless you’re exempt.",
+        ],
+      },
+      {
+        type: "p",
+        text: "If you sell nothing and collect nothing, the list shrinks. But almost every site has a contact form or analytics, and that’s enough to bring most of this into play.",
+      },
+
+      { type: "h2", text: "A Privacy Notice That People Can Actually Read" },
+      {
+        type: "p",
+        text: "Under UK GDPR, people have the right to be told how you use their personal data. On a website, that usually means a privacy page linked from your footer and from any form that collects details. A name and email on a contact form counts. So does a delivery address at checkout.",
+      },
+      {
+        type: "p",
+        text: "The ICO lists what the notice must cover. For data you collect directly from people, these items are always required:",
+      },
+      {
+        type: "list",
+        items: [
+          "**Who you are** and how to contact you.",
+          "**Why you’re using the data,** with each purpose spelled out separately, such as fulfilling orders, answering enquiries or sending a newsletter.",
+          "**Your lawful basis** for each purpose, for example performing a contract for an order, or consent for marketing emails.",
+          "**How long you keep it,** or how you decide.",
+          "**People’s rights,** such as asking for a copy of their data or asking you to delete it.",
+          "**That they can complain to the ICO,** with the ICO’s contact details.",
+        ],
+      },
+      {
+        type: "p",
+        text: "Depending on your setup, you’ll also need to say who else receives the data (your payment provider, courier or email platform), whether it leaves the UK, and how people can withdraw consent. If you use Mailchimp, Klaviyo or a similar tool, or your platform stores data on servers abroad, that’s worth a sentence.",
+      },
+      {
+        type: "callout",
+        title: "Write it for your customers, not for a court",
+        text: "A privacy notice copied from a huge company is usually wrong for a small one. It mentions things you don’t do and misses the things you do. A short page in plain English that describes your actual tools and processes is far better than five thousand words of someone else’s legalese.",
+      },
+
+      { type: "h2", text: "Cookies: What Changed in 2026" },
+      {
+        type: "p",
+        text: "For years, the rule in the UK was simple and strict: any cookie that wasn’t strictly necessary needed consent first. That meant even basic visitor statistics needed a banner and a click before they could run.",
+      },
+      {
+        type: "p",
+        text: "The Data (Use and Access) Act 2025 relaxed that. The cookie changes came into force on 5 February 2026, and the ICO finalised its updated guidance on cookies and similar technologies on 29 April 2026. There are now two new categories that don’t need prior consent:",
+      },
+      {
+        type: "list",
+        items: [
+          "**Statistics,** where the cookie is used only to measure how your site is used so you can improve it.",
+          "**Appearance and functionality,** where the cookie adapts or enhances how the site looks or works for the visitor, such as remembering their preferences.",
+        ],
+      },
+      {
+        type: "p",
+        text: "There are conditions. You must give clear and comprehensive information about what these cookies do, offer a simple, free way to object, and respect it when someone does. Statistics gathered this way can only be shared with someone helping you make those improvements. Cookies for security, fraud prevention and logging in remain exempt as strictly necessary, as they always were.",
+      },
+      {
+        type: "table",
+        caption: "How common cookies are treated after the 2026 changes.",
+        head: ["Type of cookie", "Consent needed first?", "What you still need to do"],
+        rows: [
+          ["Basket, checkout and login", "No", "Mention them in your cookie information"],
+          ["Security and fraud prevention", "No", "Mention them in your cookie information"],
+          ["Analytics used only to improve your site", "No, if the conditions are met", "Explain them clearly and offer an easy way to object"],
+          ["Remembering preferences or display choices", "No, if the conditions are met", "Explain them clearly and offer an easy way to object"],
+          ["Advertising and retargeting", "Yes", "Opt in before they load"],
+          ["Social media pixels and cross-site tracking", "Yes", "Opt in before they load"],
+        ],
+      },
+      {
+        type: "callout",
+        title: "Check what your analytics actually does",
+        text: "The statistics exemption only covers measuring your own site to improve it. If your analytics tool is linked to advertising, builds profiles for marketing or passes data to others for their own purposes, treat it as needing consent. When in doubt, keep it behind the banner.",
+      },
+      {
+        type: "p",
+        text: "The stakes went up at the same time. According to commentary on the Act, the maximum fine for breaking the cookie rules rose from £500,000 to £17.5 million or 4% of worldwide turnover, whichever is higher. Small businesses are rarely the ICO’s first target, but a banner that loads the Meta pixel before anyone clicks anything is an easy thing to fix.",
+      },
+
+      { type: "h2", text: "Show Who You Are" },
+      {
+        type: "p",
+        text: "The Electronic Commerce Regulations 2002 require any business offering services online to make certain details easy to find. That includes your business name, the geographic address where you’re based, contact details including an email address, your VAT number if you’re registered, and your registration number if you’re on a public register such as Companies House. If you mention prices, you must say whether they include tax and delivery.",
+      },
+      {
+        type: "p",
+        text: "Company law adds to this. Trading Standards guidance says a limited company must show on its website:",
+      },
+      {
+        type: "list",
+        items: [
+          "**Its registered name.**",
+          "**Its registered number.**",
+          "**Its registered office address.**",
+          "**The part of the UK it’s registered in,** such as England and Wales.",
+        ],
+      },
+      {
+        type: "p",
+        text: "If you’re a sole trader or partnership trading under a name that isn’t your own, you must show the owner’s or partners’ full names and an address where the business can be contacted and legal documents can be served.",
+      },
+      {
+        type: "p",
+        text: "A tidy footer line usually covers most of this. On the food sites I build, I put the company details in the footer of every page and repeat them on the contact page, so they’re always one scroll away.",
+      },
+      {
+        type: "callout",
+        title: "Working from home?",
+        text: "Many small food and craft businesses run from a home address and don’t want it on every page. A registered office service or business address can help, but the address you show still needs to be one where you can genuinely be contacted. Don’t invent one.",
+      },
+
+      { type: "h2", text: "Terms and Information for Online Shops" },
+      {
+        type: "p",
+        text: "If you take orders online, the Consumer Contracts Regulations apply. GOV.UK says that before someone orders, you need to give them, in a form they can save:",
+      },
+      {
+        type: "list",
+        items: [
+          "**Your business name, contact details and address.**",
+          "**A description** of what they’re buying.",
+          "**The price including all taxes,** and how they can pay.",
+          "**Delivery arrangements, costs and how long delivery will take.**",
+          "**How they can cancel,** when they lose the right to cancel, and a standard cancellation form if they can cancel.",
+          "**Minimum contract length and billing period,** which matters if you sell subscriptions.",
+        ],
+      },
+      {
+        type: "p",
+        text: "You also need to make it clear that clicking the final button means paying, list the steps involved in ordering, let people correct mistakes, and make your terms downloadable or printable. After the order, you must confirm it no later than delivery, and deliver within 30 days unless you’ve agreed otherwise.",
+      },
+      {
+        type: "p",
+        text: "The right to cancel is where small shops most often slip. For most goods, customers can cancel up to 14 days after delivery without giving a reason. GOV.UK warns that if you don’t tell them about this right, they can cancel at any time in the next 12 months. That’s a long tail of risk for the sake of one paragraph.",
+      },
+      {
+        type: "p",
+        text: "Food is a special case. Goods that can deteriorate or expire rapidly are generally outside the cancellation right, which usually covers fresh meals and produce, and GOV.UK lists regularly supplied food and drink among the exceptions to the distance selling rules. Your terms should still say this plainly. I covered it in more detail in [selling subscriptions on Shopify](/blog/selling-subscriptions-on-shopify) and [what every meal prep website needs](/blog/what-every-meal-prep-website-needs).",
+      },
+
+      { type: "h2", text: "The ICO Fee" },
+      {
+        type: "p",
+        text: "Most organisations that handle personal data must pay the ICO an annual data protection fee, unless they’re exempt. GOV.UK says it’s £52 or £78 for most organisations, including small and medium-sized businesses, and up to £3,763 for large ones with high turnover and many staff. If you don’t pay when you should, the ICO can fine you.",
+      },
+      {
+        type: "p",
+        text: "Some businesses are exempt, depending on what they use personal data for. The ICO has a short self-assessment on its website that tells you whether you need to pay and which tier you’re in. It takes a few minutes, and it’s worth doing before you launch.",
+      },
+
+      { type: "h2", text: "A Legal Checklist for Your Website" },
+      {
+        type: "list",
+        items: [
+          "**A privacy page** that names your real tools and suppliers, is linked in the footer and sits next to every form.",
+          "**Cookie information** that explains each type of cookie you use in plain English.",
+          "**A consent banner** that blocks advertising and tracking cookies until someone opts in, with a clear option to say no.",
+          "**An easy way to object** to analytics and preference cookies, such as a cookie settings link in the footer.",
+          "**Your business name, address and email** visible on every page or one click away.",
+          "**Company number, registered office and place of registration,** if you’re a limited company.",
+          "**Your VAT number,** if you’re registered.",
+          "**Prices that say whether they include VAT and delivery.**",
+          "**Terms of sale** covering delivery, payment and cancellation, downloadable or printable.",
+          "**The ICO self-assessment done,** and the fee paid if you need to.",
+          "**A review date in your diary.** Check these pages whenever you add a new app, plugin or marketing tool.",
+        ],
+      },
+
+      { type: "h2", text: "Where Templates Help and Where They Don’t" },
+      {
+        type: "p",
+        text: "Template generators for privacy notices and terms are a reasonable starting point, especially for a simple site. The problem is that a template doesn’t know what your site actually does. It can’t see that your booking plugin sends data to another company, or that the chat widget you added last spring sets advertising cookies.",
+      },
+      {
+        type: "p",
+        text: "That’s why I treat legal pages as part of the build, not an afterthought. When I plan a site, I list every tool that touches customer data, from the payment gateway to the email platform, so the privacy page and cookie setup match reality. I don’t write your legal terms for you, but I make sure the site gives you somewhere sensible to put them and that the technical side, such as blocking tracking scripts until consent, actually works.",
+      },
+
+      { type: "h2", text: "What I’d Recommend" },
+      {
+        type: "p",
+        text: "Start with the quick wins. Add your business details to the footer, do the ICO self-assessment, and check whether any advertising or social media scripts load before someone accepts cookies. Then rewrite your privacy page so it describes the tools you really use. For most small businesses, that’s an afternoon’s work.",
+      },
+      {
+        type: "p",
+        text: "If you’re planning a new site, build these pages in from the start rather than bolting them on at the end. You can [see the sites I’ve built](/work), compare what’s included in my [packages](/packages), or [book a free consultation](/book) and I’ll look over your current site with you and point out anything that’s missing.",
+      },
+    ],
+    sources: [
+      {
+        label: "ICO: What privacy information should we provide?",
+        url: "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/individual-rights/the-right-to-be-informed/what-privacy-information-should-we-provide",
+      },
+      {
+        label: "Policy Pros: Cookie consent changes under the Data (Use and Access) Act 2025",
+        url: "https://www.policypros.co.uk/cookie-consent-changes-duaa-guide/",
+      },
+      {
+        label: "legislation.gov.uk: Electronic Commerce (EC Directive) Regulations 2002, regulation 6",
+        url: "https://www.legislation.gov.uk/uksi/2002/2013/regulation/6",
+      },
+      {
+        label: "Business Companion: Company and business names",
+        url: "https://www.businesscompanion.info/en/quick-guides/miscellaneous/company-and-business-names",
+      },
+      {
+        label: "GOV.UK: Online and distance selling for businesses",
+        url: "https://www.gov.uk/online-and-distance-selling-for-businesses",
+      },
+      {
+        label: "GOV.UK: Pay the data protection fee",
+        url: "https://www.gov.uk/data-protection-register-notify-ico-personal-data",
+      },
+    ],
+  },
+  {
     slug: "checkout-best-practice",
     title: "Checkout Best Practice: Getting More People to Finish Their Order",
     seoTitle: "Checkout Best Practice: Get More People to Finish Their Order",
